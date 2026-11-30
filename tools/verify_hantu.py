@@ -57,6 +57,22 @@ def main() -> int:
             return pg
 
         pg = open_page()
+        # ---- 하단 탭: 'To-do list' 라벨이 한 줄로 보이는지 ----
+        tab = pg.eval_on_selector(
+            '.tab[data-go="chae"] .t-label',
+            "e => ({text: e.textContent.trim(), w: +e.getBoundingClientRect().width.toFixed(1),"
+            " h: +e.getBoundingClientRect().height.toFixed(1),"
+            " lh: parseFloat(getComputedStyle(e).lineHeight) || 12,"
+            " tabW: +e.parentElement.getBoundingClientRect().width.toFixed(1)})",
+        )
+        print("[tab]", tab)
+        if tab["text"] != "To-do list":
+            problems.append("To-do list 탭 라벨이 %r" % tab["text"])
+        if tab["h"] > tab["lh"] * 1.35:
+            problems.append("To-do list 탭 라벨이 줄바꿈됨 (h=%.1f lh=%.1f)" % (tab["h"], tab["lh"]))
+        if tab["w"] > tab["tabW"] - 4:
+            problems.append("To-do list 탭 라벨이 탭 폭을 넘침 (%.1f > %.1f)" % (tab["w"], tab["tabW"] - 4))
+
         # ---- 한투 탭으로 ----
         pg.click('.tab[data-go="hantu"]')
         pg.wait_for_timeout(350)

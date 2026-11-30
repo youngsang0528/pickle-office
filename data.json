@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30T13:32:00+09:00",
+  "updated": "2026-11-30T14:25:00+09:00",
   "updatedBy": "피클",
   "greeting": "영상님, 챙길 것 20가지 중 급한 4개만 골라뒀어요. 아침 4℃라 코트 챙기세요.",
   "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다.",
@@ -113,7 +113,7 @@
         }
       ],
       "go": "chae",
-      "cta": "챙김 탭에서 보기"
+      "cta": "To-do list에서 보기"
     },
     {
       "id": "work",
@@ -150,8 +150,62 @@
       "title": "책장 · 체험단과 블로그",
       "text": "강남맛집·레뷰 체험단 신청부터 방문, 포스팅 마감까지 한눈에. 지금은 [샘플] 2건이 들어 있어요.",
       "go": "blog"
+    },
+    {
+      "id": "market",
+      "emoji": "📈",
+      "label": "증시 요약",
+      "x": 78,
+      "y": 31,
+      "title": "증시 요약",
+      "kicker": "MARKET",
+      "live": "market",
+      "text": "오늘 아침 코스피·코스닥, 미국 3대 지수, 원/달러까지 한 장에 모아둘 자리예요.",
+      "go": "home",
+      "cta": "홈으로"
     }
   ],
+  "market": {
+    "_note": "증시 요약 핀의 데이터. items[] 에 {name, value, change, unit, note} 를 넣으면 시트에 카드로 그려집니다. value 가 비어 있으면 '—' 자리표시자로 보입니다.",
+    "status": "값 입력 전",
+    "note": "원하시는 지표·구성 알려주시면 매일 아침 브리핑 때 같이 업데이트해 드릴게요.",
+    "hint": "지표를 늘리거나 순서를 바꾸려면 data.json 의 market.items 만 고치면 돼요.",
+    "items": [
+      {
+        "key": "kospi",
+        "name": "KOSPI",
+        "value": "",
+        "unit": "pt",
+        "note": "국내 · 코스피 지수"
+      },
+      {
+        "key": "kosdaq",
+        "name": "KOSDAQ",
+        "value": "",
+        "unit": "pt",
+        "note": "국내 · 코스닥 지수"
+      },
+      {
+        "key": "sp500",
+        "name": "S&P 500",
+        "value": "",
+        "note": "미국 · 전일 종가"
+      },
+      {
+        "key": "nasdaq",
+        "name": "NASDAQ",
+        "value": "",
+        "note": "미국 · 전일 종가"
+      },
+      {
+        "key": "usdkrw",
+        "name": "원/달러",
+        "value": "",
+        "unit": "원",
+        "note": "서울 외환시장 기준"
+      }
+    ]
+  },
   "chae": [
     {
       "category": "긴급 · D-Day",
