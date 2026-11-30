@@ -455,6 +455,7 @@ h1,h2,h3,p{margin:0}
 .hprev .hitem{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#8B8375}
 .hprev .hitem b{color:var(--ink);font-weight:650;flex:0 0 auto;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hprev .hitem span{text-align:right}
+.hprev .newex{border:1px solid #E4D7BE;background:#FBF3E2;color:#8A7442;border-radius:7px;padding:1px 6px;font-size:10px;font-weight:700;margin-left:4px}
 .hrowbtns{display:flex;gap:6px;align-items:center;margin:9px 0}
 .hrowbtns select{flex:1;border:1px solid var(--line-2);border-radius:10px;padding:8px 9px;font-size:12px;background:#fff;color:var(--ink-2)}
 .dayrow{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-bottom:1px solid #F3EEE5}
@@ -2759,7 +2760,8 @@ h1,h2,h3,p{margin:0}
       + '<span class="hp">총 ' + p.totalSets + '세트</span>'
       + '<span class="hp">볼륨 ' + fmtKg(p.volume) + 'kg</span>'
       + '<div class="hlist">' + p.blocks.map(b =>
-          '<div class="hitem"><b>' + esc(b.name) + '</b><span>' + esc(setsSummary(b.sets)) + ' · ' + b.totalSets + '세트</span></div>'
+          '<div class="hitem"><b>' + esc(b.name) + '</b><span>' + esc(setsSummary(b.sets)) + ' · ' + b.totalSets + '세트'
+          + (b.part ? '' : ' <button type="button" class="newex" data-new-ex="' + esc(b.name) + '">＋종목 등록</button>') + '</span></div>'
         ).join('') + '</div>';
   }
   function saveHealthPaste(){
@@ -2822,14 +2824,14 @@ h1,h2,h3,p{margin:0}
       navigator.clipboard.writeText(text).then(done).catch(fallback);
     } else fallback();
   }
-  function addExerciseSheet(insertAfter){
+  function addExerciseSheet(insertAfter, prefillName){
     formSheet({
       title:'종목 추가', note:'한 번 추가하면 계속 남아 있어요.',
       fields:[
         {key:'name', label:'종목명', required:true, placeholder:'예: 케이블 크로스오버'},
         {key:'part', label:'부위', type:'select', options:HEALTH_PARTS}
       ],
-      values:{name:'', part:healthPart},
+      values:{name:prefillName || '', part:healthPart},
       submitLabel:'추가',
       onSubmit: v => {
         const name = String(v.name || '').trim();
@@ -2837,7 +2839,7 @@ h1,h2,h3,p{margin:0}
         if(exerciseLib().some(e => nkey(e.name) === nkey(name))){ toast('이미 있는 종목이에요'); return; }
         DB.exercises = (DB.exercises || []).concat([{name:name, part:v.part || '기타'}]);
         healthPart = v.part || healthPart;
-        saveDB(); renderParts();
+        saveDB(); renderParts(); updatePreview();
         if(insertAfter) insertExerciseText(name);
         toast('"' + name + '" 종목을 추가했어요');
       }
@@ -3460,6 +3462,11 @@ h1,h2,h3,p{margin:0}
     const b = e.target.closest('[data-ex]');
     if(!b) return;
     insertExerciseText(b.dataset.ex);
+  });
+  $('#healthPrev') && $('#healthPrev').addEventListener('click', e => {
+    const b = e.target.closest('[data-new-ex]');
+    if(!b) return;
+    addExerciseSheet(false, b.dataset.newEx);
   });
   $('#healthPaste') && $('#healthPaste').addEventListener('input', schedulePreview);
   $('#healthSave') && ($('#healthSave').onclick = saveHealthPaste);

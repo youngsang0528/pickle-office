@@ -239,6 +239,24 @@ def main() -> int:
         check(any(r.startswith("레그프레스") and "60×10×4set" in r for r in rows), "60*10*4set 인식 실패")
         ctx2.close()
 
+        # ---------- 8-b) 모르는 종목 → 미리보기 '종목 등록' 태그 ----------
+        ctx5, pg5 = open_ctx()
+        pg5.fill("#healthPaste", "케이블 크로스오버\n20*10 3set")
+        pg5.wait_for_timeout(350)
+        tags = pg5.eval_on_selector_all("#healthPrev [data-new-ex]", "els => els.map(e => e.dataset.newEx)")
+        print("[unknown]", tags)
+        check(tags == ["케이블 크로스오버"], "모르는 종목에 등록 태그가 없음: %s" % tags)
+        pg5.click('#healthPrev [data-new-ex]')
+        pg5.wait_for_timeout(450)
+        check((pg5.input_value("#f_name") or "") == "케이블 크로스오버", "등록 시트에 이름이 안 채워짐")
+        pg5.select_option("#f_part", "가슴")
+        pg5.click("#sheetSave")
+        pg5.wait_for_timeout(400)
+        d5 = db(pg5)
+        check([e["name"] for e in d5.get("exercises", [])] == ["케이블 크로스오버"], "태그로 등록한 종목이 저장되지 않음")
+        check(not pg5.eval_on_selector_all("#healthPrev [data-new-ex]", "els => els.length"), "등록 후에도 태그가 남음")
+        ctx5.close()
+
         # ---------- 9) 빈 입력 ----------
         ctx3, pg3 = open_ctx()
         pg3.click("#healthSave")
