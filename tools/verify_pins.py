@@ -80,7 +80,7 @@ def main() -> int:
         print("[server] pins:", json.dumps(got, ensure_ascii=False))
         if len(got) != 4:
             problems.append("서버 모드 핀 개수가 %d개" % len(got))
-        if [g["label"] for g in got] != ["오늘 브리핑", "개인·사생활 일정", "회사·업무 일정", "체험단·블로그"]:
+        if [g["label"] for g in got] != ["오늘 브리핑", "개인 일정", "회사·업무 일정", "체험단·블로그"]:
             problems.append("핀 라벨이 예상과 다름: %s" % [g["label"] for g in got])
         room_w = pg.eval_on_selector(".room", "e => e.getBoundingClientRect().width")
         for g in got:
@@ -90,14 +90,14 @@ def main() -> int:
         # 집 화면(시트 닫힌 상태) 미리보기
         pg.screenshot(path=str(OUT / "2026-11-30_피클비서실_홈_수정.png"))
 
-        for label, fname in (("개인·사생활 일정", "2026-11-30_피클비서실_핀_개인일정.png"),
+        for label, fname in (("개인 일정", "2026-11-30_피클비서실_핀_개인일정.png"),
                              ("회사·업무 일정", "2026-11-30_피클비서실_핀_회사업무.png")):
             title, body, foot = open_pin(pg, label)
             print(f"[sheet] {label} → title={title!r} foot={foot!r}")
             print("        ", body.replace("\n", " | ")[:300])
             pg.screenshot(path=str(OUT / fname))
             # 이동 버튼 동작
-            target = "view-chae" if label == "개인·사생활 일정" else "view-hantu"
+            target = "view-chae" if label == "개인 일정" else "view-hantu"
             pg.click("#pinGo")
             pg.wait_for_timeout(350)
             active = pg.evaluate("document.querySelector('.view.is-active').id")
@@ -140,12 +140,12 @@ def main() -> int:
         pg3 = open_page(block_data=True)
         got3 = pins(pg3)
         print("[fallback] pins:", [g["label"] for g in got3])
-        if [g["label"] for g in got3] != ["오늘 브리핑", "개인·사생활 일정", "회사·업무 일정", "체험단·블로그"]:
+        if [g["label"] for g in got3] != ["오늘 브리핑", "개인 일정", "회사·업무 일정", "체험단·블로그"]:
             problems.append("fallback 핀 라벨이 예상과 다름: %s" % [g["label"] for g in got3])
         title3, body3, _ = open_pin(pg3, "회사·업무 일정")
         if "한국투자증권 기관영업부 입사" not in body3:
             problems.append("fallback 회사 시트에 입사 항목 없음")
-        title4, body4, _ = open_pin(pg3, "개인·사생활 일정")
+        title4, body4, _ = open_pin(pg3, "개인 일정")
         if "알러지 검사" not in body4:
             problems.append("fallback 개인 시트에 알러지 검사 없음")
         print("[fallback] 개인 시트 머리:", body4.replace("\n", " ")[:120])
