@@ -436,6 +436,35 @@ h1,h2,h3,p{margin:0}
 .hmain{flex:1;min-width:0}
 .hmain .t{font-size:13px;font-weight:650}
 .hmain .m{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+/* health: 일괄 기록 입력 */
+.hdatepick{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-2);font-weight:650}
+.hdatepick input{border:1px solid var(--line-2);border-radius:10px;padding:6px 8px;font-size:12px;background-color:#fff;color:var(--ink);font-weight:600}
+.hpaste{
+  width:100%;min-height:158px;margin-top:10px;border:1px solid var(--line-2);border-radius:12px;
+  padding:11px 12px;font-size:13px;line-height:1.62;resize:vertical;background:#fff;outline:none;color:var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.hpaste:focus{border-color:#BFD0B7;box-shadow:0 0 0 3px rgba(95,122,97,.08)}
+.ex-chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.ex-chip{flex:0 0 auto;border:1px solid #E7E0D3;border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:650;color:#5C554A;background:#FDFBF6}
+.ex-chip:active{background:var(--sage);border-color:var(--sage);color:#fff}
+.hprev{margin-top:8px;font-size:11.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hprev .hp{background:#F2F6EE;border:1px solid #E1EAD9;color:#4A6350;border-radius:8px;padding:3px 8px;font-weight:700}
+.hprev .hp.empty{background:#FAF6EE;border-color:#EFE7D9;color:#9A8F7C;font-weight:650}
+.hprev .hlist{width:100%;margin-top:5px;display:grid;gap:3px;max-height:118px;overflow:auto}
+.hprev .hitem{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#8B8375}
+.hprev .hitem b{color:var(--ink);font-weight:650;flex:0 0 auto;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hprev .hitem span{text-align:right}
+.hrowbtns{display:flex;gap:6px;align-items:center;margin:9px 0}
+.hrowbtns select{flex:1;border:1px solid var(--line-2);border-radius:10px;padding:8px 9px;font-size:12px;background:#fff;color:var(--ink-2)}
+.dayrow{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-bottom:1px solid #F3EEE5}
+.dayrow:last-child{border-bottom:0}
+.dayrow .dx{flex:1;min-width:0}
+.dayrow .dname{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dayrow .dname span{font-weight:650;color:#8B8375;font-size:11px;flex:0 0 auto}
+.dayrow .dset{font-size:11px;color:#8B8375;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.dayrow .dset b{color:var(--ink-2);font-weight:650}
+.dayacts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;
   padding:11px 16px;font-size:13px;font-weight:700;letter-spacing:-.02em;
@@ -672,29 +701,6 @@ h1,h2,h3,p{margin:0}
         <span class="sub" id="healthToday"></span>
       </div>
 
-      <div class="card" style="margin-bottom:12px">
-        <div class="brief-head" style="margin-bottom:10px">
-          <span class="chip-label">✍️ 오늘 기록</span>
-          <span class="small muted" id="quickDate"></span>
-        </div>
-        <form class="hform" id="healthForm">
-          <div class="part-row" id="partRow"></div>
-          <div class="grid2">
-            <label class="field"><span>종목</span><input name="exercise" placeholder="벤치프레스" autocomplete="off"></label>
-            <label class="field"><span>컨디션</span>
-              <select name="condition"><option>좋음</option><option>보통</option><option>피곤</option></select>
-            </label>
-          </div>
-          <div class="grid3">
-            <label class="field"><span>무게(kg)</span><input name="weight" type="number" inputmode="decimal" min="0" step="0.5" placeholder="60"></label>
-            <label class="field"><span>세트</span><input name="sets" type="number" inputmode="numeric" min="0" placeholder="4"></label>
-            <label class="field"><span>횟수</span><input name="reps" type="number" inputmode="numeric" min="0" placeholder="10"></label>
-          </div>
-          <label class="field"><span>메모</span><input name="memo" placeholder="자세·유산소 시간 등 (선택)" autocomplete="off"></label>
-          <button class="btn primary wide" type="submit">오늘 기록 저장</button>
-        </form>
-      </div>
-
       <div class="hstat">
         <div class="hbig">
           <div class="n" id="streakNum">0<small>일</small></div>
@@ -704,6 +710,48 @@ h1,h2,h3,p{margin:0}
           <div class="n" id="weekNum" style="color:#8E6F2C">0<small>회</small></div>
           <div class="k" style="color:#8A7442">이번 주 출석</div>
         </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="brief-head" style="margin-bottom:10px">
+          <span class="chip-label">✍️ 운동 기록</span>
+          <label class="hdatepick">날짜 <input type="date" id="healthDate" aria-label="기록 날짜"></label>
+        </div>
+
+        <div class="part-row" id="partRow"></div>
+        <div class="ex-chips" id="exChips"></div>
+
+        <textarea id="healthPaste" class="hpaste" rows="8" spellcheck="false" aria-label="운동 기록 붙여넣기"
+          placeholder="오늘 한 운동을 통째로 붙여넣으세요.
+
+플라이
+47*12 3set
+
+인클 덤벨
+20*15 1set
+22*10 1set"></textarea>
+
+        <div class="hprev" id="healthPrev"></div>
+
+        <div class="hrowbtns">
+          <select id="healthCond" aria-label="컨디션">
+            <option value="좋음">컨디션 좋음</option>
+            <option value="보통" selected>컨디션 보통</option>
+            <option value="피곤">컨디션 피곤</option>
+          </select>
+          <button type="button" class="mini" id="healthClear">비우기</button>
+        </div>
+
+        <button class="btn primary wide" type="button" id="healthSave">기록 저장</button>
+        <p class="small muted" style="margin-top:8px">종목 칩을 누르면 입력창에 종목명이 들어가요. 그 아래에 <b>47*12 3set</b>처럼 적고 한 번에 저장하면 끝.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="brief-head" style="margin-bottom:2px">
+          <span class="chip-label" id="dayLabel">📅 선택한 날짜</span>
+          <span class="small muted" id="dayTotals"></span>
+        </div>
+        <div id="dayBody"></div>
       </div>
 
       <div class="card" style="margin-bottom:12px">
@@ -1128,7 +1176,7 @@ h1,h2,h3,p{margin:0}
     {
      "id": "routine-health",
      "title": "매일 헬스 기록",
-     "detail": "헬스 탭에 한 줄. 이번 주 목표 3회.",
+     "detail": "헬스 탭에 오늘 운동을 붙여넣어 한 번에 저장. 이번 주 목표 3회.",
      "tag": "매일",
      "routine": true
     },
@@ -1818,7 +1866,7 @@ h1,h2,h3,p{margin:0}
   }
 
   /* ---------- storage ---------- */
-  function emptyDB(){ return {meetings:[], tasks:[], blog:[], health:[], chae:{}, routine:{seeded:false, items:[], checks:{}}, events:[], seeded:false}; }
+  function emptyDB(){ return {meetings:[], tasks:[], blog:[], health:[], exercises:[], chae:{}, routine:{seeded:false, items:[], checks:{}}, events:[], seeded:false}; }
   function loadDB(){
     try{
       const raw = localStorage.getItem(LS_KEY);
@@ -1829,6 +1877,7 @@ h1,h2,h3,p{margin:0}
       if(Array.isArray(o.tasks)) db.tasks = o.tasks;
       if(Array.isArray(o.blog)) db.blog = o.blog;
       if(Array.isArray(o.health)) db.health = o.health;
+      if(Array.isArray(o.exercises)) db.exercises = o.exercises;
       if(Array.isArray(o.events)) db.events = o.events;
       if(o.routine && typeof o.routine === 'object'){
         db.routine = {
@@ -2045,7 +2094,7 @@ h1,h2,h3,p{margin:0}
       {cls:'mint', emoji:'📋', title:'피클이 챙기는 중', desc:c.todo+'건 남았어요.<br>급한 건 '+(DATA.chae&&DATA.chae[0]? (DATA.chae[0].items||[]).filter(i=>!chaeState(i.id).done).length : 0)+'건이에요.', btn:'To-do list 보기', go:'chae'},
       {cls:'butter', emoji:'💼', title:'한투 기관영업', desc:'입사 '+(dd===null?'—':ddayLabel(dd))+'<br>약속 '+mtg+' · 할 일 '+tsk+' · 행사 '+evN, btn:'한투 열기', go:'hantu'},
       {cls:'lilac', emoji:'✍️', title:'체험단 · 블로그', desc:'진행 중 '+blogActive+'건<br>'+(DB.blog.filter(b=>b.status==='선정').length)+'건은 포스팅 준비', btn:'블로그 열기', go:'blog'},
-      {cls:'pink', emoji:'💪', title:'오늘 헬스', desc:(today.length?'오늘 '+today.length+'건 기록됨':'아직 기록 없음')+'<br>이번 주 '+wk+'회', btn:(today.length?'이어서 기록':'기록하기'), go:'health'}
+      {cls:'pink', emoji:'💪', title:'오늘 헬스', desc:(today.length?'오늘 '+recTotals(today).sets+'세트 · '+today.length+'종목':'아직 기록 없음')+'<br>이번 주 '+wk+'회', btn:(today.length?'이어서 기록':'기록하기'), go:'health'}
     ];
     $('#quickCards').innerHTML = cards.map(cd =>
       '<button class="qcard '+cd.cls+'" data-go="'+cd.go+'">'
@@ -2507,13 +2556,348 @@ h1,h2,h3,p{margin:0}
     }).join('') : '<div class="empty">등록된 체험단이 없어요. 오른쪽 위 <b>+ 신규</b>로 추가하세요.</div>';
   }
 
+  /* ---------- health: 종목 라이브러리 ---------- */
+  const HEALTH_PARTS = ['가슴','등','어깨','하체','팔','코어','유산소'];
+  const DEF_EXERCISES = [
+    {name:'플라이', part:'가슴'},
+    {name:'인클 덤벨', part:'가슴'},
+    {name:'인클 프레스 머신', part:'가슴'},
+    {name:'체스트 프레스 머신', part:'가슴'},
+    {name:'어시 딥스', part:'가슴'},
+    {name:'풀업', part:'등'},
+    {name:'어시풀업', part:'등'},
+    {name:'바벨 로우', part:'등'},
+    {name:'와이드 풀다운', part:'등'},
+    {name:'시티드 로우', part:'등'},
+    {name:'ohp', part:'어깨'},
+    {name:'사레레', part:'어깨'},
+    {name:'백 덱 플라이', part:'어깨'},
+    {name:'스쿼트', part:'하체'},
+    {name:'레그프레스', part:'하체'},
+    {name:'레그 익스텐션', part:'하체'},
+    {name:'레그컬', part:'하체'},
+    {name:'이너타이', part:'하체'},
+    {name:'카프레이즈', part:'하체'},
+    {name:'스탠드트라이셉스익스텐션', part:'팔'},
+    {name:'라트익', part:'팔'},
+    {name:'케이블 푸시 다운', part:'팔'},
+    {name:'바벨컬', part:'팔'},
+    {name:'ab 슬라이드', part:'코어'}
+  ];
+  function nkey(s){ return String(s == null ? '' : s).toLowerCase().replace(/[\s\-_.·:]+/g,''); }
+  function exerciseLib(){
+    const seen = {}, out = [];
+    (DB.exercises || []).forEach(e => {
+      const k = nkey(e && e.name);
+      if(k && !seen[k]){ seen[k] = 1; out.push({name:String(e.name).trim(), part:e.part || '기타'}); }
+    });
+    DEF_EXERCISES.forEach(e => {
+      const k = nkey(e.name);
+      if(k && !seen[k]){ seen[k] = 1; out.push({name:e.name, part:e.part}); }
+    });
+    return out;
+  }
+  function partOf(name){
+    const k = nkey(name);
+    const hit = exerciseLib().filter(e => nkey(e.name) === k)[0];
+    return hit ? hit.part : '';
+  }
+
+  /* ---------- health: 일괄 텍스트 파서 ----------
+     "종목명 / 무게*횟수 3set ..." 를 통째로 받아 종목별 세트 묶음으로 바꿉니다.
+     - 47*12 3set / 55*12 2세트 / 80*15 7aet / 40*12 3s
+     - 20*15 (세트 생략 → 1set)
+     - 12 per set, 3set / 12*3set (맨몸)
+     - 종목명과 세트 사이 빈 줄·붙어 있기 모두 허용
+  ------------------------------------------------------ */
+  const SET_W = '(?:sets?|set|세트|aet|s(?![a-zA-Z]))';
+  const SET_RULES = [
+    {kind:'bw', re:new RegExp('(\\d+(?:\\.\\d+)?)\\s*(?:per\\s*set|퍼\\s*셋|회)\\s*[,·]?\\s*(\\d+)\\s*' + SET_W, 'iy')},
+    {kind:'w3', re:new RegExp('(\\d+(?:\\.\\d+)?)\\s*[*x×X]\\s*(\\d+)\\s*[*x×X]\\s*(\\d+)\\s*' + SET_W, 'iy')},
+    {kind:'w',  re:new RegExp('(\\d+(?:\\.\\d+)?)\\s*[*x×X]\\s*(\\d+)\\s*[,·]?\\s*(\\d+)\\s*' + SET_W, 'iy')},
+    {kind:'r',  re:new RegExp('(\\d+)\\s*[*x×X]\\s*(\\d+)\\s*' + SET_W, 'iy')},
+    {kind:'p',  re:new RegExp('(\\d+(?:\\.\\d+)?)\\s*[*x×X]\\s*(\\d+)', 'iy')}
+  ];
+  function setFromMatch(kind, m){
+    if(kind === 'bw') return {w:0, r:+m[1] || 0, n:+m[2] || 1};
+    if(kind === 'w3') return {w:+m[1] || 0, r:+m[2] || 0, n:+m[3] || 1};
+    if(kind === 'w')  return {w:+m[1] || 0, r:+m[2] || 0, n:+m[3] || 1};
+    if(kind === 'r')  return {w:0, r:+m[1] || 0, n:+m[2] || 1};
+    return {w:+m[1] || 0, r:+m[2] || 0, n:1};
+  }
+  function nameFromGap(gap){
+    if(!gap) return '';
+    const lines = String(gap).split('\n');
+    let line = '';
+    for(let i=lines.length-1;i>=0;i--){ if(lines[i].trim()){ line = lines[i]; break; } }
+    let s = line.replace(/^[\s\-–—•·:;,.>\]\[(){}"'#*_]+/, '').replace(/[\s\-–—•·:;,.>\]\[(){}"'#*_]+$/, '').replace(/\s+/g,' ').trim();
+    if(!s || !/[가-힣a-zA-Z]/.test(s)) return '';
+    const k = nkey(s);
+    let best = null;
+    exerciseLib().forEach(e => {
+      const ek = nkey(e.name);
+      if(ek && k.length >= ek.length && k.slice(-ek.length) === ek && (!best || ek.length > best.len)) best = {name:e.name, len:ek.length};
+    });
+    if(best) return best.name;
+    if(s.length <= 24) return s;
+    const toks = s.split(' ');
+    const keep = [];
+    for(let i=toks.length-1;i>=0;i--){
+      const t = toks[i];
+      if(keep.length && /(다|요|까|죠|게|줘|네|거든|니까)$/.test(t)) break;
+      keep.unshift(t);
+      if(keep.join(' ').length >= 18) break;
+    }
+    const cand = keep.join(' ');
+    return cand.length > 24 ? cand.slice(-24) : cand;
+  }
+  function parseWorkout(text){
+    const src = String(text == null ? '' : text)
+      .replace(/\r\n?/g,'\n')
+      .replace(/[，、]/g,',')
+      .replace(/[＊✕✖]/g,'*')
+      .replace(/(\d)\s*(?:kg|KG|Kg|kgs)\s*/g,'$1');
+    const blocks = [];
+    let cur = null, last = 0, i = 0;
+    while(i < src.length){
+      let hit = null;
+      for(let r=0;r<SET_RULES.length;r++){
+        SET_RULES[r].re.lastIndex = i;
+        const m = SET_RULES[r].re.exec(src);
+        if(m){ hit = {kind:SET_RULES[r].kind, m:m}; break; }
+      }
+      if(!hit){ i++; continue; }
+      const m = hit.m;
+      const nm = nameFromGap(src.slice(last, i));
+      if(nm){ cur = {name:nm, sets:[]}; blocks.push(cur); }
+      else if(!cur){ cur = {name:'운동', sets:[]}; blocks.push(cur); }
+      cur.sets.push(setFromMatch(hit.kind, m));
+      i = m.index + m[0].length;
+      last = i;
+    }
+    const merged = [], seen = {};
+    blocks.forEach(b => {
+      const k = nkey(b.name);
+      if(seen[k]){ seen[k].sets = seen[k].sets.concat(b.sets); }
+      else { seen[k] = b; merged.push(b); }
+    });
+    const out = merged.map(b => {
+      const volume = Math.round(b.sets.reduce((a,s) => a + s.w * s.r * s.n, 0));
+      const totalSets = b.sets.reduce((a,s) => a + s.n, 0);
+      return {name:b.name, part:partOf(b.name), sets:b.sets, totalSets:totalSets, volume:volume};
+    });
+    return {
+      blocks: out,
+      totalSets: out.reduce((a,b) => a + b.totalSets, 0),
+      volume: out.reduce((a,b) => a + b.volume, 0)
+    };
+  }
+  function groupSets(sets){
+    const groups = [];
+    (sets || []).forEach(s => {
+      const key = s.w + '|' + s.r;
+      const g = groups.filter(x => x.key === key)[0];
+      if(g) g.n += s.n;
+      else groups.push({key:key, w:s.w, r:s.r, n:s.n});
+    });
+    return groups;
+  }
+  function setsSummary(sets){
+    const groups = groupSets(sets);
+    if(!groups.length) return '';
+    const parts = groups.map(g => (g.w > 0 ? g.w + '×' + g.r : '맨몸 ' + g.r + '회') + '×' + g.n + 'set');
+    return parts.length > 3 ? parts.slice(0,3).join(', ') + ' 외 ' + (parts.length - 3) : parts.join(', ');
+  }
+  function recSets(h){
+    if(h && Array.isArray(h.setsDetail) && h.setsDetail.length){
+      return h.setsDetail.map(s => ({w:+s.w || 0, r:+s.r || 0, n:+s.n || 1}));
+    }
+    return [{w:+h.weight || 0, r:+h.reps || 0, n:+h.sets || 1}];
+  }
+  function recTotals(recs){
+    let sets = 0, vol = 0;
+    (recs || []).forEach(h => recSets(h).forEach(s => { sets += s.n; vol += s.w * s.r * s.n; }));
+    return {sets:sets, vol:Math.round(vol)};
+  }
+  function fmtKg(n){ return Number(n || 0).toLocaleString('en-US'); }
+  function recordsToText(dateKey){
+    return DB.health.filter(h => h.date === dateKey).map(h => {
+      const lines = groupSets(recSets(h)).map(g => g.w > 0 ? (g.w + '*' + g.r + ' ' + g.n + 'set') : (g.r + ' per set, ' + g.n + 'set'));
+      return h.exercise + '\n' + lines.join('\n');
+    }).join('\n\n');
+  }
+
   /* ---------- render: health ---------- */
+  let healthPart = '가슴';
+  function renderParts(){
+    const row = $('#partRow'), chips = $('#exChips');
+    if(!row || !chips) return;
+    row.innerHTML = HEALTH_PARTS.map(p => '<button type="button" class="part' + (p === healthPart ? ' on' : '') + '" data-part="' + esc(p) + '">' + esc(p) + '</button>').join('');
+    const lib = exerciseLib();
+    const list = lib.filter(e => e.part === healthPart);
+    chips.innerHTML = (list.length ? list : lib).map(e => '<button type="button" class="ex-chip" data-ex="' + esc(e.name) + '">' + esc(e.name) + '</button>').join('')
+      + '<button type="button" class="ex-chip" data-ex-add="1" style="border-style:dashed;color:#8E8778">+ 종목 추가</button>';
+  }
+  function insertExerciseText(name){
+    const ta = $('#healthPaste');
+    if(!ta || !name) return;
+    const v = String(ta.value || '').replace(/[ \t]+$/, '').replace(/\n+$/, '');
+    ta.value = v ? (v + '\n\n' + name + '\n') : (name + '\n');
+    try{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){}
+    updatePreview();
+  }
+  function updatePreview(){
+    const el = $('#healthPrev'), ta = $('#healthPaste');
+    if(!el || !ta) return;
+    const p = parseWorkout(ta.value);
+    if(!p.blocks.length){
+      el.innerHTML = '<span class="hp empty">종목 0 · 세트 0 · 볼륨 0kg</span>'
+        + '<span class="small muted">붙여넣으면 여기에 미리 보여드려요.</span>';
+      return;
+    }
+    el.innerHTML = '<span class="hp">종목 ' + p.blocks.length + '개</span>'
+      + '<span class="hp">총 ' + p.totalSets + '세트</span>'
+      + '<span class="hp">볼륨 ' + fmtKg(p.volume) + 'kg</span>'
+      + '<div class="hlist">' + p.blocks.map(b =>
+          '<div class="hitem"><b>' + esc(b.name) + '</b><span>' + esc(setsSummary(b.sets)) + ' · ' + b.totalSets + '세트</span></div>'
+        ).join('') + '</div>';
+  }
+  function saveHealthPaste(){
+    const ta = $('#healthPaste');
+    if(!ta) return;
+    const p = parseWorkout(ta.value);
+    if(!p.blocks.length){ toast('운동 내역을 못 찾았어요. 종목과 세트를 확인해주세요'); ta.focus(); return; }
+    const dateEl = $('#healthDate');
+    const date = (dateEl && dateEl.value) || todayStr();
+    const cond = ($('#healthCond') && $('#healthCond').value) || '보통';
+    const sess = uid('hs');
+    let added = 0, replaced = 0;
+    p.blocks.forEach(b => {
+      const rec = {
+        id: uid('h'), date: date, part: b.part || partOf(b.name) || '기타',
+        exercise: b.name,
+        weight: b.sets[0].w ? String(b.sets[0].w) : '',
+        reps: String(b.sets[0].r),
+        sets: String(b.totalSets),
+        setsDetail: b.sets.map(s => ({w:s.w, r:s.r, n:s.n})),
+        volume: b.volume,
+        condition: cond, memo: '', session: sess
+      };
+      const same = DB.health.filter(h => h.date === date && nkey(h.exercise) === nkey(b.name))[0];
+      if(same){ Object.assign(same, rec, {id:same.id}); replaced++; }
+      else { DB.health.push(rec); added++; }
+    });
+    saveDB();
+    ta.value = '';
+    renderHealth(); renderHome();
+    const where = date === todayStr() ? '오늘' : fmtMD(date);
+    toast(where + ' ' + p.blocks.length + '종목 · ' + p.totalSets + '세트 저장 완료 💪' + (replaced ? ' (같은 종목 ' + replaced + '개는 덮어씀)' : ''));
+  }
+  function loadRoutine(dateKey){
+    const recs = DB.health.filter(h => h.date === dateKey);
+    if(!recs.length){ toast('불러올 기록이 없어요'); return; }
+    const ta = $('#healthPaste');
+    if(!ta) return;
+    ta.value = recordsToText(dateKey);
+    const dateEl = $('#healthDate');
+    const t = todayStr();
+    if(dateEl && dateEl.value !== t) dateEl.value = t;
+    updatePreview(); renderDayCard();
+    try{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){}
+    try{ ta.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+    toast(fmtMD(dateKey) + ' 루틴을 불러왔어요 · 숫자만 고쳐 저장하세요');
+  }
+  function copyRecords(dateKey){
+    const text = recordsToText(dateKey);
+    if(!text){ toast('복사할 기록이 없어요'); return; }
+    const done = () => toast(fmtMD(dateKey) + ' 기록을 텍스트로 복사했어요');
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 막혔어요'); }
+      ta.remove();
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+  function addExerciseSheet(insertAfter){
+    formSheet({
+      title:'종목 추가', note:'한 번 추가하면 계속 남아 있어요.',
+      fields:[
+        {key:'name', label:'종목명', required:true, placeholder:'예: 케이블 크로스오버'},
+        {key:'part', label:'부위', type:'select', options:HEALTH_PARTS}
+      ],
+      values:{name:'', part:healthPart},
+      submitLabel:'추가',
+      onSubmit: v => {
+        const name = String(v.name || '').trim();
+        if(!name) return;
+        if(exerciseLib().some(e => nkey(e.name) === nkey(name))){ toast('이미 있는 종목이에요'); return; }
+        DB.exercises = (DB.exercises || []).concat([{name:name, part:v.part || '기타'}]);
+        healthPart = v.part || healthPart;
+        saveDB(); renderParts();
+        if(insertAfter) insertExerciseText(name);
+        toast('"' + name + '" 종목을 추가했어요');
+      }
+    });
+  }
+  function renderDayCard(){
+    const dateEl = $('#healthDate');
+    const d = (dateEl && dateEl.value) || todayStr();
+    const recs = DB.health.filter(h => h.date === d);
+    const t = recTotals(recs);
+    const lab = $('#dayLabel'), tot = $('#dayTotals'), body = $('#dayBody');
+    if(!body) return;
+    if(lab) lab.textContent = '📅 ' + fmtMDW(d);
+    if(tot) tot.textContent = recs.length ? (recs.length + '종목 · ' + t.sets + '세트 · ' + fmtKg(t.vol) + 'kg') : '';
+    body.innerHTML = recs.length
+      ? recs.map(h =>
+          '<div class="hrow" data-hid="' + esc(h.id) + '">'
+          + '<div class="hmain"><div class="t">' + esc(h.exercise) + (h.part ? ' <span class="small muted">' + esc(h.part) + '</span>' : '') + '</div>'
+          +   '<div class="m">' + esc(setsSummary(recSets(h))) + ' · ' + recSets(h).reduce((a,s) => a + s.n, 0) + '세트</div></div>'
+          + '<button class="mini" data-act="h-load" data-date="' + esc(d) + '">불러오기</button>'
+          + '<button class="mini warn" data-act="h-del" aria-label="이 종목 삭제">✕</button>'
+          + '</div>').join('')
+        + '<div class="dayacts" style="padding:4px 13px 12px">'
+        +   '<button class="mini" data-act="h-copy" data-date="' + esc(d) + '">텍스트로 복사</button>'
+        +   '<button class="mini warn" data-act="h-del-day" data-date="' + esc(d) + '">이 날 다 지우기</button>'
+        + '</div>'
+      : '<div class="empty" style="margin:12px">이 날짜 기록이 없어요. 위에 붙여넣고 <b>기록 저장</b>을 누르면 여기 쌓여요.</div>';
+  }
+  function renderHealthList(){
+    const el = $('#healthList');
+    if(!el) return;
+    const byDate = {};
+    DB.health.forEach(h => { if(h.date){ (byDate[h.date] = byDate[h.date] || []).push(h); } });
+    const dates = Object.keys(byDate).sort().reverse().slice(0,12);
+    el.innerHTML = dates.length ? dates.map(d => {
+      const recs = byDate[d];
+      const t = recTotals(recs);
+      const pd = parseYMD(d);
+      return '<div class="dayrow">'
+        + '<div class="hdate">' + esc(fmtMD(d)) + '<small>' + (pd ? WD[pd.getDay()] : '') + '</small></div>'
+        + '<div class="dx">'
+        +   '<div class="dname">' + recs.length + '종목<span>' + t.sets + '세트 · ' + fmtKg(t.vol) + 'kg</span></div>'
+        +   recs.slice(0,3).map(h => '<div class="dset"><b>' + esc(h.exercise) + '</b> ' + esc(setsSummary(recSets(h))) + '</div>').join('')
+        +   (recs.length > 3 ? '<div class="dset">외 ' + (recs.length - 3) + '종목</div>' : '')
+        +   '<div class="dayacts">'
+        +     '<button class="mini" data-act="h-load" data-date="' + esc(d) + '">불러오기</button>'
+        +     '<button class="mini" data-act="h-copy" data-date="' + esc(d) + '">복사</button>'
+        +     '<button class="mini warn" data-act="h-del-day" data-date="' + esc(d) + '">삭제</button>'
+        +   '</div>'
+        + '</div></div>';
+    }).join('') : '<div class="empty" style="margin:14px">아직 기록이 없어요. 위에서 오늘 운동을 남겨보세요.</div>';
+  }
   function renderHealth(){
     const today = todayWorkouts();
-    $('#healthToday').textContent = today.length ? '오늘 '+today.length+'건 기록' : '오늘 기록 전';
-    $('#quickDate').textContent = fmtMDW(todayStr());
+    const tt = recTotals(today);
+    $('#healthToday').textContent = today.length ? ('오늘 ' + today.length + '종목 · ' + tt.sets + '세트') : '오늘 기록 전';
 
-    // streak + week
+    const dateEl = $('#healthDate');
+    if(dateEl && !dateEl.value) dateEl.value = todayStr();
+
     $('#streakNum').innerHTML = streak() + '<small>일</small>';
     $('#weekNum').innerHTML = workoutsThisWeek() + '<small>회</small>';
 
@@ -2524,53 +2908,40 @@ h1,h2,h3,p{margin:0}
       const k = ymd(d);
       const has = DB.health.some(h => h.date === k);
       const isToday = k === todayStr();
-      return '<div class="wday"><span class="d">'+WD[d.getDay()]+'</span>'
-        + '<span class="b'+(has?' on':'')+(isToday?' today':'')+'">'+(has?'✓':d.getDate())+'</span></div>';
+      return '<div class="wday"><span class="d">' + WD[d.getDay()] + '</span>'
+        + '<span class="b' + (has ? ' on' : '') + (isToday ? ' today' : '') + '">' + (has ? '✓' : d.getDate()) + '</span></div>';
     }).join('');
 
-    // month heatmap
+    // month heatmap (세트 수 기준)
     const now = new Date();
     const y = now.getFullYear(), m = now.getMonth();
-    $('#heatTitle').textContent = (m+1)+'월 출석';
-    const first = new Date(y,m,1);
+    $('#heatTitle').textContent = (m + 1) + '월 출석';
+    const first = new Date(y, m, 1);
     const startPad = first.getDay();
-    const daysInMonth = new Date(y,m+1,0).getDate();
-    let cells = ['일','월','화','수','목','금','토'].map(d => '<div class="hd">'+d+'</div>');
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    let cells = ['일','월','화','수','목','금','토'].map(d => '<div class="hd">' + d + '</div>');
     for(let i=0;i<startPad;i++) cells.push('<div class="hcell void"></div>');
     let monthDays = 0;
     for(let d=1; d<=daysInMonth; d++){
-      const k = y+'-'+pad(m+1)+'-'+pad(d);
-      const n = DB.health.filter(h => h.date === k).length;
-      if(n) monthDays++;
-      const cls = 'hcell'+(n>=3?' i3':n===2?' i2':n===1?' i1':'')+(k===todayStr()?' today':'');
-      cells.push('<div class="'+cls+'">'+d+'</div>');
+      const k = y + '-' + pad(m+1) + '-' + pad(d);
+      const recs = DB.health.filter(h => h.date === k);
+      const sets = recTotals(recs).sets;
+      if(recs.length) monthDays++;
+      const cls = 'hcell' + (sets >= 24 ? ' i3' : sets >= 10 ? ' i2' : sets > 0 ? ' i1' : '') + (k === todayStr() ? ' today' : '');
+      cells.push('<div class="' + cls + '">' + d + '</div>');
     }
     $('#heatMap').innerHTML = cells.join('');
     $('#monthCount').textContent = monthDays + '일 출석';
 
-    // records
-    const recs = DB.health.slice().sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.id||'').localeCompare(a.id||''));
-    $('#healthList').innerHTML = recs.length ? recs.map(h => {
-      const d = parseYMD(h.date);
-      const bits = [];
-      if(h.weight) bits.push(h.weight+'kg');
-      if(h.sets) bits.push(h.sets+'세트');
-      if(h.reps) bits.push(h.reps+'회');
-      const prefix = h.part ? '['+h.part+'] ' : '';
-      return '<div class="hrow" data-hid="'+esc(h.id)+'">'
-        + '<div class="hdate">'+esc(fmtMD(h.date))+'<small>'+(d?WD[d.getDay()]:'')+'</small></div>'
-        + '<div class="hmain"><div class="t">'+esc(prefix)+(h.sample?'<span class="sample">[샘플]</span> ':'')+esc(h.exercise||'운동')+'</div>'
-        +   '<div class="m">'+esc(bits.join(' · '))+(h.condition?' · 컨디션 '+esc(h.condition):'')+'</div>'
-        +   (h.memo?'<div class="m" style="color:#8B8375">'+esc(h.memo)+'</div>':'')
-        + '</div>'
-        + '<button class="mini warn" data-act="h-del" aria-label="삭제">✕</button>'
-        + '</div>';
-    }).join('') : '<div class="empty" style="margin:14px">아직 기록이 없어요. 위에서 오늘 운동을 남겨보세요.</div>';
+    renderParts();
+    updatePreview();
+    renderDayCard();
+    renderHealthList();
   }
   $('#clearSamples') && ($('#clearSamples').onclick = () => {
     const n = DB.health.filter(h => h.sample).length + DB.blog.filter(b => b.sample).length + DB.meetings.filter(m => m.sample).length + DB.tasks.filter(t => t.sample).length;
     if(!n){ toast('지울 샘플이 없어요'); return; }
-    askConfirm('샘플 데이터 '+n+'건을 지울까요? 직접 넣은 기록은 그대로 남아요.', () => {
+    askConfirm('샘플 데이터 ' + n + '건을 지울까요? 직접 넣은 기록은 그대로 남아요.', () => {
       DB.health = DB.health.filter(h => !h.sample);
       DB.blog = DB.blog.filter(b => !b.sample);
       DB.meetings = DB.meetings.filter(m => !m.sample);
@@ -2582,16 +2953,6 @@ h1,h2,h3,p{margin:0}
   /* ---------- render all ---------- */
   function renderAll(){
     renderHome(); renderChae(); renderHantu(); renderBlog(); renderHealth();
-    renderParts();
-  }
-
-  /* ---------- part chips ---------- */
-  const PARTS = ['가슴','등','어깨','하체','팔','유산소'];
-  let currentPart = '가슴';
-  function renderParts(){
-    const row = $('#partRow');
-    if(!row) return;
-    row.innerHTML = PARTS.map(p => '<button type="button" class="part'+(p===currentPart?' on':'')+'" data-part="'+p+'">'+p+'</button>').join('');
   }
 
   /* ---------- sheet ---------- */
@@ -3083,42 +3444,58 @@ h1,h2,h3,p{margin:0}
   });
 
   /* ---------- health interactions ---------- */
-  $('#partRow').addEventListener('click', e => {
+  let hpvTimer = null;
+  function schedulePreview(){
+    clearTimeout(hpvTimer);
+    hpvTimer = setTimeout(updatePreview, 160);
+  }
+  $('#partRow') && $('#partRow').addEventListener('click', e => {
     const b = e.target.closest('[data-part]');
     if(!b) return;
-    currentPart = b.dataset.part;
+    healthPart = b.dataset.part;
     renderParts();
   });
-  $('#healthForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target;
-    const exercise = (f.exercise.value || '').trim();
-    if(!exercise){ toast('종목을 적어주세요'); f.exercise.focus(); return; }
-    DB.health.push({
-      id: uid('h'), date: todayStr(), part: currentPart,
-      exercise: exercise,
-      weight: (f.weight.value||'').trim(),
-      sets: (f.sets.value||'').trim(),
-      reps: (f.reps.value||'').trim(),
-      condition: f.condition.value,
-      memo: (f.memo.value||'').trim()
-    });
-    saveDB();
-    f.reset();
-    currentPart = '가슴'; renderParts();
-    renderHealth(); renderHome(); toast('오늘 기록 저장 완료 💪');
-  });
-  $('#healthList').addEventListener('click', e => {
-    const b = e.target.closest('[data-act="h-del"]');
+  $('#exChips') && $('#exChips').addEventListener('click', e => {
+    if(e.target.closest('[data-ex-add]')){ addExerciseSheet(true); return; }
+    const b = e.target.closest('[data-ex]');
     if(!b) return;
-    const row = b.closest('[data-hid]');
-    const h = DB.health.find(x => x.id === row.dataset.hid);
-    if(!h) return;
-    askConfirm('이 기록을 지울까요? ('+fmtMD(h.date)+' '+h.exercise+')', () => {
-      DB.health = DB.health.filter(x => x.id !== h.id);
-      saveDB(); renderHealth(); renderHome(); toast('삭제했어요');
-    });
+    insertExerciseText(b.dataset.ex);
   });
+  $('#healthPaste') && $('#healthPaste').addEventListener('input', schedulePreview);
+  $('#healthSave') && ($('#healthSave').onclick = saveHealthPaste);
+  $('#healthClear') && ($('#healthClear').onclick = () => {
+    const ta = $('#healthPaste');
+    if(!ta || !ta.value.trim()){ toast('입력창이 비어 있어요'); return; }
+    askConfirm('입력한 내용을 비울까요?', () => { ta.value = ''; updatePreview(); }, {yesLabel:'비우기'});
+  });
+  $('#healthDate') && $('#healthDate').addEventListener('change', renderDayCard);
+  $('#view-health') && $('#view-health').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if(!b) return;
+    const a = b.dataset.act;
+    const day = b.dataset.date || '';
+    if(a === 'h-load'){ loadRoutine(day); return; }
+    if(a === 'h-copy'){ copyRecords(day); return; }
+    if(a === 'h-del-day'){
+      const n = DB.health.filter(h => h.date === day).length;
+      if(!n){ toast('지울 기록이 없어요'); return; }
+      askConfirm(fmtMDW(day) + ' 기록 ' + n + '종목을 지울까요?', () => {
+        DB.health = DB.health.filter(h => h.date !== day);
+        saveDB(); renderHealth(); renderHome(); toast('삭제했어요');
+      }, {yesLabel:'삭제'});
+      return;
+    }
+    if(a === 'h-del'){
+      const row = b.closest('[data-hid]');
+      const h = row ? DB.health.filter(x => x.id === row.dataset.hid)[0] : null;
+      if(!h) return;
+      askConfirm(fmtMD(h.date) + ' ' + h.exercise + ' 기록을 지울까요?', () => {
+        DB.health = DB.health.filter(x => x.id !== h.id);
+        saveDB(); renderHealth(); renderHome(); toast('삭제했어요');
+      }, {yesLabel:'삭제'});
+    }
+  });
+
 
   /* ---------- backup / restore ---------- */
   $('#btnBackup').onclick = () => {

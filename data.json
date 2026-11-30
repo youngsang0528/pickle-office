@@ -375,7 +375,7 @@
         {
           "id": "routine-health",
           "title": "매일 헬스 기록",
-          "detail": "헬스 탭에 한 줄. 이번 주 목표 3회.",
+          "detail": "헬스 탭에 오늘 운동을 붙여넣어 한 번에 저장. 이번 주 목표 3회.",
           "tag": "매일",
           "routine": true
         },
