@@ -2202,13 +2202,14 @@ h1,h2,h3,p{margin:0}
       + '<p class="sheet-text" style="padding:7px 0 2px;font-size:16px"><b>'+esc(ev.title||'제목 없음')+'</b></p>';
     const meta = [];
     (t.fields || []).forEach(f => {
-      if(f.key === 'title' || f.key === 'link') return;
+      if(f.key === 'title' || f.key === 'link' || f.key === 'qr') return;
       const v = ev[f.key]; if(!v) return;
       meta.push('<div class="ev-meta-row"><span>'+esc(f.label)+'</span><b>'+esc(f.type === 'date' ? fmtMDW(v) : f.type === 'datetime' ? fmtDT(v) : v)+'</b></div>');
     });
     if(meta.length) h += '<div class="ev-meta">'+meta.join('')+'</div>';
     if(ev.link) h += '<p class="small" style="padding:7px 0 0"><a href="'+esc(ev.link)+'" target="_blank" rel="noopener">🔗 접속 링크 열기</a></p>';
     if(ev.irLink) h += '<p class="small" style="padding:5px 0 0"><a href="'+esc(ev.irLink)+'" target="_blank" rel="noopener">📄 IR 자료 링크 열기</a></p>';
+    if(ev.qr) h += '<p class="small" style="padding:5px 0 0"><a href="'+esc(ev.qr)+'" target="_blank" rel="noopener">🔳 QR 링크 열기</a></p>';
     h += '<div class="ev-prog"><div class="rbar"><i style="width:'+evPct(ev)+'%"></i></div><span class="n">체크 '+cd+'/'+checks.length+'</span></div>';
     const jumps = (t.lists || []).map(l => {
       const n = (ev.lists && ev.lists[l.key] ? ev.lists[l.key].length : 0);
