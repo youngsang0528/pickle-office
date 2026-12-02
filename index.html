@@ -563,6 +563,57 @@ h1,h2,h3,p{margin:0}
 .mkt-v.sm{font-size:15.5px}
 .mkt-v.xs{font-size:12.5px;letter-spacing:-.04em}
 .mkt-card .mkt-c{margin-top:4px;font-size:10.5px;font-weight:650}
+/* 증시 심리: VIX 구간 바 · CNN 공포탐욕 게이지 */
+.mkt-psy{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px 11px;margin:0 0 9px}
+.mkt-psy-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mkt-psy-k{font-size:11px;font-weight:750;color:var(--ink-2);letter-spacing:-.01em;line-height:1.3}
+.mkt-psy-k small{display:block;font-size:9.5px;font-weight:600;color:var(--ink-3);margin-top:2px;letter-spacing:0}
+.mkt-psy-v{text-align:right;flex:none}
+.mkt-psy-v b{display:block;font-size:21px;font-weight:780;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.mkt-psy-v span{display:block;font-size:10px;font-weight:700;margin-top:2px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.mkt-psy-v span.down{color:#3F6C8A}
+.mkt-psy-v span.up{color:#B2554C}
+.vix-bar{position:relative;margin:13px 0 0;padding:5px 0}
+.vix-track{display:flex;height:11px;border-radius:6px;overflow:hidden;background:#F1ECE2}
+.vix-seg{display:block;height:100%}
+.vix-seg.z0{background:#CFE2D8}
+.vix-seg.z1{background:#E7E1C2}
+.vix-seg.z2{background:#F2D2AB}
+.vix-seg.z3{background:#E3A9A0}
+.vix-mark{position:absolute;top:0;bottom:0;width:2px;border-radius:2px;background:#2A251E;transform:translateX(-1px)}
+.vix-mark::after{content:"";position:absolute;left:50%;top:-3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#2A251E;box-shadow:0 0 0 2px #fff}
+.vix-labels{display:flex;margin:6px 0 0}
+.vix-labels span{min-width:0;text-align:center;line-height:1.2;padding:0 1px;border-left:1px solid var(--line)}
+.vix-labels span:first-child{border-left:0}
+.vix-labels b{display:block;font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.02em;white-space:nowrap}
+.vix-labels small{display:block;font-size:8.5px;color:var(--ink-3);opacity:.75;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vix-labels span.on b{color:var(--ink);font-weight:780}
+.vix-labels span.on small{opacity:1;color:var(--ink-2)}
+.vix-now{display:flex;align-items:baseline;gap:6px;margin-top:8px;font-size:10px;color:var(--ink-2);line-height:1.35}
+.vix-now b{font-size:10.5px;font-weight:750;color:var(--ink)}
+.vix-now i{margin-left:auto;font-style:normal;font-size:9px;color:var(--ink-3);white-space:nowrap}
+.fg-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px 5px;margin:0 0 9px}
+.fg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 1px 0}
+.fg-k{font-size:11px;font-weight:750;color:var(--ink-2);line-height:1.3}
+.fg-k small{display:block;font-size:9.5px;font-weight:600;color:var(--ink-3);margin-top:2px}
+.fg-src{font-size:9px;color:var(--ink-3);white-space:nowrap;padding-top:1px}
+.fg-gauge{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;overflow:visible}
+.fg-gauge text{font-family:inherit}
+.fg-legend{display:flex;gap:3px;margin:1px 0 0}
+.fg-leg{flex:1;min-width:0;text-align:center;border-top:2px solid var(--c);padding:4px 1px 0}
+.fg-leg b{display:block;font-size:9px;font-weight:700;color:var(--ink-3);white-space:nowrap;letter-spacing:-.03em}
+.fg-leg span{display:block;font-size:8.5px;color:var(--ink-3);opacity:.8;margin-top:1px;font-variant-numeric:tabular-nums}
+.fg-leg.on b{color:var(--ink)}
+.fg-leg.on span{opacity:1}
+.fg-rows{margin:9px 0 0;border-top:1px solid var(--line)}
+.fg-row{display:flex;align-items:center;gap:8px;padding:8px 1px 7px;border-bottom:1px dashed var(--line-2)}
+.fg-row:last-child{border-bottom:0;padding-bottom:2px}
+.fg-row-l{flex:1;min-width:0}
+.fg-row-l b{display:block;font-size:10px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.fg-row-l em{display:block;font-style:normal;font-size:11.5px;font-weight:750;color:var(--ink);margin-top:1px;letter-spacing:-.02em}
+.fg-row-sub{font-size:9.5px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.fg-badge{flex:none;width:31px;height:31px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);background:var(--f);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.fg-note{font-size:9px;color:var(--ink-3);line-height:1.4;margin:8px 1px 0}
 .mk-card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px;text-decoration:none;color:inherit}
 .mk-card:active{background:var(--bg-soft)}
 .mk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -1048,6 +1099,91 @@ h1,h2,h3,p{margin:0}
   "note": "미국·원자재는 12/2 정규장 종가, 국내는 12/2 장마감 값이에요. 히트맵은 S&P 500(12/2 종가)과 KRX(12/2 장마감)를 함께 담았습니다.",
   "updatedUs": "12/3 06:15 KST · 마감",
   "updatedKr": "12/2 16:52 KST · 장마감",
+  "fearGreed": {
+   "source": "CNN Business Fear & Greed",
+   "url": "https://edition.cnn.com/markets/fear-and-greed",
+   "asOf": "2026-12-03T07:53:15+09:00",
+   "updatedLabel": "12/3 07:53 KST · CNN",
+   "score": 32,
+   "rating": "fear",
+   "previousClose": {
+    "score": 34,
+    "rating": "fear"
+   },
+   "weekAgo": {
+    "score": 20,
+    "rating": "extreme fear"
+   },
+   "monthAgo": {
+    "score": 19,
+    "rating": "extreme fear"
+   },
+   "yearAgo": {
+    "score": 23,
+    "rating": "extreme fear"
+   },
+   "bands": [
+    {
+     "rating": "extreme fear",
+     "label": "극단 공포",
+     "from": 0,
+     "to": 24
+    },
+    {
+     "rating": "fear",
+     "label": "공포",
+     "from": 25,
+     "to": 44
+    },
+    {
+     "rating": "neutral",
+     "label": "중립",
+     "from": 45,
+     "to": 55
+    },
+    {
+     "rating": "greed",
+     "label": "탐욕",
+     "from": 56,
+     "to": 74
+    },
+    {
+     "rating": "extreme greed",
+     "label": "극단 탐욕",
+     "from": 75,
+     "to": 100
+    }
+   ]
+  },
+  "vix": {
+   "value": 18.38,
+   "change": "-4.57%",
+   "dir": "down",
+   "asOf": "12/2 종가",
+   "scaleMax": 40,
+   "zones": [
+    {
+     "label": "안정",
+     "from": 0,
+     "to": 15
+    },
+    {
+     "label": "보통",
+     "from": 15,
+     "to": 20
+    },
+    {
+     "label": "경계",
+     "from": 20,
+     "to": 30
+    },
+    {
+     "label": "공포",
+     "from": 30,
+     "to": 40
+    }
+   ]
+  },
   "indicators": {
    "us": [
     {
@@ -1079,7 +1215,7 @@ h1,h2,h3,p{margin:0}
      "value": "18.38",
      "change": "-4.57%",
      "unit": "",
-     "note": "12/2 종가 · 공포 구간(20 아래)",
+     "note": "12/2 종가 · 보통 구간(15~20)",
      "dir": "down"
     },
     {
@@ -3559,6 +3695,134 @@ h1,h2,h3,p{margin:0}
         + '</div>';
     }
     function grid(list){ return '<div class="mkt-grid">'+list.map(mktCard).join('')+'</div>'; }
+    /* ---------- 시장 심리: VIX 구간 바 · CNN 공포탐욱 게이지 ---------- */
+    const FG_TONE = {
+      'extreme fear': ['#C1625A','#F5DCD7'],
+      'fear':         ['#D2873C','#F8E5C9'],
+      'neutral':      ['#A69880','#EDE8DD'],
+      'greed':        ['#6C8F5E','#DFE9D4'],
+      'extreme greed': ['#4C7A4A','#CCDFC3']
+    };
+    const FG_LABEL = { 'extreme fear':'극단 공포','fear':'공포','neutral':'중립','greed':'탐욕','extreme greed':'극단 탐욕' };
+    const FG_BANDS = [
+      {rating:'extreme fear',label:'극단 공포',from:0,to:24},
+      {rating:'fear',label:'공포',from:25,to:44},
+      {rating:'neutral',label:'중립',from:45,to:55},
+      {rating:'greed',label:'탐욕',from:56,to:74},
+      {rating:'extreme greed',label:'극단 탐욕',from:75,to:100}
+    ];
+    function mktNum(x){
+      if(x == null) return null;
+      if(typeof x === 'object') x = (x.score != null ? x.score : x.value);
+      const n = Number(String(x).replace(/[^0-9.\-]/g, ''));
+      return isFinite(n) ? n : null;
+    }
+    function fgKey(r){
+      const s = String(r == null ? '' : r).toLowerCase().replace(/[_-]/g, ' ').trim();
+      if(!s) return '';
+      if(/extreme\s*fear/.test(s)) return 'extreme fear';
+      if(/extreme\s*greed/.test(s)) return 'extreme greed';
+      if(/fear/.test(s)) return 'fear';
+      if(/greed/.test(s)) return 'greed';
+      if(/neutral/.test(s)) return 'neutral';
+      return '';
+    }
+    function fgBandOf(v, bands){ let hit = bands[0]; for(let i=0;i<bands.length;i++){ const b = bands[i]; if(v >= Number(b.from)) hit = b; } return hit; }
+    function fmtNum(v){ return Number.isInteger(v) ? String(v) : String(Math.round(v*100)/100); }
+    function vixBlock(){
+      const v = (m.vix && typeof m.vix === 'object') ? m.vix : {};
+      // 지표 카드의 VIX(매일 갱신)를 우선 쓰고, 없으면 market.vix 값을 쓴다.
+      const hit = us.filter(x => /^vix/i.test(String(x.name || '').trim()))[0];
+      let val = hit ? mktNum(hit.value) : null;
+      let chg = hit && hit.change != null ? String(hit.change).trim() : '';
+      let chgDir = hit && hit.dir ? String(hit.dir) : '';
+      let asOf = hit && hit.note ? String(hit.note).split('·')[0].trim() : '';
+      if(val == null){
+        val = mktNum(v.value);
+        if(val == null) return '';
+        chg = v.change == null ? '' : String(v.change).trim();
+        chgDir = v.dir ? String(v.dir) : (/^[-−]/.test(chg) ? 'down' : (/^[+]/.test(chg) ? 'up' : ''));
+        asOf = v.asOf || '';
+      }
+      const max = mktNum(v.scaleMax) > 0 ? mktNum(v.scaleMax) : 40;
+      const zones = (Array.isArray(v.zones) && v.zones.length >= 2) ? v.zones : [
+        {label:'안정',from:0,to:15},{label:'보통',from:15,to:20},{label:'경계',from:20,to:30},{label:'공포',from:30,to:max}
+      ];
+      let zi = 0;
+      zones.forEach((z, i) => { if(val >= Number(z.from)) zi = i; });
+      const z = zones[zi], nextZ = zones[zi + 1];
+      const pc = x => Math.max(0, Math.min(100, Number(x) / max * 100));
+      const segs = zones.map((x, i) => '<i class="vix-seg z' + Math.min(i, 3) + '" style="width:' + pc(Number(x.to) - Number(x.from)).toFixed(3) + '%"></i>').join('');
+      const labels = zones.map((x, i) => {
+        const rng = i === 0 ? ('~' + x.to) : (i === zones.length - 1 ? (x.from + '+') : (x.from + '–' + x.to));
+        return '<span' + (i === zi ? ' class="on"' : '') + ' style="width:' + pc(Number(x.to) - Number(x.from)).toFixed(3) + '%"><b>' + esc(x.label) + '</b><small>' + esc(rng) + '</small></span>';
+      }).join('');
+      return '<div class="mkt-psy">'
+        + '<div class="mkt-psy-h"><div class="mkt-psy-k">VIX · 변동성 지수<small>CBOE VIX · 낮을수록 안정</small></div>'
+        +   '<div class="mkt-psy-v"><b>' + fmtNum(val) + '</b><span' + (chgDir ? ' class="' + chgDir + '"' : '') + '>' + esc(chg || '—') + '</span></div></div>'
+        + '<div class="vix-bar"><div class="vix-track">' + segs + '</div><span class="vix-mark" style="left:' + pc(val).toFixed(3) + '%"></span></div>'
+        + '<div class="vix-labels">' + labels + '</div>'
+        + '<div class="vix-now"><b>' + esc(z.label) + ' 구간</b><span>' + (nextZ ? esc(nextZ.label) + '까지 ' + fmtNum(Math.abs(Number(nextZ.from) - val)) + 'p' : '구간 상단') + '</span><i>' + esc(asOf) + '</i></div>'
+        + '</div>';
+    }
+    function fgBlock(fg){
+      if(!fg || typeof fg !== 'object') return '';
+      const val = mktNum(fg.score != null ? fg.score : fg.value);
+      if(val == null) return '';
+      const bands = (Array.isArray(fg.bands) && fg.bands.length >= 2) ? fg.bands : FG_BANDS;
+      const key = fgKey(fg.rating) || fgKey(fgBandOf(val, bands).rating) || 'neutral';
+      const tone = FG_TONE[key] || FG_TONE.neutral;
+      const CX = 160, CY = 166, RO = 138, RI = 98;
+      const ang = x => 180 - Math.max(0, Math.min(100, Number(x))) * 1.8;
+      function arc(a0, a1){
+        const pt = (r, a) => [(CX + r * Math.cos(a * Math.PI / 180)).toFixed(1), (CY - r * Math.sin(a * Math.PI / 180)).toFixed(1)];
+        const p1 = pt(RO, a0), p2 = pt(RO, a1), p3 = pt(RI, a1), p4 = pt(RI, a0);
+        return 'M' + p1[0] + ' ' + p1[1] + 'A' + RO + ' ' + RO + ' 0 0 1 ' + p2[0] + ' ' + p2[1]
+          + 'L' + p3[0] + ' ' + p3[1] + 'A' + RI + ' ' + RI + ' 0 0 0 ' + p4[0] + ' ' + p4[1] + 'Z';
+      }
+      const segs = bands.map((b, i) => {
+        const a0 = ang(b.from), a1 = ang(i === bands.length - 1 ? 100 : bands[i + 1].from);
+        const k = fgKey(b.rating);
+        const c = FG_TONE[k] || FG_TONE.neutral;
+        const on = k === key;
+        return '<path d="' + arc(a0, a1) + '" fill="' + c[1] + '"' + (on ? ' stroke="' + c[0] + '" stroke-width="1.8"' : ' stroke="#fff" stroke-width="1.4"') + '/>';
+      }).join('');
+      const na = ang(val) * Math.PI / 180;
+      const tip = [(CX + 92 * Math.cos(na)).toFixed(1), (CY - 92 * Math.sin(na)).toFixed(1)];
+      const base = [(CX + 52 * Math.cos(na)).toFixed(1), (CY - 52 * Math.sin(na)).toFixed(1)];
+      const needle = '<line x1="' + base[0] + '" y1="' + base[1] + '" x2="' + tip[0] + '" y2="' + tip[1] + '" stroke="#2A251E" stroke-width="5.6" stroke-linecap="round"/>'
+        + '<circle cx="' + tip[0] + '" cy="' + tip[1] + '" r="3.2" fill="#2A251E"/>';
+      const txt = '<text x="160" y="148" text-anchor="middle" font-size="37" font-weight="800" fill="#33302A" style="letter-spacing:-1.6px" paint-order="stroke" stroke="#fff" stroke-width="5">' + Math.round(val) + '</text>'
+        + '<text x="160" y="167" text-anchor="middle" font-size="11" font-weight="750" fill="' + tone[0] + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + esc(FG_LABEL[key] || key) + '</text>'
+        + '<text x="22" y="188" text-anchor="middle" font-size="9.5" fill="#A79E92">0</text>'
+        + '<text x="298" y="188" text-anchor="middle" font-size="9.5" fill="#A79E92">100</text>';
+      const leg = '<div class="fg-legend">' + bands.map(b => {
+        const k = fgKey(b.rating);
+        const c = FG_TONE[k] || FG_TONE.neutral;
+        return '<div class="fg-leg' + (k === key ? ' on' : '') + '" style="--c:' + c[0] + '"><b>' + esc(b.label || FG_LABEL[k] || '') + '</b><span>' + esc(Number(b.from) + '–' + Number(b.to)) + '</span></div>';
+      }).join('') + '</div>';
+      const rows = [
+        ['전일 종가', fg.previousClose || fg.previous || fg.prevClose || fg.previous_close],
+        ['1주 전', fg.weekAgo || fg['1weekAgo'] || fg.week || fg.oneWeekAgo],
+        ['1개월 전', fg.monthAgo || fg['1monthAgo'] || fg.month || fg.oneMonthAgo],
+        ['1년 전', fg.yearAgo || fg['1yearAgo'] || fg.year || fg.oneYearAgo]
+      ].map(pair => {
+        const s = mktNum(pair[1]);
+        if(s == null) return '';
+        const k = (pair[1] && typeof pair[1] === 'object' && fgKey(pair[1].rating)) || fgKey(fgBandOf(s, bands).rating) || 'neutral';
+        const c = FG_TONE[k] || FG_TONE.neutral;
+        return '<div class="fg-row"><div class="fg-row-l"><b>' + esc(pair[0]) + '</b><em>' + esc(FG_LABEL[k] || k) + '</em></div>'
+          + '<div class="fg-badge" style="--c:' + c[0] + ';--f:' + c[1] + '">' + Math.round(s) + '</div></div>';
+      }).join('');
+      return '<div class="fg-card">'
+        + '<div class="fg-h"><div class="fg-k">CNN 공포·탐욱 지수<small>0 = 극단 공포 · 100 = 극단 탐욱</small></div>'
+        +   '<span class="fg-src">' + esc(fg.updatedLabel || '') + '</span></div>'
+        + '<svg class="fg-gauge" viewBox="0 0 320 196" role="img" aria-label="CNN 공포·탐욱 지수 ' + Math.round(val) + ' ' + esc(FG_LABEL[key] || key) + '">' + segs + needle + txt + '</svg>'
+        + leg
+        + '<div class="fg-rows">' + rows + '</div>'
+        + '<p class="fg-note">' + esc(fg.source || 'CNN Business') + (fg.url ? ' · <a href="' + esc(fg.url) + '" target="_blank" rel="noopener" style="color:var(--sage-d)">원문</a>' : '') + '</p>'
+        + '</div>';
+    }
     function sec(title, sub){
       return '<div class="mkt-sec"><b>'+esc(title)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div>';
     }
@@ -3603,8 +3867,10 @@ h1,h2,h3,p{margin:0}
         + '<div class="mkt-fv-cap"><b>'+esc(title)+'</b><span>'+esc(cap)+(cap?' · ':'')+'탭하면 크게</span></div>'
         + '</div>';
     }
+    const psy = vixBlock() + fgBlock(m.fearGreed);
     const pInd = '<div class="mkt-panel on" data-mp="ind">'
       + (us.length ? sec('미국 · 원자재 · 환율', m.updatedUs || '직전 미국장 종가') + grid(us) : '')
+      + (psy ? sec('시장 심리', '변동성 · 공포탐욕') + psy : '')
       + fvBlock(m.finvizMap, 'S&P 500 히트맵')
       + (kr.length ? sec('국내 시장 · 수급', m.updatedKr || '장중') + grid(kr) : '')
       + fvBlock(m.krxMap, 'KRX 시장 히트맵')

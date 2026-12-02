@@ -199,6 +199,91 @@
     "note": "미국·원자재는 12/2 정규장 종가, 국내는 12/2 장마감 값이에요. 히트맵은 S&P 500(12/2 종가)과 KRX(12/2 장마감)를 함께 담았습니다.",
     "updatedUs": "12/3 06:15 KST · 마감",
     "updatedKr": "12/2 16:52 KST · 장마감",
+    "fearGreed": {
+      "source": "CNN Business Fear & Greed",
+      "url": "https://edition.cnn.com/markets/fear-and-greed",
+      "asOf": "2026-12-03T07:53:15+09:00",
+      "updatedLabel": "12/3 07:53 KST · CNN",
+      "score": 32,
+      "rating": "fear",
+      "previousClose": {
+        "score": 34,
+        "rating": "fear"
+      },
+      "weekAgo": {
+        "score": 20,
+        "rating": "extreme fear"
+      },
+      "monthAgo": {
+        "score": 19,
+        "rating": "extreme fear"
+      },
+      "yearAgo": {
+        "score": 23,
+        "rating": "extreme fear"
+      },
+      "bands": [
+        {
+          "rating": "extreme fear",
+          "label": "극단 공포",
+          "from": 0,
+          "to": 24
+        },
+        {
+          "rating": "fear",
+          "label": "공포",
+          "from": 25,
+          "to": 44
+        },
+        {
+          "rating": "neutral",
+          "label": "중립",
+          "from": 45,
+          "to": 55
+        },
+        {
+          "rating": "greed",
+          "label": "탐욕",
+          "from": 56,
+          "to": 74
+        },
+        {
+          "rating": "extreme greed",
+          "label": "극단 탐욕",
+          "from": 75,
+          "to": 100
+        }
+      ]
+    },
+    "vix": {
+      "value": 18.38,
+      "change": "-4.57%",
+      "dir": "down",
+      "asOf": "12/2 종가",
+      "scaleMax": 40,
+      "zones": [
+        {
+          "label": "안정",
+          "from": 0,
+          "to": 15
+        },
+        {
+          "label": "보통",
+          "from": 15,
+          "to": 20
+        },
+        {
+          "label": "경계",
+          "from": 20,
+          "to": 30
+        },
+        {
+          "label": "공포",
+          "from": 30,
+          "to": 40
+        }
+      ]
+    },
     "indicators": {
       "us": [
         {
@@ -230,7 +315,7 @@
           "value": "18.38",
           "change": "-4.57%",
           "unit": "",
-          "note": "12/2 종가 · 공포 구간(20 아래)",
+          "note": "12/2 종가 · 보통 구간(15~20)",
           "dir": "down"
         },
         {
