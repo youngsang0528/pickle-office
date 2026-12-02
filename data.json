@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03T04:09:00+09:00",
+  "updated": "2026-12-03T06:20:00+09:00",
   "updatedBy": "피클",
   "greeting": "영상님, 입사 D-18예요. 오늘은 스마일라식 수술이 종일로 잡혀 있어요. 오전까지 비라 우산을 챙기고, 12시부터 갠대요.",
   "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다.",
@@ -197,66 +197,65 @@
     "_note": "증시 요약 핀의 데이터. indicators.us / indicators.kr 에 7종씩, haninvest·telegram 에 카드를 넣으면 시트 탭에 그대로 그려집니다.",
     "asOf": "2026-12-02",
     "status": "장마감 반영",
-    "note": "미국·원자재는 12/1 정규장 종가, 국내는 12/2 장마감 값이에요. 히트맵은 S&P 500(12/1 종가)과 KRX(12/2 장마감)를 함께 담았습니다.",
-    "updatedUs": "12/2 06:25 KST · 미국 12/1 정규장 종가",
+    "note": "미국·원자재는 12/2 정규장 종가, 국내는 12/2 장마감 값이에요. 히트맵은 S&P 500(12/2 종가)과 KRX(12/2 장마감)를 함께 담았습니다.",
+    "updatedUs": "12/3 06:15 KST · 마감",
     "updatedKr": "12/2 16:52 KST · 장마감",
-
     "indicators": {
       "us": [
         {
           "name": "S&P 500",
-          "value": "7,404.20",
-          "change": "+0.81%",
+          "value": "7,401.26",
+          "change": "-0.04%",
           "unit": "",
-          "note": "12/1 종가 · +59.47",
-          "dir": "up"
+          "note": "12/2 종가 · -2.94",
+          "dir": "down"
         },
         {
           "name": "나스닥",
-          "value": "24,800.05",
-          "change": "+1.31%",
+          "value": "24,689.01",
+          "change": "-0.45%",
           "unit": "",
-          "note": "12/1 종가 · 3일 연속 상승",
-          "dir": "up"
+          "note": "12/2 종가 · -111.03",
+          "dir": "down"
         },
         {
           "name": "필라델피아 반도체",
-          "value": "9,883.19",
-          "change": "+4.71%",
+          "value": "9,626.80",
+          "change": "-2.59%",
           "unit": "",
-          "note": "12/1 종가 · 3일 연속 상승",
-          "dir": "up"
+          "note": "12/2 종가 · -256.39",
+          "dir": "down"
         },
         {
           "name": "VIX",
-          "value": "19.26",
-          "change": "-12.30%",
+          "value": "18.38",
+          "change": "-4.57%",
           "unit": "",
-          "note": "공포 구간(20 아래)",
+          "note": "12/2 종가 · 공포 구간(20 아래)",
           "dir": "down"
         },
         {
           "name": "미 10년물",
-          "value": "5.054",
-          "change": "+13.1bp",
+          "value": "5.082",
+          "change": "+2.8bp",
           "unit": "%",
-          "note": "5% 재돌파 · 4.923→5.054",
+          "note": "12/2 종가 · 5.054→5.082",
           "dir": "up"
         },
         {
           "name": "원/달러",
-          "value": "1,326.00",
-          "change": "-3.00",
+          "value": "1,327.00",
+          "change": "-2.00",
           "unit": "원",
-          "note": "매매기준율 · -0.23%",
+          "note": "12/2 고시 · 1,329→1,327 (-0.15%)",
           "dir": "down"
         },
         {
           "name": "WTI",
-          "value": "86.46",
-          "change": "+0.06%",
+          "value": "87.41",
+          "change": "+1.16%",
           "unit": "달러",
-          "note": "12/1 +4.9% 급등분 유지",
+          "note": "12/2 종가 · +1.00",
           "dir": "up"
         }
       ],
@@ -320,10 +319,11 @@
       ]
     },
     "finvizMap": {
-      "image": "assets/finviz-map.png?v=20261202a",
+      "image": "assets/finviz-map.png?v=20261203a",
       "title": "S&P 500 히트맵",
-      "note": "12/1 종가 · 1일 등락률(+0.81%)",
-      "url": "https://finviz.com/map?t=sec"
+      "note": "12/2 종가 · 1일 등락률(-0.04%)",
+      "url": "https://finviz.com/map?t=sec",
+      "updated": "2026-12-03 06:15 KST"
     },
     "krxMap": {
       "image": "assets/krx-map.png?v=20261202b",
