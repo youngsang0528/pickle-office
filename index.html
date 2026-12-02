@@ -579,6 +579,12 @@ h1,h2,h3,p{margin:0}
 .mk-post-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:750;color:var(--ink)}
 .mk-post-k span{font-weight:600;color:var(--ink-3);font-size:10px;white-space:nowrap}
 .mk-post p{margin:4px 0 0;font-size:11.5px;color:#5A5347;line-height:1.55}
+.mkt-fv{display:block;margin:2px 0 2px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:inherit}
+.mkt-fv:active{opacity:.85}
+.mkt-fv img{display:block;width:100%;height:auto}
+.mkt-fv-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.mkt-fv-cap b{font-size:11px;font-weight:750}
+.mkt-fv-cap span{font-size:9.5px;color:var(--ink-3);text-align:right;line-height:1.35}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:6px}
 .form-grid .span2{grid-column:span 2}
 .field em{color:var(--danger);font-style:normal}
@@ -833,7 +839,7 @@ h1,h2,h3,p{margin:0}
 <script id="fallback-data" type="application/json">
 {
  "version": 1,
- "updated": "2026-12-02T11:32:00+09:00",
+ "updated": "2026-12-02T11:47:00+09:00",
  "updatedBy": "피클",
  "greeting": "영상님, 입사 D-19예요. 오늘은 외국어 pass 확인·파트너 운동·여친 200일 세 건이 종일로 잡혀 있어요. 아침 3℃라 따뜻하게 입고, 밤 비 소식에 우산도 챙기세요.",
  "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다.",
@@ -1035,7 +1041,7 @@ h1,h2,h3,p{margin:0}
    "title": "증시 요약",
    "kicker": "MARKET",
    "live": "market",
-   "text": "지표 14종(미국·원자재 7 + 국내 수급 7), 한균수 인사이트 4장, 텔레그램 3채널을 탭으로 나눠 담았어요.",
+   "text": "지표 14종(미국·원자재 7 + 국내 수급 7)과 S&P 500 히트맵, 한균수 인사이트 5장, 텔레그램 3채널을 탭으로 나눠 담았어요.",
    "go": "home",
    "cta": "홈으로"
   }
@@ -1165,6 +1171,12 @@ h1,h2,h3,p{margin:0}
     }
    ]
   },
+  "finvizMap": {
+   "image": "assets/finviz-map.png",
+   "title": "S&P 500 히트맵",
+   "note": "12/1 종가 · 섹터 시총·등락률",
+   "url": "https://finviz.com/map.ashx"
+  },
   "haninvest": [
    {
     "id": "morning",
@@ -1178,6 +1190,19 @@ h1,h2,h3,p{margin:0}
      "오늘 22:15 미국 11월 ADP 민간고용 발표"
     ],
     "url": "https://www.haninvest.co.kr/posts/insight-2026-12-02"
+   },
+   {
+    "id": "noon",
+    "label": "오전장 브리핑",
+    "date": "12/1 12:30",
+    "title": "12월 01일 오전장 브리핑 | 코스피 2.9% 상승·코스닥 1.1%…반도체·전력기기·조선 주도",
+    "summary": "11:50 기준 코스피 5,374.50(+2.94%), 코스닥 744.30(+1.05%). 미국 메모리 강세와 HBM 가격·수급 개선 전망이 대형 반도체를 끌어올리고 전력기기·조선으로 확산됐습니다. KODEX 200 +3.78% vs 코스닥150 +0.53%로 대형주 쏠림이 뚜렷.",
+    "points": [
+     "SK하이닉스 +6.63%·삼성전자 +3.23% — 대형반도체 확인군 +4.93%",
+     "전력기기 LS ELECTRIC +7.60%, 조선 삼성중공업 +8.34%(LNG선 3,326억 수주 공시)",
+     "오후 관전: 대형 반도체 상승폭 유지, 코스피·코스닥 격차, 삼성중공업 수상 데이터센터는 기대 단계"
+    ],
+    "url": "https://www.haninvest.co.kr/posts/noon-2026-12-01"
    },
    {
     "id": "gainers",
@@ -3492,8 +3517,15 @@ h1,h2,h3,p{margin:0}
     const tabs = [['ind','지표',us.length+kr.length],['han','인사이트',han.length],['tg','텔레그램',tg.length]];
     const tabBar = '<div class="mkt-tabs" id="mktTabs">' + tabs.map((t,i) =>
       '<button type="button" class="mkt-tab'+(i===0?' on':'')+'" data-mt="'+t[0]+'">'+esc(t[1])+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>').join('') + '</div>';
+    const fv = (m.finvizMap && m.finvizMap.image) ? m.finvizMap : null;
+    const fvHtml = fv
+      ? '<a class="mkt-fv" href="'+esc(fv.url||'https://finviz.com/map.ashx')+'" target="_blank" rel="noopener">'
+        + '<img src="'+esc(fv.image)+'" alt="'+esc(fv.title||'S&P 500 히트맵')+'" loading="lazy">'
+        + '<div class="mkt-fv-cap"><b>'+esc(fv.title||'S&P 500 히트맵')+'</b><span>'+esc(fv.note||'')+(fv.url?' · 원본 열기 ↗':'')+'</span></div></a>'
+      : '';
     const pInd = '<div class="mkt-panel on" data-mp="ind">'
       + (us.length ? sec('미국 · 원자재 · 환율', m.updatedUs || '직전 미국장 종가') + grid(us) : '')
+      + fvHtml
       + (kr.length ? sec('국내 시장 · 수급', m.updatedKr || '장중') + grid(kr) : '')
       + '<p class="mkt-hint">'+esc(m.source || '출처: 네이버 증권 · Yahoo Finance · 금융투자협회')+'</p>'
       + '</div>';
