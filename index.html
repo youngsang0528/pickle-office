@@ -579,12 +579,22 @@ h1,h2,h3,p{margin:0}
 .mk-post-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:750;color:var(--ink)}
 .mk-post-k span{font-weight:600;color:var(--ink-3);font-size:10px;white-space:nowrap}
 .mk-post p{margin:4px 0 0;font-size:11.5px;color:#5A5347;line-height:1.55}
-.mkt-fv{display:block;margin:2px 0 2px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:inherit}
+.mkt-fv{display:block;margin:2px 0 2px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;cursor:zoom-in}
 .mkt-fv:active{opacity:.85}
-.mkt-fv img{display:block;width:100%;height:auto}
-.mkt-fv-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}
+.mkt-fv img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.mkt-fv-cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--line);cursor:default}
 .mkt-fv-cap b{font-size:11px;font-weight:750}
 .mkt-fv-cap span{font-size:9.5px;color:var(--ink-3);text-align:right;line-height:1.35}
+.mkt-zoom{position:fixed;inset:0;z-index:150;background:rgba(22,19,15,.96);display:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mkt-zoom.on{display:block}
+.mkt-zoom-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:rgba(22,19,15,.94);color:#fff}
+.mkt-zoom-bar b{font-size:12.5px;font-weight:750;display:block}
+.mkt-zoom-bar .mkt-zoom-note{font-size:10px;color:rgba(255,255,255,.6);display:block;margin-top:2px;line-height:1.35}
+.mkt-zoom-act{display:flex;align-items:center;gap:8px;flex:none}
+.mkt-zoom-act a{color:#fff;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;opacity:.85}
+.mkt-zoom-act button{background:rgba(255,255,255,.14);border:0;color:#fff;font-size:13px;font-weight:750;line-height:1;padding:7px 11px;border-radius:999px}
+.mkt-zoom-body{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.mkt-zoom-body img{display:block;width:100%;height:auto}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:6px}
 .form-grid .span2{grid-column:span 2}
 .field em{color:var(--danger);font-style:normal}
@@ -839,7 +849,7 @@ h1,h2,h3,p{margin:0}
 <script id="fallback-data" type="application/json">
 {
  "version": 1,
- "updated": "2026-12-02T11:47:00+09:00",
+ "updated": "2026-12-02T12:30:00+09:00",
  "updatedBy": "피클",
  "greeting": "영상님, 입사 D-19예요. 오늘은 외국어 pass 확인·파트너 운동·여친 200일 세 건이 종일로 잡혀 있어요. 아침 3℃라 따뜻하게 입고, 밤 비 소식에 우산도 챙기세요.",
  "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다.",
@@ -1050,7 +1060,7 @@ h1,h2,h3,p{margin:0}
   "_note": "증시 요약 핀의 데이터. indicators.us / indicators.kr 에 7종씩, haninvest·telegram 에 카드를 넣으면 시트 탭에 그대로 그려집니다.",
   "asOf": "2026-12-02",
   "status": "장중 갱신",
-  "note": "미국·원자재는 12/1 정규장 종가, 국내는 12/2 11:58 장중 값이에요. 신용잔고만 금융투자협회 발표(11/30) 기준입니다.",
+  "note": "미국·원자재는 12/1 정규장 종가, 국내는 12/2 장중 값이에요. 히트맵은 S&P 500(12/1 종가)과 KRX(12/2 장중)를 함께 담았습니다.",
   "updatedUs": "12/2 06:25 KST · 미국 12/1 정규장 종가",
   "updatedKr": "12/2 11:58 KST · 장중",
   "indicators": {
@@ -1174,8 +1184,15 @@ h1,h2,h3,p{margin:0}
   "finvizMap": {
    "image": "assets/finviz-map.png",
    "title": "S&P 500 히트맵",
-   "note": "12/1 종가 · 섹터 시총·등락률",
-   "url": "https://finviz.com/map.ashx"
+   "note": "12/1 종가 · 1일 등락률(+0.81%)",
+   "url": "https://finviz.com/map?t=sec"
+  },
+  "krxMap": {
+   "image": "assets/krx-map.png",
+   "title": "KRX 시장 히트맵",
+   "caption": "12/2 12:23 장중 · 코스피 시가총액 상위 500종목",
+   "note": "면적은 시총, 색은 당일 등락률 · 출처 kospimap.com",
+   "url": "https://kospimap.com/map"
   },
   "haninvest": [
    {
@@ -1203,6 +1220,21 @@ h1,h2,h3,p{margin:0}
      "오후 관전: 대형 반도체 상승폭 유지, 코스피·코스닥 격차, 삼성중공업 수상 데이터센터는 기대 단계"
     ],
     "url": "https://www.haninvest.co.kr/posts/noon-2026-12-01"
+   },
+   {
+    "id": "close",
+    "label": "마감 시황",
+    "date": "12/1 16:00",
+    "title": "12월 1일 마감 시황 | 코스피 5,276.99(+1.07%)·코스닥 731.40(-0.70%)",
+    "summary": "미국 반도체 강세와 외국인 순매수에 코스피는 +1.07% 올랐지만 장중 5,393.06 고점에서 상승폭을 반납했어요. 코스닥은 하락 마감해 대형주와 중소형 성장주 온도 차가 이어졌습니다. 거래대금은 코스피 17조7,215억·코스닥 6조6,966억, 시장 온도계 51점(중립).",
+    "points": [
+     "수급: 코스피 외국인 +7,303억 / 개인 -12,636억 / 기관 -3,362억 · 코스닥 외국인 +1,206억",
+     "주도주: 삼성전자 +0.78%·SK하이닉스 +1.86%·삼성전기 +2.84%·SK스퀘어 +4.55%, 코스닥 장비주는 혼조",
+     "테마: 반도체·HBM 대형주 강세 지속, 수소·연료전지(비나텍·두산퓨얼셀) 신규 부각, 사이버보안 재부각",
+     "공시: 삼성중공업 3,326억 LNG선 · 세미파이브 286.5억 ASIC 설계 · 아이에스티이 62.1억 FOUP Cleaner",
+     "다음 거래일: 코스피 5,300 안착·코스닥 731 지지, 외국인 매수의 장비·부품 확산 여부"
+    ],
+    "url": "https://haninvest.co.kr/posts/close-2026-12-01"
    },
    {
     "id": "gainers",
@@ -1274,15 +1306,15 @@ h1,h2,h3,p{margin:0}
     "id": "tazastock",
     "channel": "타자",
     "handle": "@tazastock",
-    "time": "12/1 19:00",
-    "title": "테마동향 3건 (12/1 장중·마감 후)",
+    "time": "12/2 12:24",
+    "title": "테마동향 3건 (12/2 오전장 포함)",
     "summary": "",
     "posts": [
      {
       "label": "오전장 테마동향",
-      "time": "12/1 12:30",
-      "url": "https://t.me/tazastock/82350",
-      "summary": "강세: 요소수·SOFC·탈플라스틱·페라이트·생명보험·조선·우주항공·데이터센터. 약세: 카지노·항공/여행·면세점·홈쇼핑. SOFC는 블룸에너지 +18.03%와 스페이스X 데이터센터 전력공급 소식이 재료."
+      "time": "12/2 12:24",
+      "url": "https://t.me/tazastock/82445",
+      "summary": "강세: 전선·전력설비, 반도체(온디바이스AI·전력반도체·HBM·기판·장비), SOFC·수소, 제약/바이오, 생명보험, 우주태양광·스마트그리드·ESS. 약세: 카지노, 요소수, 보안, 양자암호, 리츠, 홈쇼핑, 제지, 탈플라스틱. 美 하원 BAAJA 법안 가결(249:176)로 송배전 인허가 완화 → 전선·전력기기 수주 가시성 부각, 엔비디아 지분 인수 검토·젠슨 황 청문회로 SOX +4.71%, 블룸에너지 +18.09%·스페이스X 4.3GW 연료전지 기대, 12월 임상·허가 이벤트로 바이오 선별 상승, 中 원정도박 방지 조례(2027.1.1 시행)로 카지노 약세."
      },
      {
       "label": "오후장 테마동향",
@@ -1299,7 +1331,7 @@ h1,h2,h3,p{margin:0}
     ]
    }
   ],
-  "source": "네이버 증권 · Yahoo Finance · 금융투자협회 · 한균수 인베스트 · 텔레그램",
+  "source": "네이버 증권 · Yahoo Finance · 금융투자협회 · 한균수 인베스트 · Finviz · kospimap.com · 텔레그램",
   "hint": "지표는 data.json 의 market.indicators.us / .kr 배열, 카드는 market.haninvest / .telegram 배열을 고치면 바로 반영돼요."
  },
  "chae": [
@@ -3301,7 +3333,60 @@ h1,h2,h3,p{margin:0}
   }
   $('#sheetClose').onclick = closeSheet;
   $('#backdrop').onclick = closeSheet;
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+  document.addEventListener('keydown', e => {
+    if(e.key !== 'Escape') return;
+    const zoom = document.getElementById('mktZoom');
+    if(zoom && zoom.classList.contains('on')) return;
+    closeSheet();
+  });
+
+  // 시장 히트맵 확대 보기(라이트박스)
+  (function(){
+    const ov = document.createElement('div');
+    ov.className = 'mkt-zoom';
+    ov.id = 'mktZoom';
+    ov.innerHTML = '<div class="mkt-zoom-bar"><div><b></b><span class="mkt-zoom-note"></span></div>'
+      + '<div class="mkt-zoom-act"><a target="_blank" rel="noopener">원본 ↗</a><button type="button" aria-label="닫기">닫기</button></div></div>'
+      + '<div class="mkt-zoom-body"><img alt=""></div>';
+    document.body.appendChild(ov);
+    const titleEl = ov.querySelector('.mkt-zoom-bar b');
+    const noteEl = ov.querySelector('.mkt-zoom-note');
+    const imgEl = ov.querySelector('.mkt-zoom-body img');
+    const linkEl = ov.querySelector('.mkt-zoom-act a');
+    let prevOverflow = '';
+    function closeZoom(){
+      ov.classList.remove('on');
+      document.body.style.overflow = prevOverflow;
+    }
+    function openZoom(el){
+      imgEl.src = el.getAttribute('data-zoom-src') || '';
+      imgEl.alt = el.getAttribute('data-zoom-title') || '';
+      titleEl.textContent = el.getAttribute('data-zoom-title') || '';
+      const note = el.getAttribute('data-zoom-note') || '';
+      noteEl.textContent = note;
+      noteEl.style.display = note ? '' : 'none';
+      const url = el.getAttribute('data-zoom-url') || '';
+      if(url){ linkEl.href = url; linkEl.style.display = ''; } else { linkEl.style.display = 'none'; }
+      prevOverflow = document.body.style.overflow;
+      ov.classList.add('on');
+      ov.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+    ov.querySelector('.mkt-zoom-act button').onclick = closeZoom;
+    ov.addEventListener('click', e => { if(e.target === ov) closeZoom(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && ov.classList.contains('on')) closeZoom(); });
+    document.addEventListener('click', e => {
+      const el = e.target.closest ? e.target.closest('[data-zoom-src]') : null;
+      if(!el) return;
+      e.preventDefault();
+      openZoom(el);
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      const el = document.activeElement;
+      if(el && el.matches && el.matches('[data-zoom-src]')){ e.preventDefault(); openZoom(el); }
+    });
+  })();
 
   function fieldHtml(f, v){
     const id = 'f_' + f.key;
@@ -3517,16 +3602,20 @@ h1,h2,h3,p{margin:0}
     const tabs = [['ind','지표',us.length+kr.length],['han','인사이트',han.length],['tg','텔레그램',tg.length]];
     const tabBar = '<div class="mkt-tabs" id="mktTabs">' + tabs.map((t,i) =>
       '<button type="button" class="mkt-tab'+(i===0?' on':'')+'" data-mt="'+t[0]+'">'+esc(t[1])+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>').join('') + '</div>';
-    const fv = (m.finvizMap && m.finvizMap.image) ? m.finvizMap : null;
-    const fvHtml = fv
-      ? '<a class="mkt-fv" href="'+esc(fv.url||'https://finviz.com/map.ashx')+'" target="_blank" rel="noopener">'
-        + '<img src="'+esc(fv.image)+'" alt="'+esc(fv.title||'S&P 500 히트맵')+'" loading="lazy">'
-        + '<div class="mkt-fv-cap"><b>'+esc(fv.title||'S&P 500 히트맵')+'</b><span>'+esc(fv.note||'')+(fv.url?' · 원본 열기 ↗':'')+'</span></div></a>'
-      : '';
+    function fvBlock(fv, fallback){
+      if(!fv || !fv.image) return '';
+      const title = fv.title || fallback || '시장 히트맵';
+      const cap = fv.caption || fv.note || '';
+      return '<div class="mkt-fv" role="button" tabindex="0" data-zoom-src="'+esc(fv.image)+'" data-zoom-title="'+esc(title)+'" data-zoom-note="'+esc(fv.note||'')+'" data-zoom-url="'+esc(fv.url||'')+'">'
+        + '<img src="'+esc(fv.image)+'" alt="'+esc(title)+'" loading="lazy" decoding="async">'
+        + '<div class="mkt-fv-cap"><b>'+esc(title)+'</b><span>'+esc(cap)+(cap?' · ':'')+'탭하면 크게</span></div>'
+        + '</div>';
+    }
     const pInd = '<div class="mkt-panel on" data-mp="ind">'
       + (us.length ? sec('미국 · 원자재 · 환율', m.updatedUs || '직전 미국장 종가') + grid(us) : '')
-      + fvHtml
+      + fvBlock(m.finvizMap, 'S&P 500 히트맵')
       + (kr.length ? sec('국내 시장 · 수급', m.updatedKr || '장중') + grid(kr) : '')
+      + fvBlock(m.krxMap, 'KRX 시장 히트맵')
       + '<p class="mkt-hint">'+esc(m.source || '출처: 네이버 증권 · Yahoo Finance · 금융투자협회')+'</p>'
       + '</div>';
     const pHan = '<div class="mkt-panel" data-mp="han">'
