@@ -333,13 +333,13 @@
       ]
     },
     "finvizMap": {
-      "image": "assets/finviz-map.png",
+      "image": "assets/finviz-map.png?v=20261202a",
       "title": "S&P 500 히트맵",
       "note": "12/1 종가 · 1일 등락률(+0.81%)",
       "url": "https://finviz.com/map?t=sec"
     },
     "krxMap": {
-      "image": "assets/krx-map.png",
+      "image": "assets/krx-map.png?v=20261202a",
       "title": "KRX 시장 히트맵",
       "caption": "12/2 12:23 장중 · 코스피 시가총액 상위 500종목",
       "note": "면적은 시총, 색은 당일 등락률 · 출처 kospimap.com",
