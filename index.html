@@ -548,6 +548,37 @@ h1,h2,h3,p{margin:0}
 .mkt-note{display:flex;gap:8px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:linear-gradient(135deg,#FBF2DC,#FDF8EC);border:1px solid #F1E5C9;font-size:12.5px;color:#4E4331;line-height:1.55}
 .mkt-note b{color:#7A6134}
 .mkt-hint{font-size:11px;color:var(--ink-3);line-height:1.5;margin:9px 2px 2px}
+.mkt-caption{font-size:11px;color:var(--ink-2);line-height:1.55;margin:0 2px 10px}
+.mkt-tabs{display:flex;gap:4px;background:#F1ECE2;border-radius:14px;padding:4px;margin:2px 0 12px}
+.mkt-tab{flex:1;border:0;background:none;border-radius:11px;padding:8px 4px 7px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.15;cursor:pointer}
+.mkt-tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(122,100,70,.10)}
+.mkt-tab i{display:block;font-style:normal;font-size:9.5px;font-weight:650;color:var(--ink-3);margin-top:2px}
+.mkt-panel{display:none}
+.mkt-panel.on{display:block}
+.mkt-sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 8px}
+.mkt-panel > .mkt-sec:first-child{margin-top:2px}
+.mkt-sec b{font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+.mkt-sec span{font-size:10.5px;color:var(--ink-3);text-align:right;line-height:1.35}
+.mkt-card .mkt-n{font-size:9.5px;color:var(--ink-3);margin-top:3px;line-height:1.35}
+.mkt-v.sm{font-size:15.5px}
+.mkt-v.xs{font-size:12.5px;letter-spacing:-.04em}
+.mkt-card .mkt-c{margin-top:4px;font-size:10.5px;font-weight:650}
+.mk-card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px;text-decoration:none;color:inherit}
+.mk-card:active{background:var(--bg-soft)}
+.mk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mk-tag{font-size:10.5px;font-weight:750;color:var(--sage-d);background:var(--sage-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.mk-tag.alt{color:#8A7442;background:var(--butter)}
+.mk-when{font-size:10px;color:var(--ink-3);white-space:nowrap}
+.mk-t{font-size:13.5px;font-weight:750;line-height:1.42;letter-spacing:-.02em;color:var(--ink)}
+.mk-s{font-size:12px;color:#5A5347;line-height:1.6;margin-top:5px}
+.mk-pts{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.mk-pts li{position:relative;padding-left:10px;font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.mk-pts li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+.mk-link{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;color:var(--sage-d)}
+.mk-post{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+.mk-post-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:750;color:var(--ink)}
+.mk-post-k span{font-weight:600;color:var(--ink-3);font-size:10px;white-space:nowrap}
+.mk-post p{margin:4px 0 0;font-size:11.5px;color:#5A5347;line-height:1.55}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:6px}
 .form-grid .span2{grid-column:span 2}
 .field em{color:var(--danger);font-style:normal}
@@ -3398,31 +3429,81 @@ h1,h2,h3,p{margin:0}
       +     '<div class="pin-live-n">'+(nextEv ? esc(nextEv.title || '행사') + (evDd !== null ? ' · ' + esc(ddayLabel(evDd)) : '') : '템플릿 5종으로 새 행사를 만들 수 있어요')+'</div></div>'
       + '</div>';
   }
-  // 증시 요약 핀: data.json 의 market 객체(items)를 요약 카드로 그림
+  // 증시 요약 핀: 지표(미국·국내) / 한균수 인사이트 / 텔레그램 3탭
   function pinMarket(){
     const m = (DATA && DATA.market && typeof DATA.market === 'object') ? DATA.market : {};
-    const items = Array.isArray(m.items) ? m.items : [];
+    const ind = (m.indicators && typeof m.indicators === 'object') ? m.indicators : {};
+    const us = Array.isArray(ind.us) ? ind.us : [];
+    const kr = Array.isArray(ind.kr) ? ind.kr : [];
+    const han = Array.isArray(m.haninvest) ? m.haninvest : [];
+    const tg = Array.isArray(m.telegram) ? m.telegram : [];
     const asOf = m.asOf ? String(m.asOf).slice(0,10).replace(/-/g,'.') : '';
     const head = '<div class="mkt-head"><span class="mkt-date">'+esc(asOf ? asOf + ' 기준' : '업데이트 전')+'</span>'
       + '<span class="mkt-state">'+esc(m.status || '값 입력 전')+'</span></div>';
-    if(!items.length){
-      return head + '<p class="mkt-hint">data.json 의 <b>market.items</b> 에 지표를 넣으면 여기에 카드로 보여요.</p>';
+    if(!us.length && !kr.length && !han.length && !tg.length){
+      return head + '<p class="mkt-hint">data.json 의 <b>market.indicators</b> 에 지표를 넣으면 여기에 카드로 보여요.</p>';
     }
-    const cards = items.map(it => {
-      const v = it.value == null ? '' : String(it.value);
+    function mktCard(it){
+      const v = it.value == null ? '' : String(it.value).trim();
       const filled = !!v && v !== '—' && v !== '-';
       const chg = it.change == null ? '' : String(it.change).trim();
-      const dir = !chg ? '' : (/^[-−]/.test(chg) ? ' down' : (/^[+]/.test(chg) ? ' up' : ''));
-      const sub = filled ? (chg || it.note || '') : (it.note || '자리표시자');
+      const dir = it.dir ? String(it.dir) : (!chg ? '' : (/^[-−]/.test(chg) ? 'down' : (/^[+]/.test(chg) ? 'up' : '')));
+      const size = !filled ? '' : (v.length > 12 ? ' xs' : (v.length > 8 ? ' sm' : ''));
       return '<div class="mkt-card'+(filled?' filled':'')+'">'
         + '<div class="mkt-k">'+esc(it.name||'')+'</div>'
-        + '<div class="mkt-v">'+esc(filled ? v : '—')+(filled && it.unit ? '<span class="mkt-u">'+esc(it.unit)+'</span>' : '')+'</div>'
-        + (sub ? '<div class="mkt-c'+dir+'">'+esc(sub)+'</div>' : '')
+        + '<div class="mkt-v'+size+'">'+esc(filled ? v : '확인 중')+(filled && it.unit ? '<span class="mkt-u">'+esc(it.unit)+'</span>' : '')+'</div>'
+        + (chg ? '<div class="mkt-c'+(dir ? ' '+dir : '')+'">'+esc(chg)+'</div>' : '')
+        + (it.note ? '<div class="mkt-n">'+esc(it.note)+'</div>' : '')
         + '</div>';
-    }).join('');
-    return head + '<div class="mkt-grid">'+cards+'</div>'
-      + (m.note ? '<div class="mkt-note"><span aria-hidden="true">💡</span><div>'+esc(m.note)+'</div></div>' : '')
-      + '<p class="mkt-hint">'+esc(!m.hint ? 'data.json 의 market.items 배열에 지표를 추가하면 이 시트에 그대로 카드로 나타나요.' : m.hint)+'</p>';
+    }
+    function grid(list){ return '<div class="mkt-grid">'+list.map(mktCard).join('')+'</div>'; }
+    function sec(title, sub){
+      return '<div class="mkt-sec"><b>'+esc(title)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div>';
+    }
+    function pts(list){
+      return (Array.isArray(list) && list.length)
+        ? '<ul class="mk-pts">'+list.map(x => '<li>'+esc(x)+'</li>').join('')+'</ul>' : '';
+    }
+    function insCard(c){
+      return '<a class="mk-card" href="'+esc(c.url||'#')+'" target="_blank" rel="noopener">'
+        + '<div class="mk-top"><span class="mk-tag">'+esc(c.label||'한균수')+'</span><span class="mk-when">'+esc(c.date||'')+'</span></div>'
+        + '<div class="mk-t">'+esc(c.title||'')+'</div>'
+        + (c.summary ? '<div class="mk-s">'+esc(c.summary)+'</div>' : '')
+        + pts(c.points)
+        + '<span class="mk-link">원문 보기 ↗</span></a>';
+    }
+    function tgCard(c){
+      const posts = Array.isArray(c.posts) ? c.posts : [];
+      let body = '';
+      if(posts.length){
+        body = posts.map(po => '<div class="mk-post">'
+          + '<div class="mk-post-k">'+esc(po.label||'')+'<span>'+esc(po.time||'')+'</span></div>'
+          + '<p>'+esc(po.summary||'')+'</p>'
+          + '<a class="mk-link" href="'+esc(po.url||'#')+'" target="_blank" rel="noopener">메시지 열기 ↗</a></div>').join('');
+      } else {
+        body = (c.summary ? '<div class="mk-s">'+esc(c.summary)+'</div>' : '') + pts(c.points)
+          + (c.url ? '<a class="mk-link" href="'+esc(c.url)+'" target="_blank" rel="noopener">메시지 열기 ↗</a>' : '');
+      }
+      return '<div class="mk-card">'
+        + '<div class="mk-top"><span class="mk-tag alt">'+esc(c.channel||'')+'</span><span class="mk-when">'+esc(c.time||'')+'</span></div>'
+        + '<div class="mk-t">'+esc(c.title||'')+'</div>'
+        + body + '</div>';
+    }
+    const tabs = [['ind','지표',us.length+kr.length],['han','인사이트',han.length],['tg','텔레그램',tg.length]];
+    const tabBar = '<div class="mkt-tabs" id="mktTabs">' + tabs.map((t,i) =>
+      '<button type="button" class="mkt-tab'+(i===0?' on':'')+'" data-mt="'+t[0]+'">'+esc(t[1])+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>').join('') + '</div>';
+    const pInd = '<div class="mkt-panel on" data-mp="ind">'
+      + (us.length ? sec('미국 · 원자재 · 환율', m.updatedUs || '직전 미국장 종가') + grid(us) : '')
+      + (kr.length ? sec('국내 시장 · 수급', m.updatedKr || '장중') + grid(kr) : '')
+      + '<p class="mkt-hint">'+esc(m.source || '출처: 네이버 증권 · Yahoo Finance · 금융투자협회')+'</p>'
+      + '</div>';
+    const pHan = '<div class="mkt-panel" data-mp="han">'
+      + (han.length ? han.map(insCard).join('') : '<p class="mkt-hint">한균수 인사이트 카드가 아직 없어요.</p>') + '</div>';
+    const pTg = '<div class="mkt-panel" data-mp="tg">'
+      + (tg.length ? tg.map(tgCard).join('') : '<p class="mkt-hint">텔레그램 요약 카드가 아직 없어요.</p>') + '</div>';
+    return head
+      + (m.note ? '<p class="mkt-caption">'+esc(m.note)+'</p>' : '')
+      + tabBar + pInd + pHan + pTg;
   }
   function pinSheet(p){
     const items = Array.isArray(p.items) ? p.items : [];
@@ -3445,6 +3526,14 @@ h1,h2,h3,p{margin:0}
       onMount: () => {
         $('#pinClose').onclick = closeSheet;
         $('#pinGo').onclick = () => { closeSheet(); showView(p.go || 'home'); };
+        const bar = $('#mktTabs');
+        if(bar) bar.addEventListener('click', e => {
+          const b = e.target.closest('[data-mt]');
+          if(!b) return;
+          $$('#mktTabs [data-mt]').forEach(x => x.classList.toggle('on', x === b));
+          $$('[data-mp]').forEach(x => x.classList.toggle('on', x.dataset.mp === b.dataset.mt));
+          $('#sheetBody').scrollTop = 0;
+        });
       }
     });
   }
