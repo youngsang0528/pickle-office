@@ -900,7 +900,7 @@ h1,h2,h3,p{margin:0}
 <script id="fallback-data" type="application/json">
 {
  "version": 1,
- "updated": "2026-12-03T09:52:10+09:00",
+ "updated": "2026-12-03T11:59:00+09:00",
  "updatedBy": "피클",
  "greeting": "영상님, 입사 D-18예요. 오늘은 스마일라식 수술과 식단 설계가 종일로 잡혀 있어요. 오전 10시까지 이슬비라 우산을 챙기고, 밤엔 5℃까지 내려가요.",
  "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다.",
@@ -1104,11 +1104,11 @@ h1,h2,h3,p{margin:0}
  ],
  "market": {
   "_note": "증시 요약 핀의 데이터. indicators.us / indicators.kr 에 7종씩, haninvest·telegram 에 카드를 넣으면 시트 탭에 그대로 그려집니다.",
-  "asOf": "2026-12-02",
-  "status": "장마감 반영",
-  "note": "미국·원자재는 12/2 정규장 종가, 국내는 12/2 장마감 값이에요. 히트맵은 S&P 500(12/2 종가)과 KRX(12/2 장마감)를 함께 담았습니다.",
+  "asOf": "2026-12-03",
+  "status": "장중",
+  "note": "미국·원자재는 12/2 정규장 종가, 국내는 12/3 장중(11:58) 값이에요. 히트맵은 S&P 500(12/2 종가)과 KRX(12/3 장중)를 함께 담았습니다.",
   "updatedUs": "12/3 06:15 KST · 마감",
-  "updatedKr": "12/2 16:52 KST · 장마감",
+  "updatedKr": "12/3 11:58 KST · 장중",
   "fearGreed": {
    "source": "CNN Business Fear & Greed",
    "url": "https://edition.cnn.com/markets/fear-and-greed",
@@ -1256,58 +1256,58 @@ h1,h2,h3,p{margin:0}
    "kr": [
     {
      "name": "코스피",
-     "value": "5,348.86",
-     "change": "+1.22%",
+     "value": "5,474.47",
+     "change": "+2.35%",
      "unit": "",
-     "note": "12/2 장마감 · +64.28pt",
+     "note": "12/3 장중 · +125.61pt",
      "dir": "up"
     },
     {
      "name": "코스닥",
-     "value": "732.20",
-     "change": "+0.07%",
+     "value": "748.02",
+     "change": "+2.16%",
      "unit": "",
-     "note": "12/2 장마감 · +0.48pt",
+     "note": "12/3 장중 · +15.82pt",
      "dir": "up"
     },
     {
      "name": "외국인 순매수",
-     "value": "+1조 1,368억",
+     "value": "+434억",
      "change": "순매수",
      "unit": "",
-     "note": "코스피 +9,541 · 코스닥 +1,826억",
+     "note": "코스피 -97 · 코스닥 +531억",
      "dir": "up"
     },
     {
-     "name": "기관 순매도",
-     "value": "-1조 1,345억",
-     "change": "순매도",
+     "name": "기관 순매수",
+     "value": "+8,872억",
+     "change": "순매수",
      "unit": "",
-     "note": "코스피 -9,940 · 코스닥 -1,405억",
-     "dir": "down"
+     "note": "코스피 +8,210 · 코스닥 +662억",
+     "dir": "up"
     },
     {
      "name": "외국인 선물",
-     "value": "+456계약",
+     "value": "+2,215계약",
      "change": "순매수",
      "unit": "",
-     "note": "코스피200 선물 · 12/2 기준",
+     "note": "코스피200 선물 · 20분 지연",
      "dir": "up"
     },
     {
      "name": "프로그램 매매",
-     "value": "+1,021억",
+     "value": "+407억",
      "change": "순매수",
      "unit": "",
-     "note": "코스피+코스닥 · 차익 -839 · 비차익 +1,860억",
+     "note": "코스피+코스닥 · 차익 +1,277 · 비차익 -874억",
      "dir": "up"
     },
     {
      "name": "신용잔고",
-     "value": "24.54조",
+     "value": "24.14조",
      "change": "12/1 기준",
      "unit": "",
-     "note": "코스피+코스닥 · 전일 -2,248억",
+     "note": "코스피+코스닥 · 전일 +2,250억",
      "dir": ""
     }
    ]
@@ -1320,9 +1320,9 @@ h1,h2,h3,p{margin:0}
    "updated": "2026-12-03 06:15 KST"
   },
   "krxMap": {
-   "image": "assets/krx-map.png?v=20261202b",
+   "image": "assets/krx-map.png?v=20261203a",
    "title": "KRX 시장 히트맵",
-   "caption": "12/2 장마감 · 코스피 시가총액 상위 500종목",
+   "caption": "12/3 장중 · 코스피 시가총액 상위 500종목",
    "note": "면적은 시총, 색은 당일 등락률 · 출처 kospimap.com",
    "url": "https://kospimap.com/map"
   },
