@@ -944,7 +944,7 @@ h1,h2,h3,p{margin:0}
 <script id="fallback-data" type="application/json">
 {
  "version": 1,
- "updated": "2026-12-04T16:39:20+09:00",
+ "updated": "2026-12-04T17:30:39+09:00",
  "updatedBy": "피클",
  "greeting": "영상님, 입사 D-17이에요. 오늘은 11:30 병원 예약이 있고, 한투 비위행위 확인 동의가 12/6(일) 마감이라 D-2로 다가왔어요. 아침 2℃(체감 1℃)까지 떨어지니 머플러까지 챙기고, 낮 10℃ 일교차에 대비해 겹쳐 입으세요.",
  "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다.",
@@ -1177,7 +1177,7 @@ h1,h2,h3,p{margin:0}
    "x": 57,
    "y": 23,
    "title": "책장 · 체험단과 블로그",
-   "text": "신청 1건(익선동목장, 12/11 발표)과 참여 가능한 서울권 캠페인 6곳을 모았어요. 매일 10:30에 자동으로 확인하고, 선정되면 구글 캘린더에 일정이 들어갑니다.",
+   "text": "신청한 체험단의 발표·방문·포스팅 일정과 참여 가능한 서울권 캠페인을 한눈에. 매일 10:30에 자동으로 확인하고, 선정되면 구글 캘린더에 일정이 들어갑니다.",
    "go": "blog",
    "live": "blog",
    "kicker": "체험단 · 블로그",
@@ -1833,7 +1833,7 @@ h1,h2,h3,p{margin:0}
   }
  ],
  "blog": {
-  "updated": "2026-12-04T17:45:00+09:00",
+  "updated": "2026-12-04T17:30:39+09:00",
   "autoCheck": "매일 10:30 자동 확인",
   "note": "서울권만 모읍니다(경기·지방 제외). apply = 신청·진행 중인 체험단, open = 참여 가능한 서울권 캠페인. 블로그 탭과 홈 '체험단·블로그' 핀이 이 값을 그대로 그립니다. 스케줄 '🍽️ 체험단 추천·선정 업데이트'가 매일 10:30에 갱신하고, 선정되면 구글 캘린더에 방문 일정을 넣습니다.",
   "apply": [
@@ -3395,9 +3395,10 @@ h1,h2,h3,p{margin:0}
     // 요약 3칸
     const annD = bs.nextAnn ? ddayOf(bs.nextAnn.announced) : null;
     const closing = bs.open.filter(c => c.deadline && daysBetween(t, c.deadline) <= 2);
+    const doneN = bs.merged.length - bs.inProg.length;
     $('#blogSummary').innerHTML =
         '<div class="bs lilac"><div class="bs-k">신청 · 진행 중</div><div class="bs-v">'+bs.merged.length+'건</div>'
-      +   '<div class="bs-n">'+(bs.inProg.length ? '포스팅 전 ' + bs.inProg.length + '건' : '진행 중인 건 없어요')+'</div></div>'
+      +   '<div class="bs-n">'+(doneN ? '포스팅 전 ' + bs.inProg.length + ' · 완료 ' + doneN : (bs.inProg.length ? '포스팅 전 ' + bs.inProg.length + '건' : '아직 없음'))+'</div></div>'
       + '<div class="bs"><div class="bs-k">다음 발표</div><div class="bs-v">'+(bs.nextAnn ? esc(fmtMD(bs.nextAnn.announced)) + (annD!==null?' · '+esc(ddayLabel(annD)):'') : '—')+'</div>'
       +   '<div class="bs-n">'+(bs.nextAnn ? esc(bs.nextAnn.name||'') : '발표 예정이 없어요')+'</div></div>'
       + '<div class="bs mint"><div class="bs-k">참여 가능 · 서울권</div><div class="bs-v">'+bs.open.length+'곳</div>'
@@ -4071,7 +4072,7 @@ h1,h2,h3,p{margin:0}
       +     '<div class="pin-live-v">'+(s.nextAnn ? esc(fmtMD(s.nextAnn.announced)) + ' · ' + esc(ddayLabel(annD)) : '—')+'</div>'
       +     '<div class="pin-live-n">'+(s.nextAnn ? esc(s.nextAnn.name || '') : '발표 예정 없음')+'</div></div>'
       +   '<div class="pin-live-item sky"><div class="pin-live-k">자동 확인</div>'
-      +     '<div class="pin-live-v" style="font-size:13px">'+esc(bd.autoCheck)+'</div>'
+      +     '<div class="pin-live-v" style="font-size:13px">'+esc(String(bd.autoCheck).replace(/\s*자동\s*확인\s*$/, ''))+'</div>'
       +     '<div class="pin-live-n">'+(bd.updated ? esc(fmtUpdated(bd.updated)) : '아직 확인 전')+'</div></div>'
       + '</div>'
       + (top.length ? '<div class="pin-camps">' + top.map(c => '<a class="pin-camp" href="'+esc(c.link||'#')+'" target="_blank" rel="noopener"><b>'+esc(c.name||'')+'</b><span>'+esc(c.area||'')+(c.deadline?' · 마감 '+esc(fmtMD(c.deadline)):'')+'</span></a>').join('') + '</div>' : '');
