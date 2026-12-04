@@ -1145,16 +1145,16 @@ h1,h2,h3,p{margin:0}
    "title": "증시 요약",
    "kicker": "MARKET",
    "live": "market",
-   "text": "지표 14종(미국·원자재 7 + 국내 수급 7)과 S&P 500·KRX 히트맵, 한균수 인사이트 5장(마감시황 포함), 텔레그램 3채널을 탭으로 나눠 담았어요.",
+   "text": "지표 15종(미국·원자재·비트코인 8 + 국내 수급 7)과 S&P 500·KRX 히트맵, 한균수 인사이트 5장(마감시황 포함), 텔레그램 3채널을 탭으로 나눠 담았어요.",
    "go": "home",
    "cta": "홈으로"
   }
  ],
  "market": {
-  "_note": "증시 요약 핀의 데이터. indicators.us / indicators.kr 에 7종씩, haninvest·telegram 에 카드를 넣으면 시트 탭에 그대로 그려집니다.",
+  "_note": "증시 요약 핀의 데이터. indicators.us 8종(비트코인 포함) / indicators.kr 7종, haninvest·telegram 에 카드를 넣으면 시트 탭에 그대로 그려집니다.",
   "asOf": "2026-12-03",
   "status": "장마감",
-  "note": "미국·원자재는 12/3 정규장 종가, 국내는 12/3 장마감(15:45) 값이에요. 히트맵은 S&P 500(12/3 종가)과 KRX(12/3 장마감)를 함께 담았습니다.",
+  "note": "미국·원자재는 12/3 정규장 종가, 국내는 12/3 장마감(15:45) 값이에요. 비트코인은 12/4 11:47 KST 실시간 시세(업비트 원화 병기)고, 히트맵은 S&P 500(12/3 종가)과 KRX(12/3 장마감)를 함께 담았습니다.",
   "updatedUs": "12/4 06:14 KST · 마감",
   "updatedKr": "12/3 15:47 KST · 장마감",
   "fearGreed": {
@@ -1298,6 +1298,15 @@ h1,h2,h3,p{margin:0}
      "change": "-3.17%",
      "unit": "달러",
      "note": "12/3 종가 · -2.76",
+     "dir": "down"
+    },
+    {
+     "id": "btc",
+     "name": "비트코인 (BTC)",
+     "value": "$51,807",
+     "change": "-12.62%",
+     "unit": "",
+     "note": "12/4 11:47 KST · 24h · 업비트 7,055만원",
      "dir": "down"
     }
    ],
@@ -3968,7 +3977,7 @@ h1,h2,h3,p{margin:0}
     }
     const psy = vixBlock() + fgBlock(m.fearGreed);
     const pInd = '<div class="mkt-panel on" data-mp="ind">'
-      + (us.length ? sec('미국 · 원자재 · 환율', m.updatedUs || '직전 미국장 종가') + grid(us) : '')
+      + (us.length ? sec('미국 · 원자재 · 환율 · 코인', m.updatedUs || '직전 미국장 종가') + grid(us) : '')
       + (psy ? sec('시장 심리', '변동성 · 공포탐욕') + psy : '')
       + fvBlock(m.finvizMap, 'S&P 500 히트맵')
       + (kr.length ? sec('국내 시장 · 수급', m.updatedKr || '장중') + grid(kr) : '')
