@@ -393,6 +393,40 @@ h1,h2,h3,p{margin:0}
 .st-visit{background:#FBF1D9;color:#8E6F2C}
 .st-post{background:#E8F0E5;color:var(--sage-d)}
 .st-apply{background:#F3EEF9;color:#6C5A93}
+.blog-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 16px}
+.bs{background:linear-gradient(150deg,#FBF1D9,#F7EAC9);border:1px solid #F0E2BE;border-radius:16px;padding:10px 11px;min-width:0}
+.bs.mint{background:linear-gradient(150deg,#EFF5EA,#E3EDDD);border-color:#DCE8D4}
+.bs.lilac{background:linear-gradient(150deg,#F2EEF9,#EAE4F6);border-color:#E2DAF1}
+.bs-k{font-size:10.5px;font-weight:650;color:#8A7442;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs.mint .bs-k{color:#5F7A61}
+.bs.lilac .bs-k{color:#6C5A93}
+.bs-v{font-size:15.5px;font-weight:790;letter-spacing:-.045em;margin-top:3px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs-n{font-size:10.5px;color:#7A7268;margin-top:2px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blog-sec{margin-bottom:20px}
+.blog-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 9px}
+.blog-sec-head h3{font-size:14.5px;font-weight:780;letter-spacing:-.03em}
+.blog-sec-head .sub{font-size:10.5px;color:var(--ink-3);text-align:right;line-height:1.4}
+.blog-grid{display:grid;gap:10px}
+.blog-grid .entry{margin-bottom:0}
+.b-card .b-rows{display:grid;gap:3px;margin-top:8px;background:#FBF8F1;border:1px solid #F1EBDF;border-radius:12px;padding:8px 10px}
+.b-row{display:flex;gap:8px;font-size:11.5px;line-height:1.5}
+.b-row span{flex:0 0 58px;color:var(--ink-3);font-size:10.8px;padding-top:1px}
+.b-row b{font-weight:650;color:#4C463D;min-width:0;word-break:keep-all}
+.b-auto{font-size:9.5px;font-weight:750;color:#5F7A61;background:#E8F0E5;border-radius:999px;padding:2px 7px;letter-spacing:-.02em}
+.b-note{margin-top:8px;font-size:10.8px;line-height:1.5;color:#6C5A93;background:#F2EEF9;border:1px solid #E6DFF3;border-radius:10px;padding:7px 9px;word-break:keep-all}
+.camp{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow-sm)}
+.camp.urgent{border-color:#EFD9B8;background:linear-gradient(180deg,#FFFDF7,#FFF7E8)}
+.camp-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.camp-area{font-size:10.5px;color:var(--ink-3)}
+.camp-dday{margin-left:auto;font-size:10.5px;font-weight:750;color:#6C7A62;background:#EFF5EA;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.camp-dday.hot{color:#9A5B2C;background:#FBEDDD}
+.camp .e-title{font-size:13.5px}
+.camp .b-rows{margin-top:7px}
+.camp .e-actions{margin-top:8px}
+.pin-camps{display:grid;gap:6px;margin:2px 0 10px}
+.pin-camp{display:flex;align-items:baseline;gap:8px;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 11px;text-decoration:none;color:inherit}
+.pin-camp b{font-size:12px;font-weight:700;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin-camp span{font-size:10.5px;color:var(--ink-3);white-space:nowrap;flex:0 0 auto}
 
 /* ---------- health ---------- */
 .hstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -682,8 +716,10 @@ h1,h2,h3,p{margin:0}
   .chae-wrap{column-count:2;column-gap:14px}
   .cat{break-inside:avoid}
   #chaeList{column-count:2;column-gap:14px}
-  #hantuBody,#blogBody{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-  #hantuBody .entry,#blogBody .entry{margin-bottom:0}
+  #hantuBody{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .blog-grid{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .blog-sum{grid-template-columns:repeat(3,1fr);max-width:640px}
+  #hantuBody .entry{margin-bottom:0}
   .view-head h2{font-size:23px}
   .sheet{max-width:560px;border-radius:24px;bottom:24px}
   .form-grid{grid-template-columns:1fr 1fr 1fr}
@@ -788,9 +824,17 @@ h1,h2,h3,p{margin:0}
         <h2>체험단 · 블로그</h2>
         <button class="add-btn" id="blogAdd">+ 신규</button>
       </div>
-      <div class="chips" id="blogFilter"></div>
-      <div id="blogBody"></div>
-      <p class="small muted" style="padding:8px 4px">상태는 눌러서 바로 다음 단계로 넘길 수 있어요.</p>
+      <div class="blog-sum" id="blogSummary"></div>
+      <div class="blog-sec">
+        <div class="blog-sec-head"><h3>신청 · 진행 중</h3><span class="sub" id="blogApplySub"></span></div>
+        <div class="chips" id="blogFilter"></div>
+        <div class="blog-grid" id="blogBody"></div>
+      </div>
+      <div class="blog-sec">
+        <div class="blog-sec-head"><h3>참여 가능 · 서울권</h3><span class="sub" id="blogOpenSub"></span></div>
+        <div class="blog-grid" id="blogOpenBody"></div>
+        <p class="small muted" style="padding:8px 4px 0">매일 10:30에 마감·새 캠페인을 자동으로 확인해 갱신하고, 선정되면 구글 캘린더에 방문 일정을 넣어요. 경기·지방은 넣지 않고 서울권만 모읍니다.</p>
+      </div>
     </section>
 
     <!-- ============ HEALTH ============ -->
@@ -1133,8 +1177,11 @@ h1,h2,h3,p{margin:0}
    "x": 57,
    "y": 23,
    "title": "책장 · 체험단과 블로그",
-   "text": "강남맛집·레뷰 체험단 신청부터 방문, 포스팅 마감까지 한눈에. 지금은 [샘플] 2건이 들어 있어요.",
-   "go": "blog"
+   "text": "신청 1건(익선동목장, 12/11 발표)과 참여 가능한 서울권 캠페인 6곳을 모았어요. 매일 10:30에 자동으로 확인하고, 선정되면 구글 캘린더에 일정이 들어갑니다.",
+   "go": "blog",
+   "live": "blog",
+   "kicker": "체험단 · 블로그",
+   "cta": "블로그 탭 열기"
   },
   {
    "id": "market",
@@ -1785,6 +1832,113 @@ h1,h2,h3,p{margin:0}
    ]
   }
  ],
+ "blog": {
+  "updated": "2026-12-04T17:45:00+09:00",
+  "autoCheck": "매일 10:30 자동 확인",
+  "note": "서울권만 모읍니다(경기·지방 제외). apply = 신청·진행 중인 체험단, open = 참여 가능한 서울권 캠페인. 블로그 탭과 홈 '체험단·블로그' 핀이 이 값을 그대로 그립니다. 스케줄 '🍽️ 체험단 추천·선정 업데이트'가 매일 10:30에 갱신하고, 선정되면 구글 캘린더에 방문 일정을 넣습니다.",
+  "apply": [
+   {
+    "id": "b-ikseondong-mrblog-1158608",
+    "name": "익선동목장 종로본점",
+    "platform": "미블",
+    "site": "mrblog.net",
+    "area": "종로 · 익선동",
+    "station": "종로3가역",
+    "status": "신청완료",
+    "offer": "4만원 식사권 (이베리코 베요타 갈비살 필수, 2인)",
+    "applied": 0,
+    "quota": 5,
+    "deadline": "2026-12-10",
+    "announced": "2026-12-11",
+    "visitWindow": "월~금 12:00~17:00 (주말 불가, 최소 1일 전 예약)",
+    "reviewPeriod": "2026-12-12 ~ 2026-12-24 (방문 후 4일 내)",
+    "link": "https://www.mrblog.net/campaigns/1158608",
+    "badge": "선정 시 구글 캘린더 자동 추가 연동됨 · 매일 10:30 자동 확인",
+    "memo": "신청 완료. 12/11(금) 발표 예정."
+   }
+  ],
+  "open": [
+   {
+    "id": "키싸 바",
+    "name": "키싸 바",
+    "platform": "미블",
+    "site": "mrblog.net",
+    "area": "중구 을지로",
+    "offer": "디저트 1 + 칵테일 2잔 (6만원 상당, 2인)",
+    "applied": 2,
+    "quota": 5,
+    "deadline": "2026-12-09",
+    "visitWindow": "월~금 18:30 / 일 17:00 (토 불가, 1일 전 문자예약)",
+    "link": "https://www.mrblog.net/campaigns/1158305"
+   },
+   {
+    "id": "딜런 위스키 LP바",
+    "name": "딜런 위스키 LP바",
+    "platform": "리뷰플레이스",
+    "site": "reviewplace.co.kr",
+    "area": "중구 을지로",
+    "offer": "4만원 이용권 (2인 안주 + 주류)",
+    "applied": 6,
+    "quota": 5,
+    "deadline": "2026-12-06",
+    "visitWindow": "월~목 18~24시 · 금·토 18~02시 (일 휴점, 2일 전 네이버예약)",
+    "link": "https://www.reviewplace.co.kr/pr/?id=324281"
+   },
+   {
+    "id": "파리지엥퍼퓸 공방",
+    "name": "파리지엥퍼퓸 공방",
+    "platform": "리뷰플레이스",
+    "site": "reviewplace.co.kr",
+    "area": "종로 삼청동",
+    "offer": "향수 50ml 또는 디퓨저 150ml 원데이클래스",
+    "applied": 14,
+    "quota": 5,
+    "deadline": "2026-12-07",
+    "visitWindow": "화~일 12~17시 (월 휴무, 1:1 예약)",
+    "link": "https://www.reviewplace.co.kr/pr/?id=324359"
+   },
+   {
+    "id": "그릭베이 한산빌딩점",
+    "name": "그릭베이 한산빌딩점",
+    "platform": "리뷰플레이스",
+    "site": "reviewplace.co.kr",
+    "area": "중구 시청",
+    "offer": "겨울메뉴 1 + 샌드위치 1 + 요거트 1 + 음료 2",
+    "applied": 32,
+    "quota": 8,
+    "deadline": "2026-12-06",
+    "announced": "2026-12-07",
+    "visitWindow": "평일 9~11시 · 14~16시 (2일 전 예약, 주차 1시간)",
+    "link": "https://www.reviewplace.co.kr/pr/?id=323967"
+   },
+   {
+    "id": "스타치로",
+    "name": "스타치로",
+    "platform": "리뷰플레이스",
+    "site": "reviewplace.co.kr",
+    "area": "중구 충무로",
+    "offer": "3만원 자유이용권",
+    "applied": 16,
+    "quota": 3,
+    "deadline": "2026-12-06",
+    "visitWindow": "매일 10~14시 (2일 전 예약, 주차·포장 불가, 공휴일 불가)",
+    "link": "https://www.reviewplace.co.kr/pr/?id=314739"
+   },
+   {
+    "id": "석교식당 종로본점",
+    "name": "석교식당 종로본점",
+    "platform": "레뷰",
+    "site": "revu.net",
+    "area": "종로 관철동",
+    "offer": "식사 2 + 안주 1 (2~3명)",
+    "applied": 32,
+    "quota": 5,
+    "deadline": "2026-12-10",
+    "visitWindow": "매일 11~20시 (예약 없이 방문)",
+    "link": "https://www.revu.net/campaign/1448908"
+   }
+  ]
+ },
  "hantu": {
   "_note": "한투 탭의 루틴·행사 템플릿 정의. routine 은 첫 실행 때만 체크리스트로 복사되고(이후 사용자가 수정), types 는 행사 만들기 폼·체크항목·표 구성에 쓰입니다. 실제 이름·연락처는 넣지 말고 [대괄호] 자리표시자만 사용하세요.",
   "routine": [
@@ -2461,7 +2615,7 @@ h1,h2,h3,p{margin:0}
   }
 
   /* ---------- storage ---------- */
-  function emptyDB(){ return {meetings:[], tasks:[], blog:[], health:[], exercises:[], chae:{}, routine:{seeded:false, items:[], checks:{}}, events:[], seeded:false}; }
+  function emptyDB(){ return {meetings:[], tasks:[], blog:[], blogStatus:{}, health:[], exercises:[], chae:{}, routine:{seeded:false, items:[], checks:{}}, events:[], seeded:false}; }
   function loadDB(){
     try{
       const raw = localStorage.getItem(LS_KEY);
@@ -2470,7 +2624,8 @@ h1,h2,h3,p{margin:0}
       const db = emptyDB();
       if(Array.isArray(o.meetings)) db.meetings = o.meetings;
       if(Array.isArray(o.tasks)) db.tasks = o.tasks;
-      if(Array.isArray(o.blog)) db.blog = o.blog;
+      if(Array.isArray(o.blog)) db.blog = o.blog.filter(b => !b || !b.sample);
+      if(o.blogStatus && typeof o.blogStatus === 'object') db.blogStatus = o.blogStatus;
       if(Array.isArray(o.health)) db.health = o.health;
       if(Array.isArray(o.exercises)) db.exercises = o.exercises;
       if(Array.isArray(o.events)) db.events = o.events;
@@ -2519,18 +2674,6 @@ h1,h2,h3,p{margin:0}
       id:'sample_t2', sample:true,
       category:'미팅', title:'1월 정기 미팅 잡을 운용사 3곳 정리',
       due: ymd(addDays(t,26)), memo:'', done:false
-    });
-    DB.blog.push({
-      id:'sample_b1', sample:true,
-      platform:'강남맛집', name:'역삼동 스테이크하우스 온더테이블',
-      status:'선정', visit: ymd(addDays(t,6)), due: ymd(addDays(t,13)),
-      offer:'2인 스테이크 세트 + 와인 1병', link:'', memo:'원고 2,000자·사진 8장 이상, 링크 삽입 필수'
-    });
-    DB.blog.push({
-      id:'sample_b2', sample:true,
-      platform:'레뷰', name:'성수동 베이커리 밀도',
-      status:'신청', visit:'', due:'',
-      offer:'브런치 2인', link:'', memo:'선정 결과 12/3 발표 예정'
     });
     DB.health.push({
       id:'sample_h1', sample:true, date: ymd(addDays(t,-2)),
@@ -2680,7 +2823,9 @@ h1,h2,h3,p{margin:0}
     const dd = DATA.dday && DATA.dday.date ? ddayOf(DATA.dday.date) : null;
     const today = todayWorkouts();
     const wk = workoutsThisWeek();
-    const blogActive = DB.blog.filter(b => b.status !== '포스팅완료').length;
+    const bst = blogStats();
+    const blogActive = bst.inProg.length;
+    const blogAnnD = bst.nextAnn ? ddayOf(bst.nextAnn.announced) : null;
     const mtg = DB.meetings.filter(m => m.status === '예정').length;
     const tsk = DB.tasks.filter(t => !t.done).length;
     const evN = (DB.events || []).filter(e => e.status !== '완료').length;
@@ -2688,7 +2833,7 @@ h1,h2,h3,p{margin:0}
     const cards = [
       {cls:'mint', emoji:'📋', title:'피클이 챙기는 중', desc:c.todo+'건 남았어요.<br>급한 건 '+(DATA.chae&&DATA.chae[0]? (DATA.chae[0].items||[]).filter(i=>!chaeState(i.id).done).length : 0)+'건이에요.', btn:'To-do list 보기', go:'chae'},
       {cls:'butter', emoji:'💼', title:'한투 기관영업', desc:'입사 '+(dd===null?'—':ddayLabel(dd))+'<br>약속 '+mtg+' · 할 일 '+tsk+' · 행사 '+evN, btn:'한투 열기', go:'hantu'},
-      {cls:'lilac', emoji:'✍️', title:'체험단 · 블로그', desc:'진행 중 '+blogActive+'건<br>'+(DB.blog.filter(b=>b.status==='선정').length)+'건은 포스팅 준비', btn:'블로그 열기', go:'blog'},
+      {cls:'lilac', emoji:'✍️', title:'체험단 · 블로그', desc:'진행 중 '+blogActive+'건<br>'+(bst.nextAnn ? '다음 발표 '+fmtMD(bst.nextAnn.announced)+(blogAnnD!==null?' · '+ddayLabel(blogAnnD):'') : '참여 가능 서울권 '+bst.open.length+'곳'), btn:'블로그 열기', go:'blog'},
       {cls:'pink', emoji:'💪', title:'오늘 헬스', desc:(today.length?'오늘 '+recTotals(today).sets+'세트 · '+today.length+'종목':'아직 기록 없음')+'<br>이번 주 '+wk+'회', btn:(today.length?'이어서 기록':'기록하기'), go:'health'}
     ];
     $('#quickCards').innerHTML = cards.map(cd =>
@@ -3112,43 +3257,171 @@ h1,h2,h3,p{margin:0}
   /* ---------- render: blog ---------- */
   const BLOG_STEPS = ['신청','선정','방문완료','포스팅완료'];
   let blogFilter = 'all';
+  function blogData(){
+    const b = (DATA && DATA.blog && typeof DATA.blog === 'object') ? DATA.blog : {};
+    return {
+      apply: Array.isArray(b.apply) ? b.apply : [],
+      open: Array.isArray(b.open) ? b.open : [],
+      updated: b.updated || '',
+      autoCheck: b.autoCheck || '매일 10:30 자동 확인',
+      note: b.note || ''
+    };
+  }
+  function blogStepIdx(s){
+    s = String(s || '');
+    if(s.indexOf('포스팅') >= 0) return 3;
+    if(s.indexOf('방문') >= 0) return 2;
+    if(s.indexOf('선정') >= 0) return 1;
+    return 0;
+  }
+  // data.json(자동) + 이 기기에 직접 넣은 체험단을 한 목록으로
+  function blogMerged(){
+    const remote = blogData().apply.map(b => {
+      const o = Object.assign({}, b, {remote:true});
+      const ov = (DB.blogStatus || {})[o.id];
+      if(ov) o.status = ov;
+      return o;
+    });
+    const seen = {};
+    remote.forEach(b => { if(b.link) seen[b.link] = 1; if(b.id) seen['id:'+b.id] = 1; });
+    const local = (DB.blog || []).filter(b => !b.sample && !(b.link && seen[b.link]) && !(b.id && seen['id:'+b.id]));
+    return remote.concat(local);
+  }
+  function blogOpenList(){
+    const t = todayStr();
+    const used = {};
+    blogData().apply.forEach(a => { if(a.link) used[a.link] = 1; });
+    return blogData().open
+      .filter(c => (!c.deadline || c.deadline >= t) && !(c.link && used[c.link]))
+      .slice().sort((a,b) => String(a.deadline||'9999').localeCompare(String(b.deadline||'9999')));
+  }
+  function blogStats(){
+    const merged = blogMerged();
+    const t = todayStr();
+    const inProg = merged.filter(b => blogStepIdx(b.status) < 3);
+    const byDate = k => inProg.filter(b => b[k] && b[k] >= t).sort((a,b) => String(a[k]).localeCompare(String(b[k])))[0] || null;
+    return {merged: merged, inProg: inProg, open: blogOpenList(), nextAnn: byDate('announced'), nextDue: byDate('due'), nextVisit: byDate('visit')};
+  }
+  // 구글 캘린더에 방문 초안을 미리 채워 여는 링크 (저장은 캘린더에서 한 번 더 확인)
+  function blogCalendarHref(b){
+    let d = b.visit || '';
+    if(!d && b.reviewPeriod){ const m = String(b.reviewPeriod).match(/(\d{4}-\d{2}-\d{2})/); if(m) d = m[1]; }
+    if(!d && b.announced && parseYMD(b.announced)) d = ymd(addDays(parseYMD(b.announced), 1));
+    if(!d) d = todayStr();
+    const start = String(d).replace(/-/g,'');
+    const end = ymd(addDays(parseYMD(d), 1)).replace(/-/g,'');
+    const details = [
+      b.offer ? '제공: ' + b.offer : '',
+      b.visitWindow ? '방문 가능: ' + b.visitWindow : '',
+      b.reviewPeriod ? '리뷰 기간: ' + b.reviewPeriod : '',
+      '방문일을 정한 뒤 날짜를 고쳐 저장하세요.',
+      b.link || ''
+    ].filter(Boolean).join('\n');
+    const p = new URLSearchParams();
+    p.set('action','TEMPLATE');
+    p.set('text','[체험단] ' + (b.name||'') + ' 방문');
+    p.set('dates', start + '/' + end);
+    p.set('details', details);
+    if(b.area || b.station) p.set('location', [b.area, b.station].filter(Boolean).join(' · '));
+    return 'https://calendar.google.com/calendar/render?' + p.toString();
+  }
+  function blogAppliedCard(b){
+    const idx = blogStepIdx(b.status);
+    const stepName = BLOG_STEPS[idx];
+    const stCls = {'신청':'st-apply','선정':'st-sel','방문완료':'st-visit','포스팅완료':'st-post'}[stepName] || '';
+    const annD = b.announced ? ddayOf(b.announced) : null;
+    const visitD = b.visit ? ddayOf(b.visit) : null;
+    const dueD = b.due ? ddayOf(b.due) : null;
+    const deadD = b.deadline ? ddayOf(b.deadline) : null;
+    const nq = (b.applied != null && b.quota != null) ? (b.applied + '/' + b.quota + '명') : '';
+    return '<article class="entry b-card'+(idx >= 3 ? ' done' : '')+'" data-bid="'+esc(b.id||'')+'">'
+      + '<div class="b-cover">'
+      +   '<span class="pf">'+esc(b.platform||'기타')+'</span>'
+      +   (b.remote ? '<span class="b-auto">자동</span>' : (b.sample ? '<span class="sample">샘플</span>' : ''))
+      +   '<span class="status '+stCls+'" style="margin-left:auto">'+esc(b.status||'신청')+'</span>'
+      + '</div>'
+      + '<div class="e-title">'+esc(b.name||'')+'</div>'
+      + (b.area || b.station ? '<div class="e-line">' + (b.area?'<span>📍 '+esc(b.area)+'</span>':'') + (b.station?'<span>🚇 '+esc(b.station)+'</span>':'') + '</div>' : '')
+      + (b.offer ? '<div class="e-sub" style="margin-top:5px">🎁 '+esc(b.offer)+'</div>' : '')
+      + '<div class="b-rows">'
+      +   (b.announced?'<div class="b-row"><span>발표</span><b>'+esc(fmtMDW(b.announced))+(annD!==null&&annD>=0?' · '+ddayLabel(annD):'')+'</b></div>':'')
+      +   (b.visit?'<div class="b-row"><span>방문</span><b>'+esc(fmtMDW(b.visit))+(visitD!==null?(visitD>=0?' · '+ddayLabel(visitD):' · 지남'):'')+'</b></div>':'')
+      +   (b.due?'<div class="b-row"><span>포스팅</span><b>'+esc(fmtMDW(b.due))+(dueD!==null?(dueD>=0?' · '+ddayLabel(dueD):' · 지남'):'')+'</b></div>':'')
+      +   (b.visitWindow?'<div class="b-row"><span>방문 가능</span><b>'+esc(b.visitWindow)+'</b></div>':'')
+      +   (b.reviewPeriod?'<div class="b-row"><span>리뷰 기간</span><b>'+esc(b.reviewPeriod)+'</b></div>':'')
+      +   (nq?'<div class="b-row"><span>신청/모집</span><b>'+esc(nq)+'</b></div>':'')
+      +   (b.deadline?'<div class="b-row"><span>모집 마감</span><b>'+esc(fmtMDW(b.deadline))+(deadD!==null&&deadD>=0?' · '+ddayLabel(deadD):'')+'</b></div>':'')
+      + '</div>'
+      + (b.memo?'<div class="e-story">'+esc(b.memo)+'</div>':'')
+      + '<div class="steps">'+BLOG_STEPS.map((s,i)=>'<span class="step'+(i<=idx?' on':'')+'" title="'+esc(s)+'"></span>').join('')+'</div>'
+      + '<div class="step-labels">'+BLOG_STEPS.map(s=>'<span>'+s+'</span>').join('')+'</div>'
+      + '<div class="e-actions">'
+      +   (b.link?'<a class="mini" href="'+esc(b.link)+'" target="_blank" rel="noopener">원문 ↗</a>':'')
+      +   (b.remote?'<a class="mini" href="'+esc(blogCalendarHref(b))+'">📅 캘린더에 추가</a>':'')
+      +   '<button class="mini" data-act="blog-next">'+(idx < BLOG_STEPS.length-1 ? (b.remote ? '다음 단계' : '다음 → '+BLOG_STEPS[idx+1]) : '처음으로')+'</button>'
+      +   (!b.remote ? '<button class="mini" data-act="blog-edit">수정</button><button class="mini warn" data-act="blog-del">삭제</button>' : '')
+      +   (idx >= BLOG_STEPS.length-1 ? '<span class="small muted">포스팅 완료</span>' : '')
+      + '</div>'
+      + (b.badge?'<div class="b-note">'+esc(b.badge)+'</div>':'')
+      + '</article>';
+  }
+  function blogCampCard(c){
+    const t = todayStr();
+    const dd = c.deadline ? daysBetween(t, c.deadline) : null;
+    const urgent = dd !== null && dd <= 2;
+    const nq = (c.applied != null && c.quota != null) ? (c.applied + '/' + c.quota + '명') : '';
+    return '<article class="camp'+(urgent?' urgent':'')+'">'
+      + '<div class="camp-top"><span class="pf">'+esc(c.platform||'기타')+'</span>'
+      +   (c.area?'<span class="camp-area">'+esc(c.area)+'</span>':'')
+      +   (dd!==null?'<span class="camp-dday'+(urgent?' hot':'')+'">'+(dd>=0?'마감 '+ddayLabel(dd):'마감 지남')+'</span>':'')+'</div>'
+      + '<div class="e-title">'+esc(c.name||'')+'</div>'
+      + (c.offer?'<div class="e-sub" style="margin-top:4px">🎁 '+esc(c.offer)+'</div>':'')
+      + '<div class="b-rows">'
+      +   (nq?'<div class="b-row"><span>신청/모집</span><b>'+esc(nq)+'</b></div>':'')
+      +   (c.visitWindow?'<div class="b-row"><span>방문</span><b>'+esc(c.visitWindow)+'</b></div>':'')
+      +   (c.deadline?'<div class="b-row"><span>마감</span><b>'+esc(fmtMDW(c.deadline))+'</b></div>':'')
+      +   (c.announced?'<div class="b-row"><span>발표</span><b>'+esc(fmtMDW(c.announced))+'</b></div>':'')
+      + '</div>'
+      + '<div class="e-actions">'
+      +   (c.link?'<a class="mini" href="'+esc(c.link)+'" target="_blank" rel="noopener">캠페인 보기 ↗</a>':'<span class="small muted">링크 없음</span>')
+      +   (c.site?'<span class="small muted">'+esc(c.site)+'</span>':'')
+      + '</div></article>';
+  }
   function renderBlog(){
-    const counts = {all: DB.blog.length};
-    BLOG_STEPS.forEach(s => counts[s] = DB.blog.filter(b => b.status === s).length);
+    const bs = blogStats();
+    const t = todayStr();
+    const bd = blogData();
+
+    // 요약 3칸
+    const annD = bs.nextAnn ? ddayOf(bs.nextAnn.announced) : null;
+    const closing = bs.open.filter(c => c.deadline && daysBetween(t, c.deadline) <= 2);
+    $('#blogSummary').innerHTML =
+        '<div class="bs lilac"><div class="bs-k">신청 · 진행 중</div><div class="bs-v">'+bs.merged.length+'건</div>'
+      +   '<div class="bs-n">'+(bs.inProg.length ? '포스팅 전 ' + bs.inProg.length + '건' : '진행 중인 건 없어요')+'</div></div>'
+      + '<div class="bs"><div class="bs-k">다음 발표</div><div class="bs-v">'+(bs.nextAnn ? esc(fmtMD(bs.nextAnn.announced)) + (annD!==null?' · '+esc(ddayLabel(annD)):'') : '—')+'</div>'
+      +   '<div class="bs-n">'+(bs.nextAnn ? esc(bs.nextAnn.name||'') : '발표 예정이 없어요')+'</div></div>'
+      + '<div class="bs mint"><div class="bs-k">참여 가능 · 서울권</div><div class="bs-v">'+bs.open.length+'곳</div>'
+      +   '<div class="bs-n">'+(closing.length ? esc(fmtMD(closing[0].deadline)) + '까지 ' + closing.length + '곳 마감' : '마감 임박 없음')+'</div></div>';
+
+    $('#blogApplySub').textContent = bs.merged.length ? '발표·방문·포스팅 일정을 D-day로' : '';
+
+    // 필터 칩 (단계 기준)
+    const counts = {all: bs.merged.length};
+    BLOG_STEPS.forEach((s,i) => counts[s] = bs.merged.filter(b => blogStepIdx(b.status) === i).length);
     $('#blogFilter').innerHTML = ['all'].concat(BLOG_STEPS).map(s =>
       '<button class="chip'+(blogFilter===s?' on':'')+'" data-bfilter="'+s+'">'+(s==='all'?'전체':s)+'<span class="n">'+counts[s]+'</span></button>'
     ).join('');
 
-    let list = DB.blog.slice().sort((a,b) => String(a.due||a.visit||'9999').localeCompare(String(b.due||b.visit||'9999')));
-    if(blogFilter !== 'all') list = list.filter(b => b.status === blogFilter);
+    let list = bs.merged.slice().sort((a,b) => String(a.due||a.visit||a.announced||a.deadline||'9999').localeCompare(String(b.due||b.visit||b.announced||b.deadline||'9999')));
+    if(blogFilter !== 'all') list = list.filter(b => blogStepIdx(b.status) === BLOG_STEPS.indexOf(blogFilter));
+    $('#blogBody').innerHTML = list.length ? list.map(blogAppliedCard).join('')
+      : '<div class="empty">'+(bs.merged.length ? '이 단계에 있는 체험단이 없어요.' : '신청한 체험단이 없어요. 오른쪽 위 <b>+ 신규</b>로 추가하거나 아래 참여 가능 목록에서 골라보세요.')+'</div>';
 
-    $('#blogBody').innerHTML = list.length ? list.map(b => {
-      const idx = Math.max(0, BLOG_STEPS.indexOf(b.status));
-      const dueD = b.due ? ddayOf(b.due) : null;
-      const visitD = b.visit ? ddayOf(b.visit) : null;
-      const stCls = {'신청':'st-apply','선정':'st-sel','방문완료':'st-visit','포스팅완료':'st-post'}[b.status] || '';
-      return '<article class="entry" data-bid="'+esc(b.id)+'">'
-        + '<div class="b-cover">'
-        +   '<span class="pf">'+esc(b.platform||'기타')+'</span>'
-        +   (b.sample?'<span class="sample">[샘플]</span>':'')
-        +   '<span class="status '+stCls+'" style="margin-left:auto">'+esc(b.status||'신청')+'</span>'
-        + '</div>'
-        + '<div class="e-title">'+esc(b.name||'')+'</div>'
-        + '<div class="e-line">'
-        +   (b.visit?'<span>🚪 방문 '+esc(fmtMDW(b.visit))+(visitD!==null&&visitD>=0?' · '+ddayLabel(visitD):'')+'</span>':'')
-        +   (b.due?'<span>⏳ 포스팅 '+esc(fmtMDW(b.due))+(dueD!==null?(dueD>=0?' · '+ddayLabel(dueD):' · 지남'):'')+'</span>':'')
-        + '</div>'
-        + (b.offer?'<div class="e-sub" style="margin-top:5px">🎁 '+esc(b.offer)+'</div>':'')
-        + (b.memo?'<div class="e-story">'+esc(b.memo)+'</div>':'')
-        + (b.link?'<div class="e-line"><a href="'+esc(b.link)+'" target="_blank" rel="noopener">🔗 링크 열기</a></div>':'')
-        + '<div class="steps">'+BLOG_STEPS.map((s,i) => '<span class="step'+(i<=idx?' on':'')+'"></span>').join('')+'</div>'
-        + '<div class="step-labels">'+BLOG_STEPS.map(s=>'<span>'+s+'</span>').join('')+'</div>'
-        + '<div class="e-actions">'
-        +   (idx < BLOG_STEPS.length-1 ? '<button class="mini" data-act="blog-next">다음 단계 → '+BLOG_STEPS[idx+1]+'</button>' : '<span class="small muted">완료된 체험단이에요</span>')
-        +   '<button class="mini" data-act="blog-edit">수정</button>'
-        +   '<button class="mini warn" data-act="blog-del">삭제</button>'
-        + '</div></article>';
-    }).join('') : '<div class="empty">등록된 체험단이 없어요. 오른쪽 위 <b>+ 신규</b>로 추가하세요.</div>';
+    // 참여 가능 · 서울권
+    const open = bs.open;
+    $('#blogOpenSub').textContent = open.length ? open.length + '곳 · ' + (bd.updated ? fmtUpdated(bd.updated) : '매일 갱신') : '';
+    $('#blogOpenBody').innerHTML = open.length ? open.map(blogCampCard).join('')
+      : '<div class="empty">지금 신청 가능한 서울권 캠페인이 없어요. 매일 10:30에 다시 확인해요.</div>';
   }
 
   /* ---------- health: 종목 라이브러리 ---------- */
@@ -3779,6 +4052,30 @@ h1,h2,h3,p{margin:0}
       +     '<div class="pin-live-n">'+(nextEv ? esc(nextEv.title || '행사') + (evDd !== null ? ' · ' + esc(ddayLabel(evDd)) : '') : '템플릿 5종으로 새 행사를 만들 수 있어요')+'</div></div>'
       + '</div>';
   }
+  // 체험단·블로그 핀: 신청 현황과 참여 가능한 서울권 캠페인을 실시간 요약
+  function pinLiveBlog(){
+    const s = blogStats();
+    const t = todayStr();
+    const annD = s.nextAnn ? ddayOf(s.nextAnn.announced) : null;
+    const closing = s.open.filter(c => c.deadline && daysBetween(t, c.deadline) <= 2);
+    const top = s.open.slice(0, 3);
+    const bd = blogData();
+    return '<div class="pin-live">'
+      +   '<div class="pin-live-item lilac"><div class="pin-live-k">신청 · 진행 중</div>'
+      +     '<div class="pin-live-v">'+s.merged.length+'건</div>'
+      +     '<div class="pin-live-n">'+(s.inProg.length ? '포스팅 전 ' + s.inProg.length + '건' : '진행 중인 건 없어요')+'</div></div>'
+      +   '<div class="pin-live-item mint"><div class="pin-live-k">참여 가능 · 서울권</div>'
+      +     '<div class="pin-live-v">'+s.open.length+'곳</div>'
+      +     '<div class="pin-live-n">'+(closing.length ? closing.length + '곳이 3일 내 마감' : '마감 임박 없음')+'</div></div>'
+      +   '<div class="pin-live-item"><div class="pin-live-k">다음 발표</div>'
+      +     '<div class="pin-live-v">'+(s.nextAnn ? esc(fmtMD(s.nextAnn.announced)) + ' · ' + esc(ddayLabel(annD)) : '—')+'</div>'
+      +     '<div class="pin-live-n">'+(s.nextAnn ? esc(s.nextAnn.name || '') : '발표 예정 없음')+'</div></div>'
+      +   '<div class="pin-live-item sky"><div class="pin-live-k">자동 확인</div>'
+      +     '<div class="pin-live-v" style="font-size:13px">'+esc(bd.autoCheck)+'</div>'
+      +     '<div class="pin-live-n">'+(bd.updated ? esc(fmtUpdated(bd.updated)) : '아직 확인 전')+'</div></div>'
+      + '</div>'
+      + (top.length ? '<div class="pin-camps">' + top.map(c => '<a class="pin-camp" href="'+esc(c.link||'#')+'" target="_blank" rel="noopener"><b>'+esc(c.name||'')+'</b><span>'+esc(c.area||'')+(c.deadline?' · 마감 '+esc(fmtMD(c.deadline)):'')+'</span></a>').join('') + '</div>' : '');
+  }
   // 증시 요약 핀: 지표(미국·국내) / 한균수 인사이트 / 텔레그램 3탭
   function pinMarket(){
     const m = (DATA && DATA.market && typeof DATA.market === 'object') ? DATA.market : {};
@@ -4011,6 +4308,7 @@ h1,h2,h3,p{margin:0}
       html: (p.kicker ? '<span class="pin-kicker">'+esc(p.kicker)+'</span>' : '')
         + (p.text ? '<p class="sheet-text">' + esc(p.text) + '</p>' : '')
         + (p.live === 'work' ? pinLiveWork() : '')
+        + (p.live === 'blog' ? pinLiveBlog() : '')
         + (p.live === 'market' ? pinMarket() : '')
         + list,
       foot: '<button class="btn ghost" id="pinClose">닫기</button><button class="btn primary" id="pinGo">'+esc(p.cta || (p.go==='home'?'홈으로':'해당 화면 열기'))+'</button>',
@@ -4272,9 +4570,20 @@ h1,h2,h3,p{margin:0}
     if(!act) return;
     const el = act.closest('[data-bid]');
     if(!el) return;
-    const b = DB.blog.find(x => x.id === el.dataset.bid);
-    if(!b) return;
     const a = act.dataset.act;
+    const b = DB.blog.find(x => x.id === el.dataset.bid);
+    if(!b){
+      // data.json 자동 항목: 이 기기에서 단계만 덮어쓰기(다음 갱신에도 유지)
+      const rb = blogData().apply.filter(x => x.id === el.dataset.bid)[0];
+      if(rb && a === 'blog-next'){
+        DB.blogStatus = DB.blogStatus || {};
+        const cur = DB.blogStatus[rb.id] || rb.status;
+        const i = blogStepIdx(cur);
+        DB.blogStatus[rb.id] = (i < BLOG_STEPS.length-1) ? BLOG_STEPS[i+1] : '신청';
+        saveDB(); renderBlog(); renderHome(); toast('상태를 "'+DB.blogStatus[rb.id]+'"으로 바꿨어요');
+      }
+      return;
+    }
     if(a === 'blog-next'){
       const i = BLOG_STEPS.indexOf(b.status);
       if(i >= 0 && i < BLOG_STEPS.length-1) b.status = BLOG_STEPS[i+1];
@@ -4378,6 +4687,7 @@ h1,h2,h3,p{margin:0}
           if(Array.isArray(st.meetings)) db.meetings = st.meetings;
           if(Array.isArray(st.tasks)) db.tasks = st.tasks;
           if(Array.isArray(st.blog)) db.blog = st.blog;
+          if(st.blogStatus && typeof st.blogStatus === 'object') db.blogStatus = st.blogStatus;
           if(Array.isArray(st.health)) db.health = st.health;
           if(Array.isArray(st.events)) db.events = st.events;
           if(st.routine && typeof st.routine === 'object'){
