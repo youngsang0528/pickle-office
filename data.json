@@ -232,17 +232,17 @@
  ],
  "market": {
   "_note": "증시 요약 핀의 데이터. indicators.us 8종(비트코인 포함) / indicators.kr 7종, haninvest·telegram 에 카드를 넣으면 시트 탭에 그대로 그려집니다.",
-  "asOf": "2026-12-06",
-  "status": "주말 휴장",
-  "note": "미국·원자재는 12/4 정규장 종가, 국내는 12/4 장마감(15:30) 값이에요. 비트코인은 12/6 06:13 KST 실시간 시세(업비트 원화 병기)고, 히트맵은 S&P 500(12/4 종가)과 KRX(12/4 장마감)를 함께 담았습니다.",
-  "updatedUs": "12/4 종가 · BTC 12/6 06:13 KST",
+  "asOf": "2026-12-07",
+  "status": "휴장 · 국내 개장 전",
+  "note": "미국·원자재는 12/4 정규장 종가, 국내는 12/4 장마감(15:30) 값이에요. 비트코인은 12/7 06:16 KST 실시간 시세(업비트 원화 병기)고, 히트맵은 S&P 500(12/4 종가)과 KRX(12/4 장마감)를 함께 담았습니다.",
+  "updatedUs": "12/4 종가 · BTC 12/7 06:16 KST",
   "updatedKr": "12/4 16:33 KST · 장마감",
   "fearGreed": {
    "source": "CNN Business Fear & Greed",
    "url": "https://edition.cnn.com/markets/fear-and-greed",
-   "asOf": "2026-12-05T06:19:27+09:00",
-   "updatedLabel": "12/5 06:19 KST · CNN",
-   "score": 39.71,
+   "asOf": "2026-12-07T06:16:00+09:00",
+   "updatedLabel": "12/7 06:16 KST · CNN",
+   "score": 39.83,
    "rating": "fear",
    "previousClose": {
     "score": 47.11,
@@ -358,10 +358,10 @@
     },
     {
      "name": "미 10년물",
-     "value": "5.016",
-     "change": "-6.0bp",
+     "value": "5.022",
+     "change": "-5.4bp",
      "unit": "%",
-     "note": "12/4 종가 · 5.076→5.016",
+     "note": "12/4 종가 · 5.076→5.022",
      "dir": "down"
     },
     {
@@ -383,11 +383,11 @@
     {
      "id": "btc",
      "name": "비트코인 (BTC)",
-     "value": "$43,288",
-     "change": "-10.4%",
+     "value": "$46,538",
+     "change": "+6.73%",
      "unit": "",
-     "note": "12/6 06:13 KST · 24h · 업비트 5,972만원",
-     "dir": "down"
+     "note": "12/7 06:16 KST · 24h · 업비트 6,386만원",
+     "dir": "up"
     }
    ],
    "kr": [
@@ -450,11 +450,11 @@
    ]
   },
   "finvizMap": {
-   "image": "assets/finviz-map.png?v=20261205a",
+   "image": "assets/finviz-map.png?v=20261207a",
    "title": "S&P 500 히트맵",
    "note": "12/4 종가 · 1일 등락률(-1.47%)",
    "url": "https://finviz.com/map?t=sec",
-   "updated": "2026-12-05 06:19 KST"
+   "updated": "2026-12-07 06:17 KST"
   },
   "krxMap": {
    "image": "assets/krx-map.png?v=20261204c",
