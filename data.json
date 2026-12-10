@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-11T00:26:38+09:00",
+ "updated": "2026-12-11T06:17:36+09:00",
  "updatedBy": "피클",
  "greeting": "영상님, 오늘(12/11)은 종로 병원과 점심 약속, 보험 청구 마감(12/10~11)이 있고 오전 8시 졸업예정 증명서 발급 알림이 있어요. 한투 입사까지 D-10, 남은 기말은 12/14 스페인어·12/15 14:30 중급회계예요.",
  "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다. blog 블록은 스케줄 '🍽️ 체험단 추천·선정 업데이트'(매일 10:30)가 관리하니 지우지 말고 apply/open 배열을 갱신하세요(서울권만).",
@@ -282,30 +282,30 @@
   "_note": "증시 요약 핀의 데이터. indicators.us 8종(비트코인 포함) / indicators.kr 7종, haninvest·telegram 에 카드를 넣으면 시트 탭에 그대로 그려집니다.",
   "asOf": "2026-12-10",
   "status": "장마감",
-  "note": "국내는 12/10 정규장 마감 기준입니다. 외국인·기관·프로그램은 네이버 집계 16:21 기준, 신용잔고는 금융투자협회 기준 최신 영업일인 12/9(24.91조)이고, 미국·원자재는 12/9 정규장 종가예요. 비트코인은 12/10 16:21 KST 시세(업비트 원화 병기)입니다. KRX 히트맵은 12/10 장마감, S&P 500 히트맵은 12/9 종가예요.",
-  "updatedUs": "12/9 종가 · BTC 12/10 16:21 KST",
+  "note": "국내는 12/10 정규장 마감 기준입니다. 외국인·기관·프로그램은 네이버 집계 16:21 기준, 신용잔고는 금융투자협회 기준 최신 영업일인 12/9(24.91조)이고, 미국·원자재는 12/10 정규장 종가예요. 비트코인은 12/11 06:16 KST 시세(업비트 원화 병기)입니다. KRX 히트맵은 12/10 장마감, S&P 500 히트맵은 12/10 종가예요.",
+  "updatedUs": "12/10 종가 · BTC 12/11 06:16 KST",
   "updatedKr": "12/10 16:21 KST · 장마감",
   "fearGreed": {
    "source": "CNN Business Fear & Greed",
    "url": "https://edition.cnn.com/markets/fear-and-greed",
-   "asOf": "2026-12-10T06:00:19+09:00",
-   "updatedLabel": "12/10 06:00 KST · CNN",
-   "score": 28.89,
-   "rating": "fear",
+   "asOf": "2026-12-11T06:01:21+09:00",
+   "updatedLabel": "12/11 06:01 KST · CNN",
+   "score": 24.26,
+   "rating": "extreme fear",
    "previousClose": {
-    "score": 30.69,
+    "score": 28.83,
     "rating": "fear"
    },
    "weekAgo": {
-    "score": 43.2,
+    "score": 41.94,
     "rating": "fear"
    },
    "monthAgo": {
-    "score": 31.51,
+    "score": 37.37,
     "rating": "fear"
    },
    "yearAgo": {
-    "score": 40.94,
+    "score": 36.37,
     "rating": "fear"
    },
    "bands": [
@@ -342,10 +342,10 @@
    ]
   },
   "vix": {
-   "value": 20.75,
-   "change": "-4.95%",
-   "dir": "down",
-   "asOf": "12/9 종가",
+   "value": 26.39,
+   "change": "+27.3%",
+   "dir": "up",
+   "asOf": "12/10 종가",
    "scaleMax": 40,
    "zones": [
     {
@@ -374,68 +374,68 @@
    "us": [
     {
      "name": "S&P 500",
-     "value": "7,258.07",
-     "change": "+0.01%",
+     "value": "7,046.57",
+     "change": "-2.91%",
      "unit": "",
-     "note": "12/9 종가 · +0.99",
-     "dir": "up"
-    },
-    {
-     "name": "나스닥",
-     "value": "24,063.38",
-     "change": "+0.16%",
-     "unit": "",
-     "note": "12/9 종가 · +37.28",
-     "dir": "up"
-    },
-    {
-     "name": "필라델피아 반도체",
-     "value": "9,228.14",
-     "change": "+3.29%",
-     "unit": "",
-     "note": "12/9 종가 · +294.32",
-     "dir": "up"
-    },
-    {
-     "name": "VIX",
-     "value": "20.75",
-     "change": "-4.95%",
-     "unit": "",
-     "note": "12/9 종가 · 경계 구간(20~30)",
+     "note": "12/10 종가 · -211.50",
      "dir": "down"
     },
     {
+     "name": "나스닥",
+     "value": "23,334.34",
+     "change": "-3.03%",
+     "unit": "",
+     "note": "12/10 종가 · -729.04",
+     "dir": "down"
+    },
+    {
+     "name": "필라델피아 반도체",
+     "value": "8,794.95",
+     "change": "-4.69%",
+     "unit": "",
+     "note": "12/10 종가 · -433.19",
+     "dir": "down"
+    },
+    {
+     "name": "VIX",
+     "value": "26.39",
+     "change": "+27.3%",
+     "unit": "",
+     "note": "12/10 종가 · 경계 구간(20~30)",
+     "dir": "up"
+    },
+    {
      "name": "미 10년물",
-     "value": "4.959",
-     "change": "-4.9bp",
+     "value": "4.929",
+     "change": "-0.8bp",
      "unit": "%",
-     "note": "12/9 종가 · 5.008→4.959",
+     "note": "12/10 종가 · 4.937→4.929",
      "dir": "down"
     },
     {
      "name": "원/달러",
-     "value": "1,319.30",
-     "change": "-0.40",
+     "value": "1,332.50",
+     "change": "+13.00",
      "unit": "원",
-     "note": "12/10 06:07 고시 · 1,319.70→1,319.30 (-0.03%)",
-     "dir": "down"
+     "note": "12/10 서울환시 종가 · 1,319.50→1,332.50 (+0.99%)",
+     "dir": "up"
     },
     {
      "name": "WTI",
-     "value": "82.29",
-     "change": "0.00%",
+     "value": "81.36",
+     "change": "-0.79%",
      "unit": "달러",
-     "note": "12/9 종가 · 보합 (82.29)",
-     "dir": ""
+     "note": "12/10 종가 · -0.65 (82.01)",
+     "dir": "down"
     },
     {
      "id": "btc",
      "name": "비트코인 (BTC)",
-     "value": "$48,512",
-     "change": "+0.66%",
+     "value": "$47,397",
+     "change": "-5.21%",
      "unit": "",
-     "note": "12/10 16:21 KST · 24h · 업비트 6,539만원",
-     "dir": "up"
+     "note": "12/11 06:16 KST · 24h · 업비트 6,450만원",
+     "dir": "down"
     }
    ],
    "kr": [
@@ -498,11 +498,11 @@
    ]
   },
   "finvizMap": {
-   "image": "assets/finviz-map.png?v=20261210a",
+   "image": "assets/finviz-map.png?v=20261211a",
    "title": "S&P 500 히트맵",
-   "note": "12/9 종가 · 1일 등락률(+0.01%)",
+   "note": "12/10 종가 · 1일 등락률(-2.91%)",
    "url": "https://finviz.com/map?t=sec",
-   "updated": "2026-12-10 06:16 KST"
+   "updated": "2026-12-11 06:17 KST"
   },
   "krxMap": {
    "image": "assets/krx-map.png?v=20261210b",
