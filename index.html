@@ -8700,6 +8700,42 @@ h1,h2,h3,p{margin:0}
     if(s.indexOf('선정') >= 0) return 1;
     return 0;
   }
+  // 신청/모집 수치 파싱. 숫자 필드(applied·quota) 우선, 없으면 "신청 10/5" 같은 문자열에서 읽는다.
+  function blogRatio(b){
+    const num = v => { const m = String(v == null ? '' : v).replace(/,/g,'').match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+    let applied = null, quota = null;
+    // 1) applied 또는 quota 한 필드에 "10/5" 쌍으로 들어온 경우
+    const pairSrc = [b.applied, b.quota].filter(v => typeof v === 'string' && v.indexOf('/') >= 0)[0];
+    if(pairSrc){
+      const m = pairSrc.match(/(\d+(?:\.\d+)?)\s*(?:명)?\s*\/\s*(\d+(?:\.\d+)?)/);
+      if(m){ applied = +m[1]; quota = +m[2]; }
+    }
+    // 2) 각각 숫자 필드
+    if(applied === null) applied = num(b.applied);
+    if(quota === null) quota = num(b.quota);
+    // 3) badge·memo 등 문장 속 "신청 10/5"
+    if(applied === null || quota === null || !(quota > 0)){
+      const m = [b.badge, b.memo, b.offer, b.name].filter(Boolean).join(' ').match(/(?:신청|경쟁률?)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(?:명)?\s*\/\s*(\d+(?:\.\d+)?)/);
+      if(m){ applied = +m[1]; quota = +m[2]; }
+    }
+    if(applied === null || quota === null || !(quota > 0) || applied < 0) return null;
+    return {applied: applied, quota: quota, ratio: applied / quota};
+  }
+  // 신청 탭 전용 정렬: 신청/모집 경쟁률 낮은 순 → 신청 수 적은 순 → 발표 빠른 순. 수치 없는 항목은 맨 아래.
+  function blogCompSort(list){
+    return list.map((b, i) => ({b: b, i: i, r: blogRatio(b)})).sort((x, y) => {
+      if(x.r && y.r){
+        if(x.r.ratio !== y.r.ratio) return x.r.ratio - y.r.ratio;
+        if(x.r.applied !== y.r.applied) return x.r.applied - y.r.applied;
+        const ax = String(x.b.announced || '9999-12-31'), ay = String(y.b.announced || '9999-12-31');
+        if(ax !== ay) return ax.localeCompare(ay);
+        return x.i - y.i;
+      }
+      if(x.r) return -1;
+      if(y.r) return 1;
+      return x.i - y.i;
+    }).map(o => o.b);
+  }
   // data.json(자동) + 이 기기에 직접 넣은 체험단을 한 목록으로
   function blogMerged(){
     const remote = blogData().apply.map(b => {
@@ -8836,7 +8872,9 @@ h1,h2,h3,p{margin:0}
       + '<div class="bs mint"><div class="bs-k">참여 가능 · 서울권</div><div class="bs-v">'+bs.open.length+'곳</div>'
       +   '<div class="bs-n">'+(closing.length ? esc(fmtMD(closing[0].deadline)) + '까지 ' + closing.length + '곳 마감' : '마감 임박 없음')+'</div></div>';
 
-    $('#blogApplySub').textContent = bs.merged.length ? '발표·방문·포스팅 일정을 D-day로' : '';
+    $('#blogApplySub').textContent = bs.merged.length
+      ? (blogFilter === '신청' ? '신청/모집 경쟁률 낮은 순 ↓ · 동률은 발표 빠른 순' : '발표·방문·포스팅 일정을 D-day로')
+      : '';
 
     // 필터 칩 — 진행 4단계 + '미선정' 별도 탭 (미선정은 blogStepIdx = -1, BLOG_STEPS.indexOf('미선정') = -1 로 맞물림)
     const counts = {all: bs.merged.length};
@@ -8848,6 +8886,7 @@ h1,h2,h3,p{margin:0}
     const sortKey = x => String(x.due||x.visit||x.announced||x.deadline||'9999');
     let list = bs.merged.slice().sort((a,b) => sortKey(a).localeCompare(sortKey(b)));
     if(blogFilter === '미선정') list = bs.rejected.slice().sort((a,b) => String(b.announced||b.deadline||'0000').localeCompare(String(a.announced||a.deadline||'0000'))); // 최근 발표 먼저
+    else if(blogFilter === '신청') list = blogCompSort(list.filter(b => blogStepIdx(b.status) === BLOG_STEPS.indexOf('신청'))); // 당첨 확률 높은(경쟁률 낮은) 순
     else if(blogFilter !== 'all') list = list.filter(b => blogStepIdx(b.status) === BLOG_STEPS.indexOf(blogFilter));
     const emptyMsgs = {신청:'신청 단계에 있는 체험단이 없어요.', 선정:'선정된 체험단이 없어요.', 미선정:'미선정된 체험단이 없어요.', 방문완료:'방문완료한 체험단이 없어요.', 포스팅완료:'포스팅완료한 체험단이 없어요.'};
     $('#blogBody').innerHTML = list.length ? list.map(blogAppliedCard).join('')
