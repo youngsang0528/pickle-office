@@ -225,6 +225,7 @@ h1,h2,h3,p{margin:0}
 /* ---------- chae ---------- */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow-x:visible;padding-bottom:10px}
 .chip{
   flex:0 0 auto;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
   border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;letter-spacing:-.02em;
@@ -393,6 +394,7 @@ h1,h2,h3,p{margin:0}
 .st-visit{background:#FBF1D9;color:#8E6F2C}
 .st-post{background:#E8F0E5;color:var(--sage-d)}
 .st-apply{background:#F3EEF9;color:#6C5A93}
+.st-rej{background:#F4EFEA;color:#8A6A5A}
 .blog-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 16px}
 .bs{background:linear-gradient(150deg,#FBF1D9,#F7EAC9);border:1px solid #F0E2BE;border-radius:16px;padding:10px 11px;min-width:0}
 .bs.mint{background:linear-gradient(150deg,#EFF5EA,#E3EDDD);border-color:#DCE8D4}
@@ -414,6 +416,10 @@ h1,h2,h3,p{margin:0}
 .b-row b{font-weight:650;color:#4C463D;min-width:0;word-break:keep-all}
 .b-auto{font-size:9.5px;font-weight:750;color:#5F7A61;background:#E8F0E5;border-radius:999px;padding:2px 7px;letter-spacing:-.02em}
 .b-note{margin-top:8px;font-size:10.8px;line-height:1.5;color:#6C5A93;background:#F2EEF9;border:1px solid #E6DFF3;border-radius:10px;padding:7px 9px;word-break:keep-all}
+.b-card.rej{background:#FCFAF7}
+.b-card.rej .e-title{color:#6F675C}
+.b-card.rej .b-note{color:#7A6A60;background:#F7F2EE;border-color:#ECE3DC}
+.b-rej-note{margin-top:10px;font-size:10.8px;color:#8A7E71;background:#F7F2EC;border:1px dashed #E5DCD2;border-radius:10px;padding:7px 9px;text-align:center}
 .camp{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--shadow-sm)}
 .camp.urgent{border-color:#EFD9B8;background:linear-gradient(180deg,#FFFDF7,#FFF7E8)}
 .camp-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -827,7 +833,7 @@ h1,h2,h3,p{margin:0}
       <div class="blog-sum" id="blogSummary"></div>
       <div class="blog-sec">
         <div class="blog-sec-head"><h3>신청 · 진행 중</h3><span class="sub" id="blogApplySub"></span></div>
-        <div class="chips" id="blogFilter"></div>
+        <div class="chips wrap" id="blogFilter"></div>
         <div class="blog-grid" id="blogBody"></div>
       </div>
       <div class="blog-sec">
@@ -7894,7 +7900,11 @@ h1,h2,h3,p{margin:0}
   }
 
   /* ---------- render: blog ---------- */
+  // 진행 4단계(신청 → 선정 → 방문완료 → 포스팅완료). 미선정은 단계 밖의 별도 상태로 취급한다.
   const BLOG_STEPS = ['신청','선정','방문완료','포스팅완료'];
+  // 필터 칩 순서. '미선정'은 BLOG_STEPS에 없으므로 blogStepIdx 값(-1)으로 걸러낸다.
+  const BLOG_TABS = ['all','신청','선정','미선정','방문완료','포스팅완료'];
+  const BLOG_STATUS_OPTIONS = ['신청','선정','방문완료','포스팅완료','미선정'];
   let blogFilter = 'all';
   function blogData(){
     const b = (DATA && DATA.blog && typeof DATA.blog === 'object') ? DATA.blog : {};
@@ -7908,6 +7918,7 @@ h1,h2,h3,p{margin:0}
   }
   function blogStepIdx(s){
     s = String(s || '');
+    if(s.indexOf('미선정') >= 0) return -1; // 미선정은 진행 단계가 아님 ('선정' 부분 문자열보다 먼저 검사)
     if(s.indexOf('포스팅') >= 0) return 3;
     if(s.indexOf('방문') >= 0) return 2;
     if(s.indexOf('선정') >= 0) return 1;
@@ -7937,9 +7948,11 @@ h1,h2,h3,p{margin:0}
   function blogStats(){
     const merged = blogMerged();
     const t = todayStr();
-    const inProg = merged.filter(b => blogStepIdx(b.status) < 3);
+    const active = merged.filter(b => blogStepIdx(b.status) >= 0);   // 신청~포스팅완료 (미선정 제외)
+    const rejected = merged.filter(b => blogStepIdx(b.status) < 0);  // 미선정
+    const inProg = active.filter(b => blogStepIdx(b.status) < 3);
     const byDate = k => inProg.filter(b => b[k] && b[k] >= t).sort((a,b) => String(a[k]).localeCompare(String(b[k])))[0] || null;
-    return {merged: merged, inProg: inProg, open: blogOpenList(), nextAnn: byDate('announced'), nextDue: byDate('due'), nextVisit: byDate('visit')};
+    return {merged: merged, active: active, rejected: rejected, inProg: inProg, open: blogOpenList(), nextAnn: byDate('announced'), nextDue: byDate('due'), nextVisit: byDate('visit')};
   }
   // 구글 캘린더에 방문 초안을 미리 채워 여는 링크 (저장은 캘린더에서 한 번 더 확인)
   function blogCalendarHref(b){
@@ -7966,14 +7979,15 @@ h1,h2,h3,p{margin:0}
   }
   function blogAppliedCard(b){
     const idx = blogStepIdx(b.status);
-    const stepName = BLOG_STEPS[idx];
-    const stCls = {'신청':'st-apply','선정':'st-sel','방문완료':'st-visit','포스팅완료':'st-post'}[stepName] || '';
+    const rej = idx < 0;
+    const stepName = rej ? '미선정' : BLOG_STEPS[idx];
+    const stCls = rej ? 'st-rej' : ({'신청':'st-apply','선정':'st-sel','방문완료':'st-visit','포스팅완료':'st-post'}[stepName] || '');
     const annD = b.announced ? ddayOf(b.announced) : null;
     const visitD = b.visit ? ddayOf(b.visit) : null;
     const dueD = b.due ? ddayOf(b.due) : null;
     const deadD = b.deadline ? ddayOf(b.deadline) : null;
     const nq = (b.applied != null && b.quota != null) ? (b.applied + '/' + b.quota + '명') : '';
-    return '<article class="entry b-card'+(idx >= 3 ? ' done' : '')+'" data-bid="'+esc(b.id||'')+'">'
+    return '<article class="entry b-card'+(idx >= 3 ? ' done' : '')+(rej ? ' rej' : '')+'" data-bid="'+esc(b.id||'')+'">'
       + '<div class="b-cover">'
       +   '<span class="pf">'+esc(b.platform||'기타')+'</span>'
       +   (b.remote ? '<span class="b-auto">자동</span>' : (b.sample ? '<span class="sample">샘플</span>' : ''))
@@ -7992,12 +8006,14 @@ h1,h2,h3,p{margin:0}
       +   (b.deadline?'<div class="b-row"><span>모집 마감</span><b>'+esc(fmtMDW(b.deadline))+(deadD!==null&&deadD>=0?' · '+ddayLabel(deadD):'')+'</b></div>':'')
       + '</div>'
       + (b.memo?'<div class="e-story">'+esc(b.memo)+'</div>':'')
-      + '<div class="steps">'+BLOG_STEPS.map((s,i)=>'<span class="step'+(i<=idx?' on':'')+'" title="'+esc(s)+'"></span>').join('')+'</div>'
-      + '<div class="step-labels">'+BLOG_STEPS.map(s=>'<span>'+s+'</span>').join('')+'</div>'
+      + (rej
+          ? '<div class="b-rej-note">미선정 · 진행 단계에서 빠진 체험단이에요</div>'
+          : '<div class="steps">'+BLOG_STEPS.map((s,i)=>'<span class="step'+(i<=idx?' on':'')+'" title="'+esc(s)+'"></span>').join('')+'</div>'
+            + '<div class="step-labels">'+BLOG_STEPS.map(s=>'<span>'+s+'</span>').join('')+'</div>')
       + '<div class="e-actions">'
       +   (b.link?'<a class="mini" href="'+esc(b.link)+'" target="_blank" rel="noopener">원문 ↗</a>':'')
-      +   (b.remote?'<a class="mini" href="'+esc(blogCalendarHref(b))+'">📅 캘린더에 추가</a>':'')
-      +   '<button class="mini" data-act="blog-next">'+(idx < BLOG_STEPS.length-1 ? (b.remote ? '다음 단계' : '다음 → '+BLOG_STEPS[idx+1]) : '처음으로')+'</button>'
+      +   (b.remote && !rej?'<a class="mini" href="'+esc(blogCalendarHref(b))+'">📅 캘린더에 추가</a>':'')
+      +   '<button class="mini" data-act="blog-next">'+(rej ? '신청 단계로' : (idx < BLOG_STEPS.length-1 ? (b.remote ? '다음 단계' : '다음 → '+BLOG_STEPS[idx+1]) : '처음으로'))+'</button>'
       +   (!b.remote ? '<button class="mini" data-act="blog-edit">수정</button><button class="mini warn" data-act="blog-del">삭제</button>' : '')
       +   (idx >= BLOG_STEPS.length-1 ? '<span class="small muted">포스팅 완료</span>' : '')
       + '</div>'
@@ -8034,10 +8050,11 @@ h1,h2,h3,p{margin:0}
     // 요약 3칸
     const annD = bs.nextAnn ? ddayOf(bs.nextAnn.announced) : null;
     const closing = bs.open.filter(c => c.deadline && daysBetween(t, c.deadline) <= 2);
-    const doneN = bs.merged.length - bs.inProg.length;
+    const doneN = bs.active.length - bs.inProg.length;
+    const rejN = bs.rejected.length;
     $('#blogSummary').innerHTML =
-        '<div class="bs lilac"><div class="bs-k">신청 · 진행 중</div><div class="bs-v">'+bs.merged.length+'건</div>'
-      +   '<div class="bs-n">'+(doneN ? '포스팅 전 ' + bs.inProg.length + ' · 완료 ' + doneN : (bs.inProg.length ? '포스팅 전 ' + bs.inProg.length + '건' : '아직 없음'))+'</div></div>'
+        '<div class="bs lilac"><div class="bs-k">신청 · 진행 중</div><div class="bs-v">'+bs.active.length+'건</div>'
+      +   '<div class="bs-n">'+(doneN ? '포스팅 전 ' + bs.inProg.length + ' · 완료 ' + doneN : (bs.inProg.length ? '포스팅 전 ' + bs.inProg.length + '건' : '아직 없음')) + (rejN ? ' · 미선정 ' + rejN + '건' : '')+'</div></div>'
       + '<div class="bs"><div class="bs-k">다음 발표</div><div class="bs-v">'+(bs.nextAnn ? esc(fmtMD(bs.nextAnn.announced)) + (annD!==null?' · '+esc(ddayLabel(annD)):'') : '—')+'</div>'
       +   '<div class="bs-n">'+(bs.nextAnn ? esc(bs.nextAnn.name||'') : '발표 예정이 없어요')+'</div></div>'
       + '<div class="bs mint"><div class="bs-k">참여 가능 · 서울권</div><div class="bs-v">'+bs.open.length+'곳</div>'
@@ -8045,17 +8062,20 @@ h1,h2,h3,p{margin:0}
 
     $('#blogApplySub').textContent = bs.merged.length ? '발표·방문·포스팅 일정을 D-day로' : '';
 
-    // 필터 칩 (단계 기준)
+    // 필터 칩 — 진행 4단계 + '미선정' 별도 탭 (미선정은 blogStepIdx = -1, BLOG_STEPS.indexOf('미선정') = -1 로 맞물림)
     const counts = {all: bs.merged.length};
-    BLOG_STEPS.forEach((s,i) => counts[s] = bs.merged.filter(b => blogStepIdx(b.status) === i).length);
-    $('#blogFilter').innerHTML = ['all'].concat(BLOG_STEPS).map(s =>
+    BLOG_TABS.forEach(s => { if(s !== 'all') counts[s] = bs.merged.filter(b => blogStepIdx(b.status) === BLOG_STEPS.indexOf(s)).length; });
+    $('#blogFilter').innerHTML = BLOG_TABS.map(s =>
       '<button class="chip'+(blogFilter===s?' on':'')+'" data-bfilter="'+s+'">'+(s==='all'?'전체':s)+'<span class="n">'+counts[s]+'</span></button>'
     ).join('');
 
-    let list = bs.merged.slice().sort((a,b) => String(a.due||a.visit||a.announced||a.deadline||'9999').localeCompare(String(b.due||b.visit||b.announced||b.deadline||'9999')));
-    if(blogFilter !== 'all') list = list.filter(b => blogStepIdx(b.status) === BLOG_STEPS.indexOf(blogFilter));
+    const sortKey = x => String(x.due||x.visit||x.announced||x.deadline||'9999');
+    let list = bs.merged.slice().sort((a,b) => sortKey(a).localeCompare(sortKey(b)));
+    if(blogFilter === '미선정') list = bs.rejected.slice().sort((a,b) => String(b.announced||b.deadline||'0000').localeCompare(String(a.announced||a.deadline||'0000'))); // 최근 발표 먼저
+    else if(blogFilter !== 'all') list = list.filter(b => blogStepIdx(b.status) === BLOG_STEPS.indexOf(blogFilter));
+    const emptyMsgs = {신청:'신청 단계에 있는 체험단이 없어요.', 선정:'선정된 체험단이 없어요.', 미선정:'미선정된 체험단이 없어요.', 방문완료:'방문완료한 체험단이 없어요.', 포스팅완료:'포스팅완료한 체험단이 없어요.'};
     $('#blogBody').innerHTML = list.length ? list.map(blogAppliedCard).join('')
-      : '<div class="empty">'+(bs.merged.length ? '이 단계에 있는 체험단이 없어요.' : '신청한 체험단이 없어요. 오른쪽 위 <b>+ 신규</b>로 추가하거나 아래 참여 가능 목록에서 골라보세요.')+'</div>';
+      : '<div class="empty">'+(bs.merged.length ? (emptyMsgs[blogFilter] || '이 단계에 있는 체험단이 없어요.') : '신청한 체험단이 없어요. 오른쪽 위 <b>+ 신규</b>로 추가하거나 아래 참여 가능 목록에서 골라보세요.')+'</div>';
 
     // 참여 가능 · 서울권
     const open = bs.open;
@@ -8702,8 +8722,8 @@ h1,h2,h3,p{margin:0}
     const bd = blogData();
     return '<div class="pin-live">'
       +   '<div class="pin-live-item lilac"><div class="pin-live-k">신청 · 진행 중</div>'
-      +     '<div class="pin-live-v">'+s.merged.length+'건</div>'
-      +     '<div class="pin-live-n">'+(s.inProg.length ? '포스팅 전 ' + s.inProg.length + '건' : '진행 중인 건 없어요')+'</div></div>'
+      +     '<div class="pin-live-v">'+s.active.length+'건</div>'
+      +     '<div class="pin-live-n">'+(s.inProg.length ? '포스팅 전 ' + s.inProg.length + '건' + (s.rejected.length ? ' · 미선정 ' + s.rejected.length + '건' : '') : '진행 중인 건 없어요')+'</div></div>'
       +   '<div class="pin-live-item mint"><div class="pin-live-k">참여 가능 · 서울권</div>'
       +     '<div class="pin-live-v">'+s.open.length+'곳</div>'
       +     '<div class="pin-live-n">'+(closing.length ? closing.length + '곳이 3일 내 마감' : '마감 임박 없음')+'</div></div>'
@@ -9081,7 +9101,7 @@ h1,h2,h3,p{margin:0}
   ];
   const BLOG_FIELDS = [
     {key:'platform', label:'플랫폼', required:true, placeholder:'강남맛집 / 레뷰 / 디너의여왕'},
-    {key:'status', label:'상태', type:'select', options:BLOG_STEPS},
+    {key:'status', label:'상태', type:'select', options:BLOG_STATUS_OPTIONS},
     {key:'name', label:'매장 · 체험명', required:true, span:2, placeholder:'역삼동 스테이크하우스'},
     {key:'visit', label:'방문 예정일', type:'date'},
     {key:'due', label:'포스팅 마감일', type:'date'},
@@ -9219,6 +9239,7 @@ h1,h2,h3,p{margin:0}
         DB.blogStatus = DB.blogStatus || {};
         const cur = DB.blogStatus[rb.id] || rb.status;
         const i = blogStepIdx(cur);
+        // 미선정(-1)이면 BLOG_STEPS[0] = '신청'으로 되돌아간다
         DB.blogStatus[rb.id] = (i < BLOG_STEPS.length-1) ? BLOG_STEPS[i+1] : '신청';
         saveDB(); renderBlog(); renderHome(); toast('상태를 "'+DB.blogStatus[rb.id]+'"으로 바꿨어요');
       }
