@@ -519,15 +519,15 @@ h1,h2,h3,p{margin:0}
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:40;
   max-width:520px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(5,1fr);
+  display:grid;grid-template-columns:repeat(6,1fr);
   background:rgba(255,255,255,.94);
   backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);
   border-top:1px solid var(--line);
-  padding:7px 6px calc(6px + env(safe-area-inset-bottom));
+  padding:7px 4px calc(6px + env(safe-area-inset-bottom));
 }
-.tab{display:grid;justify-items:center;gap:2px;padding:4px 0;border-radius:14px;color:#A09789;transition:color .15s ease}
-.tab .t-ico{font-size:19px;line-height:1.15;filter:grayscale(.35);opacity:.8}
-.tab .t-label{font-size:9.5px;font-weight:650;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.tab{display:grid;justify-items:center;gap:2px;padding:4px 0;border-radius:14px;color:#A09789;transition:color .15s ease;min-width:0}
+.tab .t-ico{font-size:18px;line-height:1.15;filter:grayscale(.35);opacity:.8}
+.tab .t-label{font-size:9px;font-weight:650;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
 .tab.on{color:var(--sage-d)}
 .tab.on .t-ico{filter:none;opacity:1}
 .tab.on .t-label{font-weight:750}
@@ -697,6 +697,90 @@ h1,h2,h3,p{margin:0}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- training (한투 교육) ---------- */
+.seg.seg5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.seg.seg5 button{display:flex;align-items:center;justify-content:center;gap:3px;padding:9px 2px;font-size:11px;font-weight:650;white-space:nowrap}
+.seg.seg5 .s-ico{font-size:12px;line-height:1;filter:grayscale(.3);opacity:.85}
+.seg.seg5 button.on .s-ico{filter:none;opacity:1}
+.train-src{font-size:10.5px;color:var(--ink-3);padding:0 3px 9px;line-height:1.45}
+.tr-badge{flex:0 0 auto;font-size:10px;font-weight:750;border-radius:999px;padding:3px 8px;background:var(--bg-soft);color:#8A7F6F;letter-spacing:-.02em;white-space:nowrap}
+.tr-badge.soon{background:#FBF1D9;color:#8E6F2C}
+.tr-badge.today{background:#FBE7E3;color:#B2554C}
+.tr-badge.past{background:#EFEFE8;color:#8A887C}
+.tr-badge.now{background:#E8F0E5;color:var(--sage-d)}
+.tr-badge.ok{background:#E8F0E5;color:var(--sage-d)}
+.tr-info{background:#FBF8F1;border:1px dashed var(--line-2);border-radius:14px;padding:10px 12px;font-size:11.5px;color:#6E6552;line-height:1.55;margin-bottom:11px}
+.tr-info b{color:#5A503D;font-weight:700}
+.tr-top{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+.tr-top .tr-prog{flex:1;min-width:0}
+.tr-sched{display:flex;gap:10px;align-items:flex-start;padding:12px 13px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow-sm)}
+.tr-sched.past{background:#FCFBF7;border-color:#EFEBE2}
+.tr-sched.past .i-title{color:#7A7268}
+.tr-sched.today{border-color:#E8C9B9;background:linear-gradient(180deg,#FFFDFB,#FDF3EE)}
+.tr-sched.done .i-title{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#C9C3B7}
+.tr-sched .i-date{font-size:11px;font-weight:750;color:var(--sage-d);letter-spacing:-.01em;margin-bottom:2px;line-height:1.35}
+.tr-sched.past .i-date{color:var(--ink-3)}
+.tr-sched.today .i-date{color:#B2554C}
+.tr-meta{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;font-size:11px;color:#8A7F6F;margin-top:6px;line-height:1.4}
+.tr-src{font-size:10px;color:var(--ink-3);background:var(--bg-soft);border-radius:999px;padding:2px 7px}
+.tr-asg .e-top{gap:6px}
+.tr-asg .e-title{flex:1;min-width:0}
+.tr-due{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-size:11.5px;color:#57503F;margin-top:7px;line-height:1.45}
+.tr-due b{font-weight:750;color:#4C463D}
+.tr-bullets{margin:8px 0 0;padding:0 0 0 16px;font-size:12px;color:#57503F;line-height:1.62}
+.tr-bullets li{margin:0 0 2px}
+.tr-submit{font-size:11.5px;color:var(--ink-2);margin-top:7px;line-height:1.5}
+.tr-submit b{font-weight:700;color:#57503F}
+.tr-asg-foot{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
+.tr-toggle{border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;background:var(--sage-soft);color:var(--sage-d)}
+.tr-toggle.on{background:#EFEFE8;color:#8A887C}
+.tr-ent{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow-sm);overflow:hidden}
+.tr-ent summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 13px}
+.tr-ent summary::-webkit-details-marker{display:none}
+.tr-ent summary::after{content:"⌄";color:var(--ink-3);font-size:12px;margin-left:auto;transition:transform .2s ease;flex:0 0 auto}
+.tr-ent[open] summary::after{transform:rotate(180deg)}
+.tr-ent .tr-dt{flex:0 0 auto;font-size:11.5px;font-weight:750;color:var(--sage-d);min-width:62px;font-variant-numeric:tabular-nums}
+.tr-ent .tr-tt{flex:1;min-width:0;font-size:13px;font-weight:680;line-height:1.35}
+.tr-ent.today{border-color:#E8C9B9;background:linear-gradient(180deg,#FFFDFB,#FDF3EE)}
+.tr-ent.today .tr-dt{color:#B2554C}
+.tr-ent.weekend .tr-dt{color:var(--ink-3)}
+.tr-ent-body{padding:0 13px 13px;border-top:1px dashed var(--line)}
+.tr-place{font-size:11.5px;color:#57503F;margin-top:9px;line-height:1.5}
+.tr-sess{margin:9px 0 0;padding:0;list-style:none}
+.tr-sess li{display:flex;gap:9px;font-size:12px;padding:4px 0;border-bottom:1px solid #F6F2EA;line-height:1.45}
+.tr-sess li:last-child{border-bottom:0}
+.tr-sess b{flex:0 0 42px;font-size:11px;font-weight:750;color:var(--sage-d);font-variant-numeric:tabular-nums}
+.tr-dnotes{margin:8px 0 0;padding:0 0 0 16px;font-size:11.5px;color:#6E6552;line-height:1.6}
+.tr-empty{font-size:11.5px;color:var(--ink-3);margin-top:8px}
+.tr-qr{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:650;color:#5F7A61;background:var(--sage-soft);border-radius:999px;padding:3px 9px}
+.tr-daymemo{margin-top:10px;display:grid;gap:8px}
+.tr-daymemo label{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-bottom:3px}
+.tr-daymemo textarea{width:100%;border:1px solid var(--line-2);background:#FCFBF7;border-radius:12px;padding:9px 11px;font-size:12.5px;resize:vertical;min-height:52px;outline:none;line-height:1.5}
+.tr-daymemo textarea:focus{border-color:#BFCFB6;background:#fff}
+.tr-warn{background:linear-gradient(150deg,#FBF1D9,#FDF8EC);border:1px solid #F0E2BE;border-radius:16px;padding:12px 13px;font-size:11.8px;line-height:1.6;color:#6B5730;margin-bottom:12px}
+.tr-warn b{display:block;font-size:12px;margin-bottom:3px;color:#7A6134}
+.tr-sec{display:flex;align-items:center;justify-content:space-between;margin:14px 3px 8px}
+.tr-sec h3{font-size:12.5px;font-weight:780;color:var(--sage-d);letter-spacing:-.02em}
+.tr-sec .sub{font-size:10.5px;color:var(--ink-3)}
+.tr-mat{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;box-shadow:var(--shadow-sm);overflow:hidden}
+.tr-mat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 13px}
+.tr-mat summary::-webkit-details-marker{display:none}
+.tr-mat summary::after{content:"⌄";color:var(--ink-3);font-size:12px;margin-left:auto;transition:transform .2s ease;flex:0 0 auto}
+.tr-mat[open] summary::after{transform:rotate(180deg)}
+.tr-mat[open]{border-color:#D9E3D3}
+.tr-mat .m-dt{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--ink-3);min-width:32px;font-variant-numeric:tabular-nums}
+.tr-mat .m-tt{flex:1;min-width:0;font-size:12.8px;font-weight:680;line-height:1.35}
+.tr-mat .m-kind{flex:0 0 auto;font-size:9.5px;font-weight:750;border-radius:6px;padding:2px 6px;background:var(--bg-soft);color:#8A7F6F}
+.tr-mat .m-kind.conf{background:#FBE7E3;color:#B2554C}
+.tr-mat-body{padding:0 13px 12px;border-top:1px dashed var(--line)}
+.tr-mat-body .lead{font-size:12px;font-weight:650;color:#5A503D;margin:9px 0 4px;line-height:1.5}
+.tr-mat-body ul{margin:0;padding:0 0 0 16px;font-size:11.8px;color:#57503F;line-height:1.65}
+.tr-mat-body .m-link{margin-top:9px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--sage-d);background:var(--sage-soft);border-radius:999px;padding:5px 10px}
+.tr-note-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:7px;box-shadow:var(--shadow-sm)}
+.tr-note-item .nt{font-size:12.5px;font-weight:700;line-height:1.4}
+.tr-note-item .nb{font-size:11.8px;color:var(--ink-2);line-height:1.55;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.tr-note-item .nf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.5px;color:var(--ink-3)}
+
 /* ---------- desktop ---------- */
 @media (min-width:820px){
   :root{--tab-h:0px}
@@ -706,7 +790,7 @@ h1,h2,h3,p{margin:0}
     width:auto;max-width:none;border:1px solid var(--line);border-radius:22px;
     box-shadow:0 10px 30px rgba(60,45,25,.14);padding:6px 8px;gap:2px;
   }
-  .tab{padding:6px 18px}
+  .tab{padding:6px 13px}
   .tab .t-label{font-size:10px}
   .view.is-active#view-home{display:grid;grid-template-columns:1.06fr .94fr;gap:18px;align-items:start}
   #view-home .bubble{grid-column:1}
@@ -735,8 +819,8 @@ h1,h2,h3,p{margin:0}
   *{animation:none !important;transition:none !important}
 }
 @media (max-width:379px){
-  .tab{padding:4px 1px}
-  .tab .t-label{font-size:9px;letter-spacing:-.035em}
+  .tab{padding:4px 0}
+  .tab .t-label{font-size:8.5px;letter-spacing:-.04em}
   .pin-label{display:none}
   .pin-dot{width:29px;height:29px;font-size:14px}
   .chip{padding:6px 10px;font-size:11.5px}
@@ -822,6 +906,23 @@ h1,h2,h3,p{margin:0}
       </div>
       <div id="hantuBody"></div>
       <p class="small muted" style="padding:8px 4px" id="hantuHint"></p>
+    </section>
+
+    <!-- ============ TRAINING (한투 교육) ============ -->
+    <section class="view" id="view-training" data-view="training">
+      <div class="view-head">
+        <h2>한투 교육</h2>
+        <span class="dday-badge" id="trainingDday">D-1</span>
+      </div>
+      <div class="seg seg5" id="trainingSeg">
+        <button class="on" data-seg="schedule"><span class="s-ico">📅</span>일정</button>
+        <button data-seg="prep"><span class="s-ico">🎒</span>준비물</button>
+        <button data-seg="assign"><span class="s-ico">📝</span>과제</button>
+        <button data-seg="days"><span class="s-ico">📚</span>일별</button>
+        <button data-seg="materials"><span class="s-ico">🗂</span>자료</button>
+      </div>
+      <div class="train-src" id="trainingSrc"></div>
+      <div id="trainingBody"></div>
     </section>
 
     <!-- ============ BLOG ============ -->
@@ -930,6 +1031,7 @@ h1,h2,h3,p{margin:0}
     <button class="tab on" data-go="home" aria-current="page"><span class="t-ico">🏠</span><span class="t-label">비서실</span></button>
     <button class="tab" data-go="chae"><span class="t-ico">📋</span><span class="t-label">To-do list</span></button>
     <button class="tab" data-go="hantu"><span class="t-ico">💼</span><span class="t-label">한투</span></button>
+    <button class="tab" data-go="training"><span class="t-ico">🎓</span><span class="t-label">한투 교육</span></button>
     <button class="tab" data-go="blog"><span class="t-ico">✍️</span><span class="t-label">블로그</span></button>
     <button class="tab" data-go="health"><span class="t-ico">💪</span><span class="t-label">헬스</span></button>
   </nav>
@@ -950,7 +1052,7 @@ h1,h2,h3,p{margin:0}
 <script id="fallback-data" type="application/json">
 {
  "version": 1,
- "updated": "2026-12-27T19:50:00+09:00",
+ "updated": "2026-12-27T20:45:00+09:00",
  "updatedBy": "pickle",
  "greeting": "영상님, 오늘(12/27)은 일요일이에요. 서울 중구는 -13~-1℃(현재 -13℃·체감 -13℃ 맑음, 대기질 좋음)이고 오후 4시경부터 눈(28%), 밤 45% 예보예요. 오늘은 [체험단] 카페인중독 방문과 블로그 작성이 D-DAY이고 고용24 직업훈련 출결관리 앱 설치·기기등록 마감일이에요. 새벽 1:49 Google 보안 알림(새 패스키 추가·Windows 새 로그인)은 본인 확인이 필요해요. 캘린더에 12/28(월) 09:00~09:30 'Focus time' 일정이 새로 잡혔어요. 1/4(월) '7시 10분 출근' 일정도 새로 잡혔어요. 12/28(월) 07:50 본사 2층 자양연수실 직무 기초과정 첫날(정장·입사서류 미비분·연금계좌 확인서 2부·신분증 실물+사본)과 12/31(목)까지 한투 법정의무교육 온라인 수강을 꼭 챙기세요.",
  "_note": "updated 는 ISO 8601, chae[].items[].id 는 앱의 체크·메모 저장 키라서 바꾸지 마세요. tools/sync_fallback.py 로 index.html 내장 데이터를 함께 갱신합니다. blog 블록은 스케줄 '🍽️ 체험단 추천·선정 업데이트'(매일 10:30)가 관리하니 지우지 말고 apply/open 배열을 갱신하세요(서울권만).",
@@ -7217,6 +7319,607 @@ h1,h2,h3,p{margin:0}
     ]
    }
   ]
+ },
+ "training": {
+  "source": "구글 클래스룸 · FY26 한국투자증권 신입사원(26.12 입사) 방 공지·과제",
+  "asOf": "2026-12-27",
+  "firstDay": "2026-12-28",
+  "period": {
+   "start": "2026-12-21",
+   "end": "2027-01-15",
+   "userEnd": "2027-01-17"
+  },
+  "dayRange": {
+   "from": "2026-12-28",
+   "to": "2027-01-17"
+  },
+  "endNote": "공지상 본사 직무 기초과정은 2027-01-15(금) 종료이나 본인 메모는 1/17까지 — 종료일 확인 필요",
+  "schedule": [
+   {
+    "id": "tr_s01",
+    "date": "2026-12-21",
+    "endDate": "2026-12-24",
+    "time": "07:50",
+    "title": "입문과정 · 이천 합숙 (3박 4일)",
+    "place": "본사 4층 대강당 집합 → 경기도 이천",
+    "tag": "입문과정",
+    "detail": "12/21(월) 07:50까지 본사 4층 대강당 집합(정장·타이 착용). 12/21~24 경기도 이천에서 3박 4일 합숙교육. 연수복·신발 지급."
+   },
+   {
+    "id": "tr_s02",
+    "date": "2026-12-24",
+    "time": "13:00",
+    "title": "금융투자교육원 ID 제출 마감",
+    "tag": "과제",
+    "detail": "한국금융투자교육원 회원가입 후 클래스룸 「금융투자교육원 ID 제출」에 ID와 이메일 주소 제출. 기존 아이디가 있으면 그대로 사용."
+   },
+   {
+    "id": "tr_s03",
+    "date": "2026-12-25",
+    "endDate": "2026-12-27",
+    "title": "합숙 후 휴무",
+    "tag": "일정",
+    "detail": "12/25(금)~12/27(일) 휴무. 12/28(월)부터 직무 기초과정 시작."
+   },
+   {
+    "id": "tr_s04",
+    "date": "2026-12-27",
+    "title": "고용24 출결관리 앱 설치 · 기기등록 마감",
+    "tag": "필수",
+    "detail": "「고용24 직업훈련 출결관리」 앱 설치 → 개인회원 가입 → 로그인 → 본인인증 → 나의 출결 기기관리 → 기기등록. 12/28 첫날 아침부터 QR 출석에 바로 사용."
+   },
+   {
+    "id": "tr_s05",
+    "date": "2026-12-28",
+    "time": "07:50",
+    "title": "직무 기초과정 첫날",
+    "place": "본사 2층 자양연수실",
+    "tag": "교육",
+    "detail": "07:50까지 집합 · 08:00 전에 QR 출석 체크를 마치고 교육 시작 2분 전까지 착석 · 정장(점심시간 사진 촬영) · 17:00 종료 후 QR 퇴실 체크."
+   },
+   {
+    "id": "tr_s06",
+    "date": "2026-12-28",
+    "title": "입사서류 미비분 · 연금계좌 확인서 실물 제출",
+    "tag": "서류",
+    "detail": "입사서류 미비분과 개인연금계좌(-22) 확인서 1부를 실물로 출력해 제출. 대상은 클래스룸 첨부 PDF에서 확인, 이미 낸 서류는 제외."
+   },
+   {
+    "id": "tr_s07",
+    "date": "2026-12-30",
+    "title": "성과급 계좌 개설",
+    "tag": "준비물",
+    "detail": "신분증 실물과 앞면 사본(출력본) 지참."
+   },
+   {
+    "id": "tr_s08",
+    "date": "2026-12-31",
+    "title": "법정의무교육 온라인 수강 필수 마감",
+    "tag": "필수",
+    "detail": "2개 과정 모두 12/31(목)까지 반드시 수강. 전체 수강 기한은 12/28(월)~1/15(금)."
+   },
+   {
+    "id": "tr_s09",
+    "date": "2027-01-04",
+    "time": "07:10",
+    "title": "7시 10분 출근",
+    "tag": "출근",
+    "src": "본인 캘린더",
+    "detail": "본인 캘린더에 잡아 둔 출근 시간."
+   },
+   {
+    "id": "tr_s10",
+    "date": "2027-01-05",
+    "endDate": "2027-01-07",
+    "title": "금융투자교육원 연수",
+    "tag": "연수",
+    "detail": "1/5(화)~1/7(목) 한국금융투자교육원 연수. 회원가입·ID 제출 완료 필요."
+   },
+   {
+    "id": "tr_s11",
+    "date": "2027-01-10",
+    "title": "독후감 2건 제출 마감",
+    "tag": "과제",
+    "detail": "「나도 일 잘할 수 있다」·「일이 인생을 단련한다」 각각 양식에 맞춰 PDF로 변환해 클래스룸 과제에 업로드."
+   },
+   {
+    "id": "tr_s12",
+    "date": "2027-01-12",
+    "time": "23:59",
+    "title": "팀프로젝트 2건 제출 마감",
+    "tag": "과제",
+    "detail": "활동보고서(최종 1/12(화)) · 제안서(1/12 자정 23:59). 대표자가 제출하고 댓글에 팀원 명단 작성."
+   },
+   {
+    "id": "tr_s13",
+    "date": "2027-01-15",
+    "title": "본사 출퇴근 직무 기초과정 종료 (공지 기준)",
+    "tag": "교육",
+    "detail": "공지상 12/28~1/15(금). 본인 메모는 1/17까지 — 종료일 확인 필요."
+   },
+   {
+    "id": "tr_s14",
+    "date": "2027-01-17",
+    "title": "교육 종료 (본인 메모 기준)",
+    "tag": "확인 필요",
+    "src": "본인 메모",
+    "detail": "공지상 종료일 1/15와 차이가 있어 확인 필요."
+   }
+  ],
+  "prep": [
+   {
+    "key": "day1",
+    "icon": "🎒",
+    "title": "12/28 첫날 필수",
+    "items": [
+     {
+      "id": "tp01",
+      "label": "고용24 「직업훈련 출결관리」 앱 설치 + 개인회원 가입 + 기기등록",
+      "note": "12/27(일)까지 · 12/28 아침 QR 출석에 바로 사용"
+     },
+     {
+      "id": "tp02",
+      "label": "입사서류 미비분 실물 출력",
+      "note": "대상은 클래스룸 첨부 PDF에서 확인 · 12/28 직접 제출 (이미 낸 서류 제외)"
+     },
+     {
+      "id": "tp03",
+      "label": "개인연금계좌(-22) 확인서 1부 실물 출력",
+      "note": "12/28 제출"
+     },
+     {
+      "id": "tp04",
+      "label": "신분증 실물 + 앞면 사본(출력본)",
+      "note": "12/30(수) 성과급 계좌 개설 때 사용"
+     },
+     {
+      "id": "tp05",
+      "label": "정장 + 타이",
+      "note": "점심시간 사진 촬영 예정"
+     },
+     {
+      "id": "tp06",
+      "label": "개인 노트북(파워포인트 설치) + 충전기",
+      "note": "입문과정 안내 준비물"
+     },
+     {
+      "id": "tp07",
+      "label": "휴대폰 출석 앱 로그인 상태 확인",
+      "note": "출근 QR 08:00 전 · 퇴근 QR 17:00 이후"
+     }
+    ]
+   },
+   {
+    "key": "docs",
+    "icon": "📄",
+    "title": "입사서류 · 행정 잔여",
+    "items": [
+     {
+      "id": "tp08",
+      "label": "비위행위 확인 동의 (금융투자협회 자격시험접수센터 → 한국투자증권 선택)",
+      "note": "12/3 공지 요구 (원 기한 12/6) · 완료 여부 확인 필요"
+     },
+     {
+      "id": "tp09",
+      "label": "급여계좌 CMA(-21) · 개인연금계좌(-22) 개설 확인",
+      "note": "입사서류 안내 요구"
+     },
+     {
+      "id": "tp10",
+      "label": "졸업(예정)증명서 준비",
+      "note": "추후 안내에 맞춰 제출 · 해외대는 아포스티유 예정"
+     },
+     {
+      "id": "tp11",
+      "label": "주민등록등본 · 주민등록초본(병역사항 표시) · 가족관계증명서 2부",
+      "note": "해외대만 메일 제출로 수정됨 · 국내대는 해당 없음"
+     },
+     {
+      "id": "tp12",
+      "label": "카카오톡 「전화번호로 친구 추가 허용」 켜기",
+      "note": "신입사원 단체 카톡방 초대용"
+     },
+     {
+      "id": "tp13",
+      "label": "한국금융투자교육원 회원가입 · ID/이메일 제출",
+      "note": "12/24(목) 13:00 마감 · 제출 여부 확인 필요"
+     }
+    ]
+   },
+   {
+    "key": "online",
+    "icon": "💻",
+    "title": "온라인 법정의무교육",
+    "items": [
+     {
+      "id": "tp14",
+      "label": "신규입사자 온라인 가이드 & Gemini Enterprise 소개 및 활용사례",
+      "note": "연수원 로그인: 아이디·비밀번호 모두 사번"
+     },
+     {
+      "id": "tp15",
+      "label": "FY26 법정의무교육(성희롱예방·괴롭힘방지·장애인인식개선) 및 DEI교육",
+      "note": "12/31(목)까지 필수 수강"
+     }
+    ]
+   }
+  ],
+  "assignments": [
+   {
+    "id": "ta01",
+    "kind": "독후감",
+    "title": "독후감 · 「나도 일 잘할 수 있다」",
+    "due": "2027-01-10",
+    "submit": "PDF 변환 → 클래스룸 과제에 업로드",
+    "detail": "도서 「나도 일 잘할 수 있다」를 읽고 독후감 작성. 양식은 클래스룸 첨부 파일 참조. 제출기한 2027-01-10(일)까지.",
+    "bullets": [
+     "도서 「나도 일 잘할 수 있다」 읽기",
+     "클래스룸 첨부 양식에 맞춰 작성",
+     "PDF로 변환해 클래스룸 과제에 업로드"
+    ]
+   },
+   {
+    "id": "ta02",
+    "kind": "독후감",
+    "title": "독후감 · 「일이 인생을 단련한다」",
+    "due": "2027-01-10",
+    "submit": "PDF 변환 → 클래스룸 과제에 업로드",
+    "detail": "도서 「일이 인생을 단련한다」를 읽고 독후감 작성. 양식은 클래스룸 첨부 파일 참조. 제출기한 2027-01-10(일)까지.",
+    "bullets": [
+     "도서 「일이 인생을 단련한다」 읽기",
+     "클래스룸 첨부 양식에 맞춰 작성",
+     "PDF로 변환해 클래스룸 과제에 업로드"
+    ]
+   },
+   {
+    "id": "ta03",
+    "kind": "팀프로젝트",
+    "title": "팀프로젝트 활동보고서",
+    "due": "2027-01-12",
+    "submit": "PDF 변환 · 파일명 「팀프로젝트 00조」 업로드 후 '제출' 버튼 클릭",
+    "detail": "제출기한: 맛집 탐방 후 3영업일 이내 (최종 2027-01-12(화)까지). 대표자가 제출하고 댓글에 팀원명 작성. 제출된 보고서를 기준으로 추후 개별 급여계좌로 지급.",
+    "bullets": [
+     "활동보고서 양식 확인 후 작성",
+     "활동비: 인당 5만원 이내 실비 지원 (조별 한도 = 인당 5만원 × 조원 수) · 초과분과 주류 구입비는 지원 불가",
+     "영수증은 품목·금액이 보이게 선명하게 첨부, 조장 서명 필수",
+     "파일명 「팀프로젝트 00조」로 PDF 업로드 후 '제출' 버튼까지 클릭",
+     "댓글에 팀원명 작성 (예: 1조: 김OO, 이OO, 박OO, 최OO)"
+    ]
+   },
+   {
+    "id": "ta04",
+    "kind": "팀프로젝트",
+    "title": "팀프로젝트 제안서",
+    "due": "2027-01-12",
+    "time": "23:59",
+    "submit": "클래스룸 과제에 제출 (팀장이 대표 제출)",
+    "detail": "1/12(화) 자정(23:59)까지 제출. 팀장이 대표로 제출하고 댓글에 팀원 명단 작성.",
+    "bullets": [
+     "1/12(화) 자정(23:59)까지 제출",
+     "팀장이 대표로 제출",
+     "댓글에 팀원 명단 작성"
+    ]
+   },
+   {
+    "id": "ta05",
+    "kind": "온라인",
+    "title": "법정의무교육 온라인 2개 과정",
+    "due": "2026-12-31",
+    "submit": "연수원 사이트에서 온라인 수강",
+    "detail": "수강기간 12/28(월)~1/15(금). 법정의무교육은 12/31(목)까지 반드시 수강. 과정 2개.",
+    "bullets": [
+     "신규입사자 온라인 가이드 & Gemini Enterprise 소개 및 활용사례",
+     "FY26 법정의무교육(성희롱예방·괴롭힘방지·장애인인식개선) 및 DEI교육",
+     "연수원 계정: 아이디·비밀번호 모두 사번"
+    ]
+   },
+   {
+    "id": "ta06",
+    "kind": "자기소개",
+    "title": "자기소개 PDF 제출",
+    "due": "2026-12-17",
+    "time": "17:00",
+    "history": true,
+    "submit": "클래스룸 '수업과제'에 PDF 업로드 후 최종 제출",
+    "detail": "입문과정 자기소개 시간용. 본인소개 3분 이내 키워드, 얼굴 포함 사진 1장 이상, PDF로 저장해 최종 제출. 기한 12/17(목) 17:00.",
+    "bullets": [
+     "본인소개 3분을 넘지 않는 키워드로 준비",
+     "본인 얼굴이 포함된 사진 1장 이상 첨부",
+     "PDF로 저장해 클래스룸 '수업과제'에 올리고 최종 제출까지 완료"
+    ]
+   },
+   {
+    "id": "ta07",
+    "kind": "온라인",
+    "title": "AI Smart Work 사전 역량 진단",
+    "due": "2026-12-22",
+    "history": true,
+    "submit": "사전 안내된 진단 사이트 접속",
+    "detail": "12/22(화) 17:15~18:00 사전 역량 진단. 아이디·비밀번호는 명단에서 확인 후 접속.",
+    "bullets": [
+     "진단 시간: 17:15~18:00",
+     "아이디·비밀번호는 명단에서 확인"
+    ]
+   },
+   {
+    "id": "ta08",
+    "kind": "제출",
+    "title": "금융투자교육원 ID 제출",
+    "due": "2026-12-24",
+    "time": "13:00",
+    "history": true,
+    "submit": "클래스룸 「금융투자교육원 ID 제출」에 ID·이메일 작성",
+    "detail": "한국금융투자교육원 회원가입 후 ID·이메일 주소를 제출. 기한 12/24(목) 13:00. 기존 아이디가 있으면 그대로 사용.",
+    "bullets": [
+     "한국금융투자교육원 회원가입",
+     "ID와 이메일 주소를 클래스룸 「금융투자교육원 ID 제출」에 작성"
+    ]
+   },
+   {
+    "id": "ta09",
+    "kind": "서류",
+    "title": "입사서류 안내",
+    "due": "2026-12-06",
+    "history": true,
+    "submit": "해외대만 메일 제출 · 국내대는 준비 단계 (12/5 공지 댓글로 수정)",
+    "detail": "제출서류(주민등록등본·초본·가족관계증명서 2부), 계좌(CMA -21·개인연금 -22), 졸업(예정)증명서, 비위행위 확인 동의(원 기한 12/6).",
+    "bullets": [
+     "제출서류는 해외대만 해당으로 수정됨",
+     "비위행위 확인 동의: 금융투자협회 자격시험접수센터에서 한국투자증권 선택",
+     "졸업(예정)증명서는 추후 안내에 맞춰 제출"
+    ]
+   }
+  ],
+  "days": {
+   "2026-12-28": {
+    "title": "직무 기초과정 첫날",
+    "place": "본사 2층 자양연수실",
+    "sessions": [
+     {
+      "time": "08:00",
+      "name": "Compliance"
+     },
+     {
+      "time": "09:00",
+      "name": "자본시장법 입문"
+     },
+     {
+      "time": "11:00",
+      "name": "사내 인트라넷 이해"
+     },
+     {
+      "time": "12:00",
+      "name": "중식 및 사진 촬영"
+     },
+     {
+      "time": "13:30",
+      "name": "매크로 세미나"
+     },
+     {
+      "time": "14:30",
+      "name": "경영기획본부 소개"
+     },
+     {
+      "time": "15:30",
+      "name": "보고서 작성법"
+     },
+     {
+      "time": "17:00",
+      "name": "종료 · QR 퇴실 체크 후 귀가"
+     }
+    ],
+    "notes": [
+     "07:50까지 집합 · 교육 시작 2분 전까지 착석",
+     "복장: 정장 (점심시간 사진 촬영)",
+     "제출: 입사서류 미비분 · 개인연금계좌(-22) 확인서 1부 (실물)"
+    ]
+   },
+   "2026-12-30": {
+    "notes": [
+     "성과급 계좌 개설 — 신분증 실물 + 앞면 사본(출력본) 지참"
+    ]
+   },
+   "2026-12-31": {
+    "notes": [
+     "법정의무교육 온라인 2개 과정 수강 필수 마감"
+    ]
+   },
+   "2027-01-05": {
+    "title": "금융투자교육원 연수 (1/5~1/7)",
+    "notes": [
+     "한국금융투자교육원 연수 — 세부 시간표·장소는 추후 공지 확인"
+    ]
+   },
+   "2027-01-06": {
+    "title": "금융투자교육원 연수 2일차",
+    "notes": [
+     "한국금융투자교육원 연수 (1/5~1/7)"
+    ]
+   },
+   "2027-01-07": {
+    "title": "금융투자교육원 연수 3일차",
+    "notes": [
+     "한국금융투자교육원 연수 (1/5~1/7)"
+    ]
+   },
+   "2027-01-10": {
+    "notes": [
+     "독후감 2건 제출 마감"
+    ]
+   },
+   "2027-01-12": {
+    "notes": [
+     "팀프로젝트 활동보고서 · 제안서 제출 마감"
+    ]
+   },
+   "2027-01-15": {
+    "notes": [
+     "본사 직무 기초과정 종료 (공지 기준) — 본인 메모 1/17과 차이 확인 필요"
+    ]
+   },
+   "2027-01-17": {
+    "notes": [
+     "본인 메모 기준 교육 종료 — 공지 기준 1/15"
+    ]
+   }
+  },
+  "materials": [
+   {
+    "id": "tm01",
+    "date": "2026-12-24",
+    "kind": "공지",
+    "title": "직무 기초과정 첫날(12/28) 안내사항",
+    "lead": "12/28(월) 첫날 집합·복장·준비물·시간표",
+    "rows": [
+     "집합: 12/28(월) 오전 7:50까지, 본사 2층 자양연수실",
+     "8시 전에 QR 출석 체크를 마치고, 교육 시작 2분 전까지 착석",
+     "복장: 정장 (점심시간에 사진 촬영 예정)",
+     "준비물: 출석 앱 설치·가입·기기등록 완료 / 입사서류 미비분·연금계좌 확인서 1부 실물 출력 / 신분증 실물과 앞면 사본(12/30 성과급 계좌 개설용)",
+     "첫날 시간표: 08:00 Compliance · 09:00 자본시장법 입문 · 11:00 사내 인트라넷 이해 · 12:00 중식 및 사진 촬영 · 13:30 매크로 세미나 · 14:30 경영기획본부 소개 · 15:30 보고서 작성법 · 17:00 종료·QR 퇴실 체크 후 귀가",
+     "숙소 지원 대상자는 12/27(일)에 안내받은 숙소로 체크인",
+     "늦거나 결석할 일이 생기면 교육 시작 전에 꼭 연락"
+    ]
+   },
+   {
+    "id": "tm02",
+    "date": "2026-12-24",
+    "kind": "공지",
+    "title": "HRD-NET 가입 안내 (출결 QR)",
+    "lead": "12/28 첫날 아침부터 QR 출석 — 12/27(일)까지 준비",
+    "rows": [
+     "1. 「고용24 직업훈련 출결관리」 앱 설치",
+     "2. 고용24 개인회원으로 회원가입 (자세한 방법은 클래스룸 첨부파일 참조)",
+     "3. 앱 로그인 → 본인인증 → 나의 출결 기기관리 → 기기등록",
+     "출근: 오전 8시 전 강의장에 띄워진 QR코드를 앱으로 인식",
+     "퇴근: 과정 종료 후 오후 5시 이후 같은 방법으로 QR 퇴실 체크 후 귀가",
+     "정해진 시간(8시 이전·17시 이후)에 QR 체크를 하지 않으면 지각·결석 처리",
+     "교육생 등록이 되어있지 않다는 알림이 뜨면 별도 문의"
+    ]
+   },
+   {
+    "id": "tm03",
+    "date": "2026-12-24",
+    "kind": "공지",
+    "title": "법정의무교육 온라인 수강 안내 (필독)",
+    "lead": "2개 과정 · 전체 12/28~1/15 · 법정의무교육은 12/31까지",
+    "rows": [
+     "연수원에 접속해 입과된 모든 교육을 기한 내에 반드시 수강",
+     "계정: 아이디·비밀번호 모두 사번",
+     "과정 1: 신규입사자 온라인 가이드 & Gemini Enterprise 소개 및 활용사례",
+     "과정 2: FY26 법정의무교육(성희롱예방&괴롭힘방지&장애인인식개선) 및 DEI교육",
+     "수강기한: 2026-12-28(월) ~ 2027-01-15(금)",
+     "※ 법정의무교육은 12/31(목)까지 반드시 수강"
+    ]
+   },
+   {
+    "id": "tm04",
+    "date": "2026-12-24",
+    "kind": "공지",
+    "title": "금융투자교육원 ID 제출 안내",
+    "lead": "1/5~1/7 연수 대비 — 회원가입 후 ID·이메일 제출",
+    "rows": [
+     "1/5~1/7 한국금융투자교육원 연수를 위해 회원가입 필요",
+     "회원가입 후 클래스룸 「금융투자교육원 ID 제출」에 ID와 이메일 주소 작성",
+     "제출 기한: 12/24(목) 13:00까지",
+     "기존 아이디가 있으면 해당 아이디를 그대로 작성"
+    ]
+   },
+   {
+    "id": "tm05",
+    "date": "2026-12-22",
+    "kind": "대외비",
+    "confidential": true,
+    "title": "신입사원 과정 안내자료 & KIS ACADEMY OT",
+    "lead": "외부 유출 절대엄금 — 원문은 이 페이지에 올리지 않았어요",
+    "rows": [
+     "12/21(월) 오전에 안내한 신입사원 과정 안내자료와 KIS ACADEMY OT 자료",
+     "공지에 '외부 유출 절대엄금'이 명시돼 있어 이 페이지에는 원문·목차를 올리지 않음",
+     "클래스룸에서 직접 열어 확인하고, 핵심만 아래 '내 자료 메모'에 남겨 두세요 (이 기기에만 저장)"
+    ]
+   },
+   {
+    "id": "tm06",
+    "date": "2026-12-21",
+    "kind": "공지",
+    "title": "입사서류 미비 제출 안내",
+    "lead": "12/28(월) 실물 출력해 직접 제출",
+    "rows": [
+     "대상: 클래스룸 첨부 PDF 파일에서 본인 미비 서류 확인",
+     "일시: 12/28(월) · 방법: 실물 종이로 프린트하여 직접 제출",
+     "이미 제출 완료한 서류는 다시 제출하지 않아도 됨",
+     "경력증명서·징계내역확인서는 발급에 시간이 걸려 이전 근무지에 미리 발급 요청"
+    ]
+   },
+   {
+    "id": "tm07",
+    "date": "2026-12-16",
+    "kind": "공지",
+    "title": "신입사원 입문과정 안내",
+    "lead": "12/21~24 이천 합숙 · 12/28~1/15 본사 출퇴근",
+    "rows": [
+     "입사일시: 2026-12-21(월) 07:50 · 본사 4층 대강당 집합",
+     "12/21~24 3박 4일 이천 합숙 → 12/28~1/15(금) 본사 출퇴근 교육 (여의도)",
+     "PB 직무는 1/15 이후 마케팅부 직무심화 과정 진행",
+     "집합복장: 정장 (남직원 타이 착용)",
+     "합숙 준비물: 세면도구, 개인 여벌옷, 편한 운동화, 개인 상비약, 파워포인트가 설치된 개인 노트북 / 연수복·신발 지급, 넉넉한 가방 권장",
+     "노트북 미소지자는 공지 댓글에 'OOO 노트북 신청합니다'로 대여 신청",
+     "입사 전: 자기소개 PDF 12/17 17시까지 · 카카오톡 '전화번호로 친구 추가 허용' 켜기"
+    ]
+   },
+   {
+    "id": "tm08",
+    "date": "2026-12-16",
+    "kind": "공지",
+    "title": "신입사원 자기소개 PDF 제출 과제 안내",
+    "lead": "입문과정 자기소개 시간용 · 12/17(목) 17:00 마감",
+    "rows": [
+     "본인소개 3분을 넘지 않는 간단한 키워드로 준비",
+     "본인 얼굴이 포함된 사진 1장 이상 첨부",
+     "반드시 PDF로 저장해 클래스룸 '수업과제'에 올리고 최종 제출까지 완료",
+     "제출 기한: 12/17(목) 17:00"
+    ]
+   },
+   {
+    "id": "tm09",
+    "date": "2026-12-22",
+    "kind": "공지",
+    "title": "AI Smart Work 사전 역량 진단",
+    "lead": "12/22(화) 17:15~18:00 진행",
+    "rows": [
+     "사전 역량 진단 시간: 17:15~18:00",
+     "아이디·비밀번호는 명단에서 확인 후 접속",
+     "접속 주소·계정은 대외비라 이 페이지에는 적지 않음"
+    ]
+   },
+   {
+    "id": "tm10",
+    "date": "2026-12-03",
+    "kind": "과제",
+    "title": "입사서류 안내",
+    "lead": "제출서류 · 계좌 · 졸업증명서 · 비위행위 확인 동의",
+    "rows": [
+     "제출서류: 주민등록등본·초본(최근 3개월, 초본은 남자만 병역사항 표시), 가족관계증명서(부모님 기준 1부 + 본인 기준 1부 = 2부)",
+     "급여계좌: 한국투자증권 CMA(-21) / 연금계좌: 개인연금계좌(-22)",
+     "등본·가족관계증명서는 주민번호 뒷자리 포함 발급, 사본 표시 없는 서류는 원본 제출(스캐너로 스캔, 사진·스캔앱 금지)",
+     "졸업증명서 또는 졸업예정증명서 준비 (해외대는 아포스티유 예정, 추후 재안내)",
+     "비위행위 확인 동의: 금융투자협회 자격시험접수센터에서 본인인증 → '채용예정자 페이지 이동' → 회사명 '한국투자증권' 선택 (원 기한 12/6)",
+     "12/5 공지 댓글로 '제출서류는 해외대만 해당'으로 수정됨"
+    ]
+   },
+   {
+    "id": "tm11",
+    "date": "2026-12-24",
+    "kind": "과제",
+    "title": "독후감 2건 · 팀프로젝트 2건 과제 안내",
+    "lead": "독후감 1/10 마감 · 팀프로젝트 1/12 마감",
+    "rows": [
+     "독후감 2건: 「나도 일 잘할 수 있다」, 「일이 인생을 단련한다」 — 양식 참조, PDF 변환 후 업로드, 2027-01-10(일)까지",
+     "팀프로젝트 활동보고서: 맛집 탐방 후 3영업일 이내 (최종 2027-01-12(화)) — PDF 파일명 「팀프로젝트 00조」, 대표 제출, 댓글에 팀원명",
+     "팀프로젝트 제안서: 2027-01-12(화) 자정(23:59)까지 — 팀장이 대표 제출, 댓글에 팀원 명단",
+     "활동비: 인당 5만원 이내 실비 (조별 한도 = 인당 5만원 × 조원 수), 초과분·주류 불가, 영수증 선명 첨부·조장 서명 필수"
+    ]
+   }
+  ]
  }
 }
 </script>
@@ -7260,7 +7963,7 @@ h1,h2,h3,p{margin:0}
   }
 
   /* ---------- storage ---------- */
-  function emptyDB(){ return {meetings:[], tasks:[], blog:[], blogStatus:{}, health:[], exercises:[], chae:{}, routine:{seeded:false, items:[], checks:{}}, events:[], seeded:false}; }
+  function emptyDB(){ return {meetings:[], tasks:[], blog:[], blogStatus:{}, health:[], exercises:[], chae:{}, routine:{seeded:false, items:[], checks:{}}, events:[], training:{checks:{}, prep:{}, asg:{}, days:{}, notes:[], custom:[]}, seeded:false}; }
   function loadDB(){
     try{
       const raw = localStorage.getItem(LS_KEY);
@@ -7282,6 +7985,16 @@ h1,h2,h3,p{margin:0}
         };
       }
       db.chae = (o.chae && typeof o.chae === 'object') ? o.chae : {};
+      if(o.training && typeof o.training === 'object'){
+        db.training = {
+          checks: (o.training.checks && typeof o.training.checks === 'object') ? o.training.checks : {},
+          prep: (o.training.prep && typeof o.training.prep === 'object') ? o.training.prep : {},
+          asg: (o.training.asg && typeof o.training.asg === 'object') ? o.training.asg : {},
+          days: (o.training.days && typeof o.training.days === 'object') ? o.training.days : {},
+          notes: Array.isArray(o.training.notes) ? o.training.notes : [],
+          custom: Array.isArray(o.training.custom) ? o.training.custom : []
+        };
+      }
       db.seeded = !!o.seeded;
       return db;
     }catch(e){ return emptyDB(); }
@@ -8481,7 +9194,7 @@ h1,h2,h3,p{margin:0}
 
   /* ---------- render all ---------- */
   function renderAll(){
-    renderHome(); renderChae(); renderHantu(); renderBlog(); renderHealth();
+    renderHome(); renderChae(); renderHantu(); renderTraining(); renderBlog(); renderHealth();
   }
 
   /* ---------- sheet ---------- */
@@ -8987,6 +9700,298 @@ h1,h2,h3,p{margin:0}
     });
   }
 
+  /* ---------- render: training (한투 교육) ---------- */
+  let trSeg = 'schedule', trAsgFilter = 'all';
+  function trData(){ return (DATA && DATA.training) || {}; }
+  function trDefaults(){ return {checks:{}, prep:{}, asg:{}, days:{}, notes:[], custom:[]}; }
+  function trState(){
+    if(!DB.training || typeof DB.training !== 'object') DB.training = trDefaults();
+    const t = DB.training;
+    if(!t.checks || typeof t.checks !== 'object') t.checks = {};
+    if(!t.prep || typeof t.prep !== 'object') t.prep = {};
+    if(!t.asg || typeof t.asg !== 'object') t.asg = {};
+    if(!t.days || typeof t.days !== 'object') t.days = {};
+    if(!Array.isArray(t.notes)) t.notes = [];
+    if(!Array.isArray(t.custom)) t.custom = [];
+    return t;
+  }
+  function trAsgState(id){
+    const T = trState();
+    if(!T.asg[id] || typeof T.asg[id] !== 'object') T.asg[id] = {done:false, memo:''};
+    return T.asg[id];
+  }
+  function trDayState(date){
+    const T = trState();
+    if(!T.days[date] || typeof T.days[date] !== 'object') T.days[date] = {learned:'', question:''};
+    return T.days[date];
+  }
+  function trAsgDone(a){ return a.history ? true : !!trAsgState(a.id).done; }
+  function trNextItem(){
+    const list = (trData().schedule || []).filter(s => s.date && s.tag !== '일정');
+    const today = todayStr();
+    for(const s of list){ if(s.endDate && today >= s.date && today <= s.endDate) return s; }
+    const T = trState();
+    const upcoming = list.filter(s => s.date >= today).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+    for(const s of upcoming){ if(!T.checks[s.id]) return s; }
+    return upcoming[0] || null;
+  }
+  function trBadgeText(){
+    const s = trNextItem();
+    if(!s) return '교육 종료';
+    const today = todayStr();
+    if(s.endDate && today >= s.date && today <= s.endDate) return '교육 중';
+    return ddayLabel(ddayOf(s.date));
+  }
+  function trDateText(s){
+    const d = parseYMD(s.date);
+    let out = fmtMD(s.date) + ' (' + (d ? WD[d.getDay()] : '') + ')';
+    if(s.endDate){ const e = parseYMD(s.endDate); out += ' ~ ' + fmtMD(s.endDate) + ' (' + (e ? WD[e.getDay()] : '') + ')'; }
+    if(s.time) out += ' ' + s.time;
+    return out;
+  }
+  function trWhen(s){
+    const today = todayStr();
+    if(s.endDate){
+      if(today > s.endDate) return {t:'지난 일정', c:'past'};
+      if(today >= s.date) return {t:'진행 중', c:'now'};
+      return {t:ddayLabel(ddayOf(s.date)), c:'soon'};
+    }
+    const n = ddayOf(s.date);
+    if(n < 0) return {t:'지난 일정', c:'past'};
+    if(n === 0) return {t:'TODAY', c:'today'};
+    return {t:ddayLabel(n), c:(n <= 3 ? 'soon' : '')};
+  }
+  function trScheduleHtml(tr, T){
+    const list = (tr.schedule || []).slice().sort((a,b) => String(a.date).localeCompare(String(b.date)) || String(a.time||'').localeCompare(String(b.time||'')));
+    const doneN = list.filter(s => T.checks[s.id]).length;
+    const period = tr.period || {};
+    let h = '<div class="tr-info"><b>교육 기간</b> · 입문과정 12/21(월)~12/24(목) 이천 합숙 완료 → 직무 기초과정 12/28(월)~' + (period.end ? fmtMDW(period.end) : '') + ' 본사 출퇴근.' + (tr.endNote ? '<br>' + esc(tr.endNote) : '') + '</div>';
+    h += '<div class="tr-top"><div class="tr-prog"><div class="rbar"><i style="width:' + Math.round(list.length ? doneN/list.length*100 : 0) + '%"></i></div><div class="n" style="font-size:11px;color:var(--ink-2);margin-top:4px">일정 체크 ' + doneN + ' / ' + list.length + '</div></div></div>';
+    if(!list.length) return h + '<div class="empty">일정이 없어요</div>';
+    list.forEach(s => {
+      const w = trWhen(s), done = !!T.checks[s.id];
+      const cls = 'tr-sched' + (done ? ' done' : '') + (w.c === 'past' ? ' past' : '') + (w.c === 'today' ? ' today' : '');
+      h += '<div class="' + cls + '" data-sid="' + esc(s.id) + '">'
+        + '<button class="check' + (done ? ' on' : '') + '" data-tact="sch-check" data-id="' + esc(s.id) + '" aria-label="' + esc(s.title) + ' 완료 체크">✓</button>'
+        + '<div class="i-body">'
+        + '<div class="i-top"><div class="i-date" style="flex:1">' + esc(trDateText(s)) + '</div><span class="tr-badge ' + w.c + '">' + esc(w.t) + '</span></div>'
+        + '<div class="i-title">' + esc(s.title) + '</div>'
+        + (s.detail ? '<div class="i-detail">' + esc(s.detail) + '</div>' : '')
+        + '<div class="tr-meta">' + (s.place ? '<span>📍 ' + esc(s.place) + '</span>' : '') + '<span class="tag' + (s.tag === '필수' ? ' hot' : '') + '">' + esc(s.tag || '') + '</span>' + (s.src ? '<span class="tr-src">' + esc(s.src) + '</span>' : '') + '</div>'
+        + '</div></div>';
+    });
+    return h;
+  }
+  function trPrepHtml(tr, T){
+    const groups = tr.prep || [];
+    const custom = T.custom || [];
+    let total = 0, done = 0;
+    groups.forEach(g => (g.items||[]).forEach(it => { total++; if(T.prep[it.id]) done++; }));
+    custom.forEach(c => { total++; if(T.prep[c.id]) done++; });
+    let h = '<div class="tr-top"><div class="tr-prog"><div class="rbar"><i style="width:' + Math.round(total ? done/total*100 : 0) + '%"></i></div><div class="n" style="font-size:11px;color:var(--ink-2);margin-top:4px">준비물 체크 ' + done + ' / ' + total + '</div></div><button class="add-btn" data-tact="prep-add">+ 항목 추가</button></div>';
+    groups.forEach(g => {
+      const items = (g.items || []).concat(custom.filter(c => c.group === g.key));
+      const gd = items.filter(it => T.prep[it.id]).length;
+      h += '<div class="rgroup"><span class="g">' + esc(g.icon || '') + ' ' + esc(g.title) + '</span><span class="c">' + gd + ' / ' + items.length + '</span></div>';
+      if(!items.length) h += '<div class="ev-empty">항목이 없어요</div>';
+      items.forEach(it => {
+        const on = !!T.prep[it.id];
+        const isCustom = String(it.id).indexOf('cp_') === 0;
+        h += '<div class="ritem' + (on ? ' done' : '') + '">'
+          + '<button class="check' + (on ? ' on' : '') + '" data-tact="prep-check" data-id="' + esc(it.id) + '" aria-label="' + esc(it.label) + ' 완료 체크">✓</button>'
+          + '<div class="rb"><div class="rt">' + esc(it.label) + '</div>' + (it.note ? '<div class="rh">' + esc(it.note) + '</div>' : '') + '</div>'
+          + (isCustom ? '<button class="x" data-tact="prep-del" data-id="' + esc(it.id) + '" aria-label="지우기">✕</button>' : '')
+          + '</div>';
+      });
+    });
+    return h;
+  }
+  function trAsgCard(a, T){
+    const st = trAsgState(a.id), done = trAsgDone(a), n = a.due ? ddayOf(a.due) : null;
+    const wb = a.history ? {t:'지난 과제', c:'past'} : (n === null ? {t:'', c:''} : (n < 0 ? {t:'기한 지남', c:'today'} : (n === 0 ? {t:'D-DAY', c:'today'} : {t:'D-' + n, c:(n <= 3 ? 'soon' : '')})));
+    const d = a.due ? parseYMD(a.due) : null;
+    const dueTxt = a.due ? (a.due + ' (' + (d ? WD[d.getDay()] : '') + ')' + (a.time ? ' ' + a.time : '')) : '';
+    let h = '<div class="entry tr-asg' + (done ? ' done' : '') + '">'
+      + '<div class="e-top"><div class="e-title">' + esc(a.title) + '</div><span class="tr-badge ' + wb.c + '">' + esc(wb.t) + '</span></div>'
+      + '<div class="tr-due"><span class="tag">' + esc(a.kind || '과제') + '</span><span>기한 <b>' + esc(dueTxt) + '</b></span></div>'
+      + (a.submit ? '<div class="tr-submit"><b>제출</b> · ' + esc(a.submit) + '</div>' : '')
+      + (a.detail ? '<div class="i-detail" style="margin-top:6px">' + esc(a.detail) + '</div>' : '')
+      + ((a.bullets && a.bullets.length) ? '<ul class="tr-bullets">' + a.bullets.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' : '');
+    if(a.history){
+      h += '<div class="tr-asg-foot"><span class="tr-badge past">지난 과제 · 기한 종료</span></div>';
+    } else {
+      h += '<div class="tr-asg-foot"><button class="tr-toggle' + (done ? ' on' : '') + '" data-tact="asg-toggle" data-id="' + esc(a.id) + '">' + (done ? '✓ 완료 · 다시 누르면 취소' : '완료로 표시') + '</button></div>'
+        + '<div class="memo-wrap"><textarea data-tf="asg-memo" data-id="' + esc(a.id) + '" placeholder="메모 (제출 파일명·분량·팀원 등)">' + esc(st.memo || '') + '</textarea><div class="memo-saved">이 기기에 자동 저장</div></div>';
+    }
+    return h + '</div>';
+  }
+  function trAssignHtml(tr, T){
+    const all = tr.assignments || [];
+    const openList = all.filter(a => !a.history).slice().sort((a,b) => String(a.due||'9999').localeCompare(String(b.due||'9999')));
+    const histList = all.filter(a => a.history);
+    const doneOpen = openList.filter(a => trAsgState(a.id).done).length;
+    const counts = {all: all.length, todo: openList.length - doneOpen, done: histList.length + doneOpen};
+    let h = '<div class="chips wrap" id="trAsgChips">'
+      + [['all','전체'],['todo','예정'],['done','완료']].map(f => '<button class="chip' + (trAsgFilter === f[0] ? ' on' : '') + '" data-tact="asg-filter" data-f="' + f[0] + '">' + f[1] + '<span class="n">' + counts[f[0]] + '</span></button>').join('')
+      + '</div>';
+    const shownOpen = openList.filter(a => trAsgFilter === 'all' ? true : (trAsgFilter === 'todo' ? !trAsgDone(a) : trAsgDone(a)));
+    if(shownOpen.length){ shownOpen.forEach(a => { h += trAsgCard(a, T); }); }
+    else if(trAsgFilter !== 'done'){ h += '<div class="empty">예정된 과제가 없어요</div>'; }
+    if(trAsgFilter !== 'todo'){
+      h += '<div class="tr-sec"><h3>지난 과제 이력</h3><span class="sub">' + histList.length + '건</span></div>';
+      if(histList.length) histList.forEach(a => { h += trAsgCard(a, T); });
+      else h += '<div class="empty">지난 과제가 없어요</div>';
+    }
+    return h;
+  }
+  function trDateList(from, to){
+    const out = []; let d = parseYMD(from), end = parseYMD(to);
+    if(!d || !end || d > end) return out;
+    while(d <= end){ out.push(ymd(d)); d = addDays(d, 1); }
+    return out;
+  }
+  function trDaysHtml(tr, T){
+    const range = tr.dayRange || {from:'2026-12-28', to:'2027-01-17'};
+    const dates = trDateList(range.from, range.to);
+    const overrides = tr.days || {};
+    let h = '<div class="tr-info"><b>일별 교육 기록</b> · 날짜를 누르면 그날의 시간표·장소·배운 점·질문 메모를 펼쳐요. QR 출석은 평일 오전 8시 전, 퇴실은 오후 5시 이후예요.</div>';
+    dates.forEach(date => {
+      const d = parseYMD(date), wd = WD[d.getDay()], isWeekend = d.getDay() === 0 || d.getDay() === 6;
+      const isToday = date === todayStr();
+      const o = overrides[date] || {};
+      const st = T.days[date] || {};
+      const open = isToday || date === range.from || !!(o.sessions && o.sessions.length);
+      const n = ddayOf(date);
+      let badge = '';
+      if(isToday) badge = '<span class="tr-badge today">오늘</span>';
+      else if(n > 0 && n <= 7) badge = '<span class="tr-badge">' + ddayLabel(n) + '</span>';
+      const title = o.title || (isWeekend ? '주말' : '상세 일정 미공지');
+      h += '<details class="tr-ent' + (isToday ? ' today' : '') + (isWeekend ? ' weekend' : '') + '" data-day="' + esc(date) + '"' + (open ? ' open' : '') + '>'
+        + '<summary><span class="tr-dt">' + fmtMD(date) + ' (' + wd + ')</span><span class="tr-tt">' + esc(title) + '</span>' + badge + '</summary>'
+        + '<div class="tr-ent-body">';
+      if(o.place) h += '<div class="tr-place">📍 ' + esc(o.place) + '</div>';
+      if(o.sessions && o.sessions.length){
+        h += '<ul class="tr-sess">' + o.sessions.map(x => '<li><b>' + esc(x.time) + '</b><span>' + esc(x.name) + '</span></li>').join('') + '</ul>';
+      }
+      if(o.notes && o.notes.length){
+        h += '<ul class="tr-dnotes">' + o.notes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+      }
+      if(!isWeekend) h += '<span class="tr-qr">QR 출석 08:00 전 · QR 퇴실 17:00 이후</span>';
+      if(!(o.sessions && o.sessions.length) && !(o.notes && o.notes.length)) h += '<div class="tr-empty">' + (isWeekend ? '주말 · 일정이 공지되면 메모해 두세요.' : '아직 상세 시간표가 공지되지 않았어요. 공지가 오면 메모에 남겨 두세요.') + '</div>';
+      h += '<div class="tr-daymemo">'
+        + '<div><label for="dl_' + date + '">배운 점</label><textarea id="dl_' + date + '" data-tf="day-learned" data-date="' + esc(date) + '" placeholder="오늘 배운 핵심">' + esc(st.learned || '') + '</textarea></div>'
+        + '<div><label for="dq_' + date + '">질문 · 메모</label><textarea id="dq_' + date + '" data-tf="day-question" data-date="' + esc(date) + '" placeholder="궁금한 점, 확인할 것">' + esc(st.question || '') + '</textarea></div>'
+        + '</div></div></details>';
+    });
+    return h;
+  }
+  function trMaterialsHtml(tr, T){
+    const mats = tr.materials || [];
+    let h = '<div class="tr-warn"><b>🔒 공개 페이지 안내</b>이 페이지는 공개 주소예요. 클래스룸 자료(OT 포함)는 외부 유출 금지라 원문을 올리지 않았어요. 핵심 체크만 보고, 자세한 내용·요약은 이 기기에만 저장되는 「내 자료 메모」에 남기세요.</div>';
+    h += '<div class="tr-sec"><h3>클래스룸 공지 · 과제 자료</h3><span class="sub">' + mats.length + '건 · 최신순</span></div>';
+    mats.forEach(m => {
+      h += '<details class="tr-mat"><summary><span class="m-dt">' + fmtMD(m.date) + '</span><span class="m-tt">' + esc(m.title) + '</span><span class="m-kind' + (m.confidential ? ' conf' : '') + '">' + esc(m.kind || '공지') + '</span></summary>'
+        + '<div class="tr-mat-body">'
+        + (m.lead ? '<div class="lead">' + esc(m.lead) + '</div>' : '')
+        + '<ul>' + (m.rows || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>'
+        + '<button class="m-link" data-tact="mat-note" data-title="' + esc(m.title) + '">✎ 이 자료에 메모 추가</button>'
+        + '</div></details>';
+    });
+    h += '<div class="tr-sec"><h3>내 자료 메모</h3><span class="sub">' + T.notes.length + '개 · 이 기기에만 저장</span></div>';
+    h += '<div style="margin-bottom:8px"><button class="add-btn" data-tact="note-add">+ 자료 메모 추가</button></div>';
+    if(!T.notes.length) h += '<div class="empty">아직 메모가 없어요. OT 자료처럼 대외비인 내용은 원문 대신 핵심만 여기에 남겨 두세요.</div>';
+    else T.notes.forEach(n => {
+      h += '<div class="tr-note-item"><div class="nt">' + esc(n.title) + '</div>' + (n.body ? '<div class="nb">' + esc(n.body) + '</div>' : '')
+        + '<div class="nf"><span>' + esc(fmtDT(n.at)) + '</span><button class="mini warn" data-tact="note-del" data-id="' + esc(n.id) + '">지우기</button></div></div>';
+    });
+    return h;
+  }
+  function renderTraining(){
+    if(!$('#trainingBody')) return;
+    const tr = trData(), T = trState();
+    const src = $('#trainingSrc');
+    if(src) src.innerHTML = '출처 · ' + esc(tr.source || '구글 클래스룸') + (tr.asOf ? ' · ' + esc(fmtMD(tr.asOf)) + ' 기준' : '');
+    $('#trainingDday').textContent = trBadgeText();
+    $$('#trainingSeg button').forEach(b => b.classList.toggle('on', b.dataset.seg === trSeg));
+    let html = '';
+    if(trSeg === 'schedule') html = trScheduleHtml(tr, T);
+    else if(trSeg === 'prep') html = trPrepHtml(tr, T);
+    else if(trSeg === 'assign') html = trAssignHtml(tr, T);
+    else if(trSeg === 'days') html = trDaysHtml(tr, T);
+    else html = trMaterialsHtml(tr, T);
+    $('#trainingBody').innerHTML = html;
+  }
+  function trAddPrep(){
+    const groups = (trData().prep || []).map(g => ({value:g.key, label:g.title}));
+    formSheet({
+      title:'준비물 항목 추가',
+      fields:[
+        {key:'group', label:'분류', type:'select', options:groups},
+        {key:'label', label:'항목', required:true, span:2, placeholder:'예: 우산 챙기기'},
+        {key:'note', label:'메모', span:2, placeholder:'기한 · 장소 등'}
+      ],
+      submitLabel:'추가',
+      onSubmit: v => {
+        trState().custom.push({id: uid('cp'), group: v.group, label: v.label, note: v.note});
+        saveDB(); renderTraining(); toast('추가했어요');
+      }
+    });
+  }
+  function trAddNote(prefill){
+    formSheet({
+      title:'자료 메모 추가',
+      note:'이 메모는 이 기기의 localStorage에만 저장되고 공개 저장소로 올라가지 않아요.',
+      fields:[
+        {key:'title', label:'제목', required:true, span:2, placeholder:'예: OT 핵심 정리'},
+        {key:'body', label:'내용 · 요약', type:'textarea', span:2, placeholder:'클래스룸에서 확인한 핵심만 여기에'}
+      ],
+      values:{title: prefill ? ('메모 · ' + prefill) : ''},
+      submitLabel:'저장',
+      onSubmit: v => {
+        trState().notes.unshift({id: uid('tn'), title:v.title, body:v.body, at:new Date().toISOString()});
+        saveDB(); trSeg = 'materials'; renderTraining(); toast('자료 메모를 저장했어요');
+      }
+    });
+  }
+  $('#trainingSeg').addEventListener('click', e => {
+    const b = e.target.closest('[data-seg]'); if(!b) return;
+    trSeg = b.dataset.seg; renderTraining();
+  });
+  $('#trainingBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-tact]'); if(!b) return;
+    const a = b.dataset.tact, id = b.dataset.id || '', T = trState();
+    if(a === 'sch-check'){ T.checks[id] = !T.checks[id]; saveDB(); renderTraining(); return; }
+    if(a === 'prep-check'){ T.prep[id] = !T.prep[id]; saveDB(); renderTraining(); return; }
+    if(a === 'prep-del'){
+      const c = T.custom.filter(x => x.id === id)[0]; if(!c) return;
+      askConfirm('「' + c.label + '」 항목을 지울까요?', () => {
+        DB.training.custom = trState().custom.filter(x => x.id !== id); delete trState().prep[id];
+        saveDB(); renderTraining(); toast('지웠어요');
+      }, {yesLabel:'지우기'});
+      return;
+    }
+    if(a === 'prep-add'){ trAddPrep(); return; }
+    if(a === 'asg-filter'){ trAsgFilter = b.dataset.f || 'all'; renderTraining(); return; }
+    if(a === 'asg-toggle'){
+      const st = trAsgState(id); st.done = !st.done; saveDB(); renderTraining();
+      toast(st.done ? '과제를 완료로 표시했어요' : '다시 예정으로 바꿨어요'); return;
+    }
+    if(a === 'mat-note'){ trAddNote(b.dataset.title || ''); return; }
+    if(a === 'note-add'){ trAddNote(''); return; }
+    if(a === 'note-del'){
+      askConfirm('이 자료 메모를 지울까요?', () => {
+        DB.training.notes = trState().notes.filter(x => x.id !== id); saveDB(); renderTraining(); toast('지웠어요');
+      }, {yesLabel:'지우기'});
+      return;
+    }
+  });
+  $('#trainingBody').addEventListener('input', e => {
+    const ta = e.target.closest('textarea[data-tf]'); if(!ta) return;
+    if(ta.dataset.tf === 'asg-memo'){ trAsgState(ta.dataset.id).memo = ta.value; saveDB(); return; }
+    if(ta.dataset.tf === 'day-learned'){ trDayState(ta.dataset.date).learned = ta.value; saveDB(); return; }
+    if(ta.dataset.tf === 'day-question'){ trDayState(ta.dataset.date).question = ta.value; saveDB(); }
+  });
+
   /* ---------- toast ---------- */
   let toastTimer = null;
   function toast(msg){
@@ -9359,6 +10364,16 @@ h1,h2,h3,p{margin:0}
             };
           }
           db.chae = st.chae || {};
+          if(st.training && typeof st.training === 'object'){
+            db.training = {
+              checks: (st.training.checks && typeof st.training.checks === 'object') ? st.training.checks : {},
+              prep: (st.training.prep && typeof st.training.prep === 'object') ? st.training.prep : {},
+              asg: (st.training.asg && typeof st.training.asg === 'object') ? st.training.asg : {},
+              days: (st.training.days && typeof st.training.days === 'object') ? st.training.days : {},
+              notes: Array.isArray(st.training.notes) ? st.training.notes : [],
+              custom: Array.isArray(st.training.custom) ? st.training.custom : []
+            };
+          }
           db.seeded = true;
           DB = db; saveDB(); renderAll(); toast('복원했어요');
         }, {yesLabel:'덮어쓰기', danger:true});
@@ -9380,7 +10395,7 @@ h1,h2,h3,p{margin:0}
   /* ---------- boot ---------- */
   seedSamples();
   const startView = (location.hash || '').replace('#','');
-  if(['home','chae','hantu','blog','health'].indexOf(startView) >= 0) showView(startView);
+  if(['home','chae','hantu','training','blog','health'].indexOf(startView) >= 0) showView(startView);
   loadData();
 
   // 홈 화면 앱이 지하철같이 끊긴 곳에서도 뜨도록 (https 에서만)
